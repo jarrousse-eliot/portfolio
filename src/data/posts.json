@@ -1,0 +1,9 @@
+[
+    {
+        "slug": "test",
+        "title": "Test",
+        "date": "2026-12-04",
+        "summary": "the test",
+        "body": "**hello world*"
+    }
+]
