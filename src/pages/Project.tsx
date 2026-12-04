@@ -153,9 +153,9 @@ const Projects: FunctionComponent = () => {
                                 <TagContext key={i} tag={tag} />
                             ))}
                         </p>
-                        <a href={project.repo} target="_blank" className="btn">GitHub</a>
+                        <a href={project.repo} target="_blank" rel="noopener noreferrer" className="btn">GitHub</a>
                         {project.demo && (
-                            <a href={project.demo} target="_blank" className="btn">Live Demo</a>
+                            <a href={project.demo} target="_blank" rel="noopener noreferrer" className="btn">Live Demo</a>
                         )}
                     </div>
                 ))

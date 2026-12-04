@@ -62,5 +62,24 @@
   "work": {
     "intro": "Stages, projets d'équipe et le travail que je fais en dehors des cours.",
     "empty": "L'expérience sera listée ici bientôt."
+  },
+  "footer": {
+    "copyright": "© {{year}} Eliot Jarrousse",
+    "legal": "Mentions légales",
+    "github": "GitHub",
+    "email": "E-mail",
+    "links": "Liens de pied de page"
+  },
+  "legal": {
+    "title": "Mentions légales",
+    "lead": "Qui édite ce site, qui l’héberge et ce qu’il fait de vos données.",
+    "publisher_title": "Éditeur",
+    "publisher_body": "Ce site est un portfolio personnel édité par {{name}}, étudiant. Il n’a pas de caractère commercial et ne fait la promotion d’aucun produit.",
+    "host_title": "Hébergeur",
+    "host_body": "GitHub Pages — GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Comme tout serveur web, GitHub traite l’adresse IP de chaque visiteur pour servir les pages.",
+    "data_title": "Données personnelles",
+    "data_body": "Aucun cookie et aucune mesure d’audience : votre navigateur n’enregistre que votre thème et votre langue, pour vous les rappeler à votre prochaine visite. L’adresse e-mail et le numéro de téléphone affichés sur la page contact sont les miens et servent uniquement à vous répondre. Les icônes sont chargées depuis les serveurs de Font Awesome, qui reçoivent votre adresse IP à ce titre. Pour accéder à vos données, les corriger ou les supprimer, écrivez-moi à l’adresse ci-dessus.",
+    "ip_title": "Propriété intellectuelle",
+    "ip_body": "Les textes, images et le code de ce site sont © Eliot Jarrousse, sauf mention contraire. Les icônes proviennent de Font Awesome (licence libre) et la police Inter est utilisée sous SIL Open Font License. Les noms et logos des écoles citées leur appartiennent et ne servent qu’à identifier ma formation."
   }
 }

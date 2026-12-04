@@ -22,7 +22,7 @@ const RESOURCES = {
 };
 
 const DETECTION_OPTIONS = {
-    order: ["localStorage", "navigator"], 
+    order: ["localStorage", "navigator"],
     caches: ["localStorage"],
 };
 
@@ -33,12 +33,19 @@ i18n
     .use(HttpBackend)
     .use(initReactI18next)
     .init({
-        detection: DETECTION_OPTIONS, 
-        resources: RESOURCES, 
-        defaultNS, 
-        fallbackLng: "en", 
+        detection: DETECTION_OPTIONS,
+        resources: RESOURCES,
+        defaultNS,
+        fallbackLng: "en",
         interpolation: { escapeValue:false }
     });
 
+/** Screen readers and translators need the document language to match the page (WCAG 3.1.1). */
+const syncDocumentLanguage = (language: string) => {
+    document.documentElement.lang = language.split("-")[0];
+};
+
+i18n.on("languageChanged", syncDocumentLanguage);
+syncDocumentLanguage(i18n.resolvedLanguage ?? i18n.language ?? "en");
 
 export default i18n;

@@ -4,6 +4,7 @@ import { HashRouter } from 'react-router-dom';
 import App from './App';
 import './styles/global.css';
 import './styles/navbar.css';
+import './styles/footer.css';
 import './styles/context.css';
 import './styles/tagContext.css';
 import './styles/progressbar.css';

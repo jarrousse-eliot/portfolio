@@ -62,5 +62,24 @@
   "work": {
     "intro": "Internships, team projects and the work I do outside the classroom.",
     "empty": "Experience will be listed here soon."
+  },
+  "footer": {
+    "copyright": "© {{year}} Eliot Jarrousse",
+    "legal": "Legal notice",
+    "github": "GitHub",
+    "email": "Email",
+    "links": "Footer links"
+  },
+  "legal": {
+    "title": "Legal notice",
+    "lead": "Who publishes this site, who hosts it, and what it does with your data.",
+    "publisher_title": "Publisher",
+    "publisher_body": "This site is a personal portfolio published by {{name}}, a student. It is not a commercial service and promotes no product.",
+    "host_title": "Host",
+    "host_body": "GitHub Pages — GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States. Like any web server, GitHub processes the IP address of each visitor in order to deliver the pages.",
+    "data_title": "Personal data",
+    "data_body": "No cookies and no audience measurement: your browser only stores your theme and your language, to remember them on your next visit. The email address and phone number shown on the contact page are mine and are used only to answer you. Icons are requested from Font Awesome’s servers, which receive your IP address for that reason. To access, correct or delete what concerns you, write to me at the address above.",
+    "ip_title": "Intellectual property",
+    "ip_body": "The texts, images and code of this site are © Eliot Jarrousse, unless stated otherwise. The icons come from Font Awesome (free licence) and the typeface Inter is used under the SIL Open Font License. The names and logos of the schools mentioned belong to them and only identify my training."
   }
 }
