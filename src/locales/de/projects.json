@@ -7,9 +7,5 @@
     "thermonova": {
         "name": "Thermonova",
         "description": "Entwicklung einer innovativen Heizungssteuerungslösung, die Energieeffizienz und Benutzerfreundlichkeit kombiniert. Das Projekt umfasst die Implementierung von IoT-Technologien und die Integration mit Smart-Home-Systemen."
-    },
-    "portfolioadmin": {
-        "name": "Portfolio Admin",
-        "description": "Entwicklung eines benutzerfreundlichen Admin-Dashboards zur Verwaltung von Portfolio-Projekten. Das Dashboard ermöglicht die einfache Aktualisierung von Projektinformationen, das Hinzufügen neuer Projekte und die Organisation bestehender Projekte."
     }
 }
