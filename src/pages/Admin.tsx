@@ -101,7 +101,8 @@ const Admin: FunctionComponent = () => {
 
         if (next !== rawToken) logWarn('Removed stray whitespace from the pasted token', `${rawToken.length} → ${next.length} characters`);
 
-        logInfo('Connecting to GitHub', `${GITHUB.owner}/${GITHUB.repo}@${GITHUB.branch} · ${next.slice(0, 11)}… · ${next.length} characters`);
+        // Only the length is logged: the log is copied to the clipboard, so no token character belongs in it.
+        logInfo('Connecting to GitHub', `${GITHUB.owner}/${GITHUB.repo}@${GITHUB.branch} · ${next.length} characters`);
         saveToken(next, remember);
 
         setError(null);
@@ -294,8 +295,10 @@ const Admin: FunctionComponent = () => {
                             locales={draft.locales}
                             technologies={Object.keys(draft.tags.technologies)}
                             tags={Object.keys(draft.tags.tags)}
-                            onChange={(projects) => setDraft({ ...draft, projects })}
-                            onLocalesChange={(locales) => setDraft({ ...draft, locales })}
+                            // Functional updates: one action often changes projects *and* locales,
+                            // and spreading the captured draft would undo the first change.
+                            onChange={(projects) => setDraft((current) => (current ? { ...current, projects } : current))}
+                            onLocalesChange={(locales) => setDraft((current) => (current ? { ...current, locales } : current))}
                         />
                     )}
 

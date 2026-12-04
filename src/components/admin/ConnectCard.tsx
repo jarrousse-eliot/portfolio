@@ -75,7 +75,7 @@ const ConnectCard: FunctionComponent<ConnectCardProps> = ({
                         value={token}
                         onChange={(event) => setToken(event.target.value)}
                         placeholder="github_pat_…"
-                        autoComplete="off"
+                        autoComplete="new-password"
                         spellCheck={false}
                     />
                     {prefixNote && <span className="admin-hint">{prefixNote}</span>}
@@ -123,7 +123,8 @@ const ConnectCard: FunctionComponent<ConnectCardProps> = ({
 
             <p className="admin-hint">
                 The token is only sent to <code>api.github.com</code> — this site has no server. It stays in this browser tab unless you
-                tick the box, and “Disconnect” deletes it.
+                tick the box, and “Disconnect” deletes it. A token kept on this device is readable by every other site published under
+                the same GitHub Pages domain, so leave the box unticked on a shared computer.
             </p>
         </section>
     );

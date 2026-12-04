@@ -17,11 +17,15 @@ const failureDetail = (error: unknown): string =>
         ? [error.message, error.hint].filter(Boolean).join(' ')
         : describeUnknown(error);
 
+/**
+ * Never echo token characters: the log is shown on screen, mirrored to the console
+ * and copied to the clipboard, so only the length of the pasted value is reported.
+ */
 const tokenCheck = (token: string): CheckResult => {
-    const shape = `${token.slice(0, 11)}… (${token.length} characters)`;
+    const shape = `(${token.length} characters)`;
 
     if (token.startsWith('github_pat_')) {
-        return { id: 'token', label: 'Token format', state: 'ok', detail: `Fine-grained personal access token, ${shape}.` };
+        return { id: 'token', label: 'Token format', state: 'ok', detail: `Fine-grained personal access token ${shape}.` };
     }
 
     if (token.startsWith('ghp_')) {
@@ -29,7 +33,7 @@ const tokenCheck = (token: string): CheckResult => {
             id: 'token',
             label: 'Token format',
             state: 'warn',
-            detail: `Classic token (${shape}). It needs the "repo" scope to write content.`,
+            detail: `Classic token ${shape}. It needs the "repo" scope to write content.`,
         };
     }
 
@@ -38,7 +42,7 @@ const tokenCheck = (token: string): CheckResult => {
             id: 'token',
             label: 'Token format',
             state: 'warn',
-            detail: `This looks like an OAuth or app token (${shape}), not a personal access token. Fine-grained PATs start with github_pat_.`,
+            detail: `This looks like an OAuth or app token ${shape}, not a personal access token. Fine-grained PATs start with github_pat_.`,
         };
     }
 
@@ -46,7 +50,7 @@ const tokenCheck = (token: string): CheckResult => {
         id: 'token',
         label: 'Token format',
         state: 'warn',
-        detail: `Unrecognised prefix (${shape}). Continuing — the next check asks GitHub directly.`,
+        detail: `Unrecognised prefix ${shape}. Continuing — the next check asks GitHub directly.`,
     };
 };
 
