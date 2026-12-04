@@ -8,6 +8,7 @@ interface TextFieldProps {
     hint?: string;
     type?: 'text' | 'url' | 'email' | 'tel' | 'number' | 'password' | 'date';
     multiline?: boolean;
+    rows?: number;
     min?: number;
     max?: number;
     step?: number;
@@ -21,6 +22,7 @@ export const TextField: FunctionComponent<TextFieldProps> = ({
     hint,
     type = 'text',
     multiline = false,
+    rows,
     min,
     max,
     step,
@@ -28,7 +30,7 @@ export const TextField: FunctionComponent<TextFieldProps> = ({
     <label className="admin-field">
         <span>{label}</span>
         {multiline ? (
-            <textarea value={value} placeholder={placeholder} onChange={(event) => onChange(event.target.value)} />
+            <textarea rows={rows} value={value} placeholder={placeholder} onChange={(event) => onChange(event.target.value)} />
         ) : (
             <input
                 type={type}

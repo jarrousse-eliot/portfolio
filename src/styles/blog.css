@@ -96,13 +96,73 @@
   margin: 0 0 14px;
 }
 
-.post__body ul {
+.post__body ul,
+.post__body ol {
   margin: 0 0 14px;
   padding-left: 20px;
 }
 
 .post__body li {
   margin-bottom: 6px;
+}
+
+.post__body a {
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+
+.post__body a:hover {
+  color: var(--primary-accent);
+}
+
+.post__body strong {
+  font-weight: 600;
+}
+
+.post__body code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--surface);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+}
+
+.post__body pre {
+  margin: 0 0 16px;
+  padding: 14px;
+  border-radius: var(--radius-tile);
+  background: var(--surface);
+  overflow-x: auto;
+}
+
+.post__body pre code {
+  padding: 0;
+  background: none;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.post__body blockquote {
+  margin: 0 0 16px;
+  padding: 2px 0 2px 16px;
+  border-left: 2px solid var(--primary-accent);
+  color: var(--text-secondary);
+}
+
+.post__body blockquote p {
+  margin: 0;
+}
+
+.post__body hr {
+  margin: 24px 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+.post__body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-tile);
 }
 
 /* ── Compact list on the home page ────────────────────────── */

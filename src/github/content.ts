@@ -1,8 +1,10 @@
 import { GITHUB } from './config';
-import { gitHubFailure, isGitHubFailure, readFile } from './client';
+import { gitHubFailure, isGitHubFailure, listDir, readFile } from './client';
+import type { DirEntry } from './client';
 import { describeUnknown, logError, logInfo, logSuccess, logWarn } from './log';
 import type { Formation } from '../data/formations';
 import type { Project, TagFile } from '../data/projects';
+import { parsePost, slugFromPath, toMarkdown } from '../data/posts';
 import type { Post } from '../data/posts';
 import { profile as bundledProfile } from '../data/profile';
 import type { Profile } from '../data/profile';
@@ -32,7 +34,6 @@ export type LoadedContent = {
 export const PATHS = {
     formations: 'src/data/formations.json',
     projects: 'src/data/projects.json',
-    posts: 'src/data/posts.json',
     tags: 'src/data/tags.json',
     profile: 'src/data/profile.json',
     locales: {
@@ -40,7 +41,11 @@ export const PATHS = {
         fr: 'src/locales/fr/projects.json',
         de: 'src/locales/de/projects.json',
     } as Record<Language, string>,
+    /** One Markdown file per article. */
+    postsDir: 'content/blog',
 } as const;
+
+export const postPath = (slug: string): string => `${PATHS.postsDir}/${slug}.md`;
 
 const readSection = async <T>(token: string, path: string): Promise<{ sha: string; value: T }> => {
     const file = await readFile(token, path);
@@ -58,17 +63,47 @@ const readSection = async <T>(token: string, path: string): Promise<{ sha: strin
     }
 };
 
+/** Reads every .md file of content/blog; a missing folder simply means no articles yet. */
+const readPosts = async (token: string): Promise<{ posts: Post[]; shas: Record<string, string> }> => {
+    let entries: DirEntry[];
+
+    try {
+        entries = await listDir(token, PATHS.postsDir);
+    } catch (error) {
+        if (isGitHubFailure(error) && error.status === 404) {
+            logWarn(`${PATHS.postsDir} does not exist on ${GITHUB.branch}`, 'The blog starts empty; the first save creates the folder.');
+            return { posts: [], shas: {} };
+        }
+
+        throw error;
+    }
+
+    const shas: Record<string, string> = {};
+    const files = entries.filter((entry) => entry.name.toLowerCase().endsWith('.md'));
+
+    const posts = await Promise.all(
+        files.map(async (entry) => {
+            const file = await readFile(token, entry.path);
+            shas[entry.path] = file.sha;
+            return parsePost(file.text, slugFromPath(entry.path));
+        })
+    );
+
+    logInfo(`Loaded ${PATHS.postsDir}`, `${posts.length} article${posts.length === 1 ? '' : 's'}`);
+    return { posts, shas };
+};
+
 export const loadContent = async (token: string): Promise<LoadedContent> => {
     logInfo(`Reading the site content from ${GITHUB.owner}/${GITHUB.repo}@${GITHUB.branch}`);
 
-    const [formations, projects, posts, tags, en, fr, de] = await Promise.all([
+    const [formations, projects, tags, en, fr, de, articles] = await Promise.all([
         readSection<Formation[]>(token, PATHS.formations),
         readSection<Project[]>(token, PATHS.projects),
-        readSection<Post[]>(token, PATHS.posts),
         readSection<TagFile>(token, PATHS.tags),
         readSection<ProjectLocale>(token, PATHS.locales.en),
         readSection<ProjectLocale>(token, PATHS.locales.fr),
         readSection<ProjectLocale>(token, PATHS.locales.de),
+        readPosts(token),
     ]);
 
     const created: string[] = [];
@@ -90,7 +125,7 @@ export const loadContent = async (token: string): Promise<LoadedContent> => {
     const draft: Draft = {
         formations: formations.value,
         projects: projects.value,
-        posts: posts.value,
+        posts: articles.posts,
         tags: tags.value,
         profile: profile.value,
         locales: { en: en.value, fr: fr.value, de: de.value },
@@ -99,11 +134,11 @@ export const loadContent = async (token: string): Promise<LoadedContent> => {
     const shas: Record<string, string> = {
         [PATHS.formations]: formations.sha,
         [PATHS.projects]: projects.sha,
-        [PATHS.posts]: posts.sha,
         [PATHS.tags]: tags.sha,
         [PATHS.locales.en]: en.sha,
         [PATHS.locales.fr]: fr.sha,
         [PATHS.locales.de]: de.sha,
+        ...articles.shas,
     };
 
     if (profile.sha) shas[PATHS.profile] = profile.sha;
@@ -115,21 +150,41 @@ export const loadContent = async (token: string): Promise<LoadedContent> => {
 
 export const serialise = (value: unknown): string => `${JSON.stringify(value, null, 4)}\n`;
 
-export type ContentChange = { path: string; value: unknown };
+/**
+ * - json: a whole JSON file to rewrite
+ * - markdown: one article file to write (new or updated)
+ * - delete: an article file removed from the draft
+ */
+export type ContentChange =
+    | { kind: 'json'; path: string; value: unknown }
+    | { kind: 'markdown'; path: string; text: string }
+    | { kind: 'delete'; path: string };
 
 export const diffContent = (draft: Draft, base: Draft): ContentChange[] => {
     const changes: ContentChange[] = [];
     const compare = (path: string, value: unknown, original: unknown) => {
-        if (JSON.stringify(value) !== JSON.stringify(original)) changes.push({ path, value });
+        if (JSON.stringify(value) !== JSON.stringify(original)) changes.push({ kind: 'json', path, value });
     };
 
     compare(PATHS.formations, draft.formations, base.formations);
     compare(PATHS.projects, draft.projects, base.projects);
-    compare(PATHS.posts, draft.posts, base.posts);
     compare(PATHS.tags, draft.tags, base.tags);
     compare(PATHS.profile, draft.profile, base.profile);
 
     for (const language of LANGUAGES) compare(PATHS.locales[language], draft.locales[language], base.locales[language]);
+
+    const original = new Map(base.posts.map((post) => [post.slug, post]));
+
+    for (const post of draft.posts) {
+        const text = toMarkdown(post);
+        const previous = original.get(post.slug);
+        if (!previous || toMarkdown(previous) !== text) changes.push({ kind: 'markdown', path: postPath(post.slug), text });
+    }
+
+    const kept = new Set(draft.posts.map((post) => post.slug));
+    for (const post of base.posts) {
+        if (!kept.has(post.slug)) changes.push({ kind: 'delete', path: postPath(post.slug) });
+    }
 
     return changes;
 };

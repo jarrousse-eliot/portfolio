@@ -7,7 +7,7 @@ import LogPanel from '../components/admin/LogPanel';
 import ProfileEditor from '../components/admin/ProfileEditor';
 import ProjectsEditor from '../components/admin/ProjectsEditor';
 import SkillsEditor from '../components/admin/SkillsEditor';
-import { getUser, isGitHubFailure, writeFile } from '../github/client';
+import { deleteFile, getUser, isGitHubFailure, writeFile } from '../github/client';
 import type { GhUser, GitHubFailure } from '../github/client';
 import { GITHUB } from '../github/config';
 import { diffContent, loadContent, serialise } from '../github/content';
@@ -184,9 +184,18 @@ const Admin: FunctionComponent = () => {
         try {
             for (const change of changes) {
                 const fileName = change.path.split('/').pop() ?? change.path;
+
+                if (change.kind === 'delete') {
+                    await deleteFile(token, change.path, nextShas[change.path] ?? '', `content: remove ${fileName} from the site editor`);
+                    delete nextShas[change.path];
+                    committed.push(change.path);
+                    logSuccess(`Deleted ${change.path}`);
+                    continue;
+                }
+
                 const result = await writeFile(token, {
                     path: change.path,
-                    text: serialise(change.value),
+                    text: change.kind === 'json' ? serialise(change.value) : change.text,
                     sha: nextShas[change.path],
                     message: `content: update ${fileName} from the site editor`,
                 });

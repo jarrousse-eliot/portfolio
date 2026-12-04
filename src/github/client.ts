@@ -268,6 +268,49 @@ export const readFile = async (token: string, filePath: string): Promise<{ sha: 
     }
 };
 
+export type DirEntry = { name: string; path: string; sha: string };
+
+/** Lists the files of a folder; folders and submodules are left out. */
+export const listDir = async (token: string, dirPath: string): Promise<DirEntry[]> => {
+    const path = `/repos/${GITHUB.owner}/${GITHUB.repo}/contents/${dirPath}?ref=${GITHUB.branch}`;
+    const body = await request(path, token);
+
+    let data: unknown;
+
+    try {
+        data = JSON.parse(body);
+    } catch {
+        throw gitHubFailure(`GitHub returned an unreadable answer for ${dirPath}.`, 502, { path, hint: body.slice(0, 200) });
+    }
+
+    if (!Array.isArray(data)) {
+        throw gitHubFailure(`${dirPath} is a file on ${GITHUB.branch}, not a folder.`, 422, { path });
+    }
+
+    return data
+        .filter((entry): entry is { name: string; path: string; sha: string; type?: string } => {
+            const item = entry as { name?: unknown; path?: unknown; sha?: unknown };
+            return typeof item.name === 'string' && typeof item.path === 'string' && typeof item.sha === 'string';
+        })
+        .filter((entry) => (entry.type ?? 'file') === 'file')
+        .map((entry) => ({ name: entry.name, path: entry.path, sha: entry.sha }));
+};
+
+export const deleteFile = async (
+    token: string,
+    filePath: string,
+    sha: string,
+    message: string
+): Promise<void> => {
+    logInfo(`Deleting ${filePath}`);
+
+    await request(`/repos/${GITHUB.owner}/${GITHUB.repo}/contents/${filePath}`, token, {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message, sha, branch: GITHUB.branch }),
+    });
+};
+
 export const writeFile = async (
     token: string,
     file: { path: string; text: string; sha?: string; message: string }

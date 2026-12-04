@@ -21,8 +21,9 @@ const BlogEditor: FunctionComponent<BlogEditorProps> = ({ posts, onChange }) => 
     return (
         <div>
             <p className="admin-hint">
-                Articles are stored in <code>src/data/posts.json</code> and written in the language you type them in — there is one
-                version per article, not one per language. The newest date is shown first.
+                Each article is a Markdown file in <code>content/blog/</code>: the title, date and summary live at the top of the
+                file, the body is Markdown. There is one version per article, in the language you write it in. The newest date is
+                shown first. Removing an article deletes its file when you save.
             </p>
 
             {posts.length === 0 && <p className="admin-hint">No articles yet — “Add article” creates the first one.</p>}
@@ -63,11 +64,12 @@ const BlogEditor: FunctionComponent<BlogEditorProps> = ({ posts, onChange }) => 
                         hint="One or two lines shown in the list and on the home page."
                     />
                     <TextField
-                        label="Body"
+                        label="Body (Markdown)"
                         value={post.body}
                         onChange={(value) => update(index, { body: value })}
                         multiline
-                        hint="Plain text: a blank line starts a paragraph, “## ” a heading, “- ” a list item."
+                        rows={14}
+                        hint="# heading, **bold**, *italic*, `code`, [link](https://…), - list, > quote, ```code block```."
                     />
                 </article>
             ))}
