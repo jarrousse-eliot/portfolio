@@ -2,10 +2,15 @@
     {
         "degree": "engineering",
         "school": "ESIEA",
-        "year": "2022-2025",
+        "year": "2022-2026 (Now)",
         "logo": "https://www.esiea.fr/wp-content/uploads/2020/05/logo-esiea.png",
         "link": "https://www.esiea.fr",
-        "skills": ["Cybersecurity", "AdvancedProgramming", "Agile", "MachineLearning"]
+        "skills": [
+            "Cybersecurity",
+            "AdvancedProgramming",
+            "Agile",
+            "MachineLearning"
+        ]
     },
     {
         "degree": "preparatory",
@@ -13,6 +18,11 @@
         "year": "2020-2022",
         "logo": "https://www.esiea.fr/wp-content/uploads/2020/05/logo-esiea.png",
         "link": "https://www.esiea.fr",
-        "skills": ["SoftwareEngineering", "WebDevelopment", "DatabaseManagement", "TeamCollaboration"]
+        "skills": [
+            "SoftwareEngineering",
+            "WebDevelopment",
+            "DatabaseManagement",
+            "TeamCollaboration"
+        ]
     }
 ]
