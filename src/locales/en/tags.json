@@ -12,13 +12,24 @@
     "WebDevelopment": "Web Development",
     "DatabaseManagement": "Database Management",
     "TeamCollaboration": "Team Collaboration",
+    "CSharp": "C#",
+    "MUI": "MUI",
+    "Mathematics": "Mathematics",
+    "Physics": "Physics",
+    "EngineeringFundamentals": "Engineering Fundamentals",
+    "ProblemSolving": "Problem Solving",
+    "Communication": "Communication",
+    "Leadership": "Leadership",
+    "CriticalThinking": "Critical Thinking",
     "type": {
         "method": "method",
         "ptype": "project type",
         "language": "language",
         "prog-language": "programmation language",
         "framework": "framework",
-        "application": "application"
+        "application": "application",
+        "hard-skill": "hard skill",
+        "soft-skill": "soft skill"
     },
     "category": {
         "web": "web",

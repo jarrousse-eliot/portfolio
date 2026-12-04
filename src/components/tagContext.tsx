@@ -1,81 +1,67 @@
-import type { FunctionComponent, MouseEvent } from 'react';
-import * as React from 'react';
-import type { Tag } from '../data/projects.ts';
-import { tags, technologies } from '../data/projects.ts';
+import { useEffect, useRef, useState } from 'react';
+import type { FunctionComponent } from 'react';
 import { useTranslation } from 'react-i18next';
+import { tags, technologies } from '../data/projects.ts';
 import ProgressBar from './ProgressBar';
-import { Popover } from '@mui/material';
 
 interface TagProps {
-    tag: string, 
+    tag: string;
 }
-
 
 const TagContext: FunctionComponent<TagProps> = ({ tag }) => {
     const { t } = useTranslation();
+    const [open, setOpen] = useState(false);
+    const wrapper = useRef<HTMLSpanElement>(null);
+    const meta = tags[tag] ?? technologies[tag];
 
-    let mytag: Tag | undefined = tags[tag];
+    useEffect(() => {
+        if (!open) return;
 
-    if (mytag == undefined) {
-        mytag = technologies[tag];
-        if (mytag == undefined) return <button className="techno">{tag}</button>; 
+        const onPointerDown = (event: MouseEvent) => {
+            if (wrapper.current && !wrapper.current.contains(event.target as Node)) setOpen(false);
+        };
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') setOpen(false);
+        };
+
+        document.addEventListener('mousedown', onPointerDown);
+        document.addEventListener('keydown', onKeyDown);
+
+        return () => {
+            document.removeEventListener('mousedown', onPointerDown);
+            document.removeEventListener('keydown', onKeyDown);
+        };
+    }, [open]);
+
+    if (!meta) {
+        return <span className="techno techno--plain">{tag}</span>;
     }
 
-    const [anchorEl, setAnchorEl] = React.useState<HTMLButtonElement | null>(null);
-
-    const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
-        setAnchorEl(event.currentTarget);
-        const elem = event.currentTarget.querySelector(".progressbar #progress");
-        if (elem == null) return;
-        elem.classList.add("prog-animation-ease-in");
-    };
-
-    const handleClose = () => {
-        setAnchorEl(null);
-    };
-
-    const open = Boolean(anchorEl);
-    const id = open ? `${mytag.name}-popover` : undefined;
-
     return (
-        <>
-            <button aria-describedby={id} onClick={handleClick} className="techno">
-                {t(tag, { ns: "tags" })}
+        <span className="tag" ref={wrapper}>
+            <button type="button" className="techno" onClick={() => setOpen((value) => !value)} aria-expanded={open}>
+                {t(tag, { ns: 'tags' })}
             </button>
-            <Popover
-                id={id}
-                open={open}
-                anchorEl={anchorEl}
-                onClose={handleClose}
-                anchorOrigin={{
-                    vertical: 'top',
-                    horizontal: 'left',
-                }}
-                transformOrigin={{
-                    vertical: 'bottom',
-                    horizontal: 'left',
-                }}
-            >
-                <div style={{padding: '0% 5%'}}>
-                <div className="inline-flex">
-                    <h3>{mytag.name}</h3>
-                    { mytag.category != undefined ? (<p>
-                        &#123;{t(`category.${mytag.category}`, { ns: "tags" })}&#125;</p>) : (<></>) }
-                </div>
-                <p className="subtitle">{t(`type.${mytag.type}`, { ns: "tags" })}</p>
-                { mytag.mastery != undefined ? (
-                    <><p className="label">Mastery</p>
-                    <div style={{"display": "flex"}}>
-                    <div style={{"width": "150px", "height": "fit-content", "alignSelf": "center"}}>
-                        <ProgressBar max={10} value={mytag.mastery == undefined ? 5 : mytag.mastery} animation=""/>
-                    </div>
-                    <p style={{"margin": "5px"}}>{mytag.mastery == undefined ? 5 : mytag.mastery}/10</p>
-                    </div></>) : (<></>)}
-                </div>
-            </Popover>
-        </>  
-    )
-
-}
+            {open && (
+                <span className="tag-popover" role="dialog" aria-label={meta.name}>
+                    <span className="tag-popover__head">
+                        <strong>{meta.name}</strong>
+                        {meta.category !== undefined && (
+                            <em>{`{${t(`category.${meta.category}`, { ns: 'tags' })}}`}</em>
+                        )}
+                    </span>
+                    <span className="tag-popover__type">{t(`type.${meta.type}`, { ns: 'tags' })}</span>
+                    {meta.mastery !== undefined && (
+                        <span className="tag-popover__mastery">
+                            <span className="label">{t('mastery')}</span>
+                            <ProgressBar max={10} value={meta.mastery} />
+                            <span className="tag-popover__score">{meta.mastery}/10</span>
+                        </span>
+                    )}
+                </span>
+            )}
+        </span>
+    );
+};
 
 export default TagContext;

@@ -1,0 +1,438 @@
+.admin {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: calc(var(--header-height) + 24px) 22px 40px;
+}
+
+.admin__head {
+  margin-bottom: 8px;
+}
+
+.admin__title {
+  font-size: 26px;
+}
+
+.admin__sub {
+  color: var(--text-secondary);
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+/* ── Cards ─────────────────────────────────────────────────── */
+.admin-card {
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 18px;
+  margin: 14px 0;
+}
+
+.admin-card__title {
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.admin-item {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-tile);
+  padding: 14px;
+  margin: 12px 0;
+}
+
+.admin-item__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.admin-item__title {
+  font-weight: 600;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.admin-item__actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+/* ── Fields ────────────────────────────────────────────────── */
+.admin-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr;
+  margin-bottom: 10px;
+}
+
+@media (min-width: 720px) {
+  .admin-grid--2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.admin-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.admin-field input,
+.admin-field textarea,
+.admin-field select {
+  width: 100%;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-primary);
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.admin-field input:focus-visible,
+.admin-field textarea:focus-visible,
+.admin-field select:focus-visible {
+  outline: 2px solid var(--primary-accent);
+  outline-offset: 1px;
+}
+
+.admin-field textarea {
+  min-height: 70px;
+  resize: vertical;
+}
+
+.admin-hint {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.admin-card > .admin-hint {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.admin-hint code,
+.admin-steps code {
+  background: var(--button-background);
+  border-radius: 4px;
+  padding: 1px 4px;
+  font-size: 11px;
+}
+
+/* ── Chips ─────────────────────────────────────────────────── */
+.admin-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.admin-chip {
+  font: inherit;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.admin-chip[aria-pressed='true'] {
+  background: var(--primary-accent);
+  border-color: var(--primary-accent);
+  color: #0d0d0d;
+}
+
+.admin-chip:hover {
+  border-color: var(--primary-accent);
+}
+
+/* ── Connection ────────────────────────────────────────────── */
+.admin-steps {
+  margin: 0 0 12px;
+  padding-left: 20px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.admin-steps li {
+  margin-bottom: 4px;
+}
+
+.admin-steps a {
+  color: var(--primary-accent);
+}
+
+.admin-connect {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.admin-connect .admin-field {
+  flex: 1 1 260px;
+}
+
+.admin-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.admin-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--surface);
+  border-radius: var(--radius-tile);
+  padding: 10px 14px;
+  margin: 12px 0;
+  font-size: 13px;
+}
+
+.admin-account {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--button-background);
+}
+
+.admin-bar__actions {
+  display: flex;
+  gap: 6px;
+}
+
+/* ── Buttons ───────────────────────────────────────────────── */
+.admin-btn-sm {
+  font: inherit;
+  font-size: 12px;
+  padding: 6px 10px;
+  min-width: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.admin-btn-sm:hover:not(:disabled) {
+  border-color: var(--primary-accent);
+}
+
+.admin-btn-sm:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.admin-btn-sm--danger:hover:not(:disabled) {
+  border-color: #c0392b;
+  color: #c0392b;
+}
+
+.admin .btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.admin .btn:disabled:hover {
+  background: transparent;
+  color: var(--text-primary);
+}
+
+/* ── Tabs ──────────────────────────────────────────────────── */
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 16px 0 8px;
+}
+
+.admin-tab {
+  font: inherit;
+  font-size: 13px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.admin-tab[aria-selected='true'] {
+  background: var(--primary-accent);
+  border-color: var(--primary-accent);
+  color: #0d0d0d;
+}
+
+/* ── Translations block ────────────────────────────────────── */
+.admin-lang {
+  border-top: 1px dashed var(--border);
+  margin-top: 10px;
+  padding-top: 10px;
+}
+
+.admin-lang__label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+/* ── Save bar ──────────────────────────────────────────────── */
+.admin-savebar {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  background: var(--background);
+  border-top: 1px solid var(--border);
+  padding: 12px 0 16px;
+  margin-top: 8px;
+}
+
+.admin-status {
+  font-size: 12px;
+}
+
+.admin-status--ok {
+  color: var(--primary-accent);
+}
+
+.admin-status--error {
+  color: #c0392b;
+}
+
+/* ── Errors & connection check ─────────────────────────────── */
+.admin-status__hint {
+  display: block;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.admin-checks {
+  list-style: none;
+  margin: 12px 0 8px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.admin-check-row__text {
+  overflow-wrap: anywhere;
+}
+
+.admin-check-row__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-top: 4px;
+  flex-shrink: 0;
+  background: var(--text-secondary);
+}
+
+.admin-check-row--ok .admin-check-row__dot {
+  background: var(--primary-accent);
+}
+
+.admin-check-row--warn .admin-check-row__dot {
+  background: #d68910;
+}
+
+.admin-check-row--fail .admin-check-row__dot {
+  background: #c0392b;
+}
+
+.admin-check-row--fail strong {
+  color: #c0392b;
+}
+
+/* ── Connection log ────────────────────────────────────────── */
+.admin-log__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.admin-log__head .admin-card__title {
+  margin-bottom: 0;
+}
+
+.admin-log__list {
+  list-style: none;
+  margin: 0;
+  padding: 10px;
+  max-height: 280px;
+  overflow-y: auto;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-tile);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.admin-log__row {
+  display: flex;
+  gap: 8px;
+  padding: 2px 0;
+  overflow-wrap: anywhere;
+}
+
+.admin-log__time {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+}
+
+.admin-log__row--error .admin-log__message {
+  color: #c0392b;
+}
+
+.admin-log__row--warn .admin-log__message {
+  color: #b9770e;
+}
+
+.admin-log__row--success .admin-log__message {
+  color: var(--primary-accent);
+}
+
+.admin-log__detail {
+  opacity: 0.85;
+}

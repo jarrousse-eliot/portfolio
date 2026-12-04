@@ -1,22 +1,65 @@
-.tagContext {
-    background-color: var(--background);
-    border-style: solid;
-    border-width: 1px;
-    border-color: var(--text-secondary);
-    border-radius: 10px;
-    padding: 10px;
-    margin-bottom: 5%;
-}
-.tagContext h3 {
-    margin: 5% 0;
+.tag {
+  position: relative;
+  display: inline-flex;
 }
 
-.tagContext .inline-flex p {
-    margin: 0 10px;
+.tag-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 50;
+  width: 240px;
+  padding: 14px;
+  display: block;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
 }
 
+.tag-popover__head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 2px;
+}
 
-@media (max-width: 767px) {
-    .tagContext { 
-    }
+.tag-popover__head strong {
+  font-size: 14px;
+}
+
+.tag-popover__head em {
+  font-style: normal;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.tag-popover__type {
+  display: block;
+  font-size: 11px;
+  font-style: italic;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+.tag-popover__mastery {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tag-popover__mastery .label {
+  font-size: 11px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.tag-popover__mastery .progressbar {
+  flex: 1;
+  min-width: 70px;
+}
+
+.tag-popover__score {
+  font-size: 11px;
+  white-space: nowrap;
 }

@@ -16,6 +16,11 @@ export type Project = {
 }
 
 import tagJson from "./tags.json";
+
+export type TagFile = {
+    tags: Record<string, Tag>
+    technologies: Record<string, Tag>
+};
 export const tags: Record<string, Tag> = tagJson.tags as Record<string, Tag>;
 
 export const technologies: Record<string, Tag> = tagJson.technologies as Record<string, Tag>;

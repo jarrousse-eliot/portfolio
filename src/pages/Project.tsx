@@ -23,8 +23,8 @@ function scoreProject(
     if (!query.trim()) return 1;
     const q = query.toLowerCase();
 
-    const projectName = t('name', { ns: project.title }).toLowerCase();
-    const projectDesc = t('description', { ns: project.title }).toLowerCase();
+    const projectName = t('name', { ns: project.title, defaultValue: project.title }).toLowerCase();
+    const projectDesc = t('description', { ns: project.title, defaultValue: project.description }).toLowerCase();
     const techNames = project.technologies.map(k => getTagName(k, t).toLowerCase());
     const tagNames = project.tags.map(k => getTagName(k, t).toLowerCase());
 
@@ -46,7 +46,11 @@ const Projects: FunctionComponent = () => {
     const toggleTag = (key: string) => {
         setActiveTags(prev => {
             const next = new Set(prev);
-            next.has(key) ? next.delete(key) : next.add(key);
+            if (next.has(key)) {
+                next.delete(key);
+            } else {
+                next.add(key);
+            }
             return next;
         });
     };
@@ -69,7 +73,7 @@ const Projects: FunctionComponent = () => {
 
     return (
         <section className="page">
-            <h2>{t('nav.projects', { ns: 'common' })}</h2>
+            <h1 className="page__title">{t('nav.projects', { ns: 'common' })}</h1>
 
             {/* Search bar */}
             <div className="projects-search-bar">
@@ -135,8 +139,8 @@ const Projects: FunctionComponent = () => {
             ) : (
                 filteredAndSorted.map((project, idx) => (
                     <div key={idx} className="project-card">
-                        <h1>{t(`${project.title}.name`, { ns: 'projects' })}</h1>
-                        <p>{t(`${project.title}.description`, { ns: 'projects' })}</p>
+                        <h2>{t(`${project.title}.name`, { ns: 'projects', defaultValue: project.title })}</h2>
+                        <p>{t(`${project.title}.description`, { ns: 'projects', defaultValue: project.description })}</p>
                         <p className="taglist">
                             <strong>Tech:</strong>
                             {project.technologies.map((techno, i) => (

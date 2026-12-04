@@ -1,5 +1,6 @@
 {
     "portfolio": {
+        "name": "Portfolio",
         "title": "Portfolio",
         "description": "Here you can find a selection of my projects that demonstrate my skills and experience in various areas of software development."
     },

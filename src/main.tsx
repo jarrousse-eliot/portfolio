@@ -7,6 +7,8 @@ import './styles/navbar.css';
 import './styles/context.css';
 import './styles/tagContext.css';
 import './styles/progressbar.css';
+import './styles/profile.css';
+import './styles/formations.css';
 
 import './i18n.ts';
 

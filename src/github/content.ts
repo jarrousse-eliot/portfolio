@@ -1,0 +1,128 @@
+import { GITHUB } from './config';
+import { gitHubFailure, isGitHubFailure, readFile } from './client';
+import { describeUnknown, logError, logInfo, logSuccess, logWarn } from './log';
+import type { Formation } from '../data/formations';
+import type { Project, TagFile } from '../data/projects';
+import { profile as bundledProfile } from '../data/profile';
+import type { Profile } from '../data/profile';
+
+export const LANGUAGES = ['en', 'fr', 'de'] as const;
+export type Language = (typeof LANGUAGES)[number];
+
+export type ProjectText = { name: string; description: string };
+export type ProjectLocale = Record<string, ProjectText>;
+
+export type Draft = {
+    formations: Formation[];
+    projects: Project[];
+    tags: TagFile;
+    profile: Profile;
+    locales: Record<Language, ProjectLocale>;
+};
+
+export type LoadedContent = {
+    draft: Draft;
+    shas: Record<string, string>;
+    /** Files absent from the branch; the first save creates them. */
+    created: string[];
+};
+
+export const PATHS = {
+    formations: 'src/data/formations.json',
+    projects: 'src/data/projects.json',
+    tags: 'src/data/tags.json',
+    profile: 'src/data/profile.json',
+    locales: {
+        en: 'src/locales/en/projects.json',
+        fr: 'src/locales/fr/projects.json',
+        de: 'src/locales/de/projects.json',
+    } as Record<Language, string>,
+} as const;
+
+const readSection = async <T>(token: string, path: string): Promise<{ sha: string; value: T }> => {
+    const file = await readFile(token, path);
+
+    try {
+        const value = JSON.parse(file.text) as T;
+        logInfo(`Loaded ${path}`, `${file.text.length} characters`);
+        return { sha: file.sha, value };
+    } catch (error) {
+        logError(`${path} is not valid JSON`, describeUnknown(error));
+        throw gitHubFailure(`${path} on ${GITHUB.branch} is not valid JSON, so the editor cannot load it.`, 422, {
+            path,
+            hint: 'Fix the syntax in the repository (a build would fail too), then press "Reload from GitHub".',
+        });
+    }
+};
+
+export const loadContent = async (token: string): Promise<LoadedContent> => {
+    logInfo(`Reading the site content from ${GITHUB.owner}/${GITHUB.repo}@${GITHUB.branch}`);
+
+    const [formations, projects, tags, en, fr, de] = await Promise.all([
+        readSection<Formation[]>(token, PATHS.formations),
+        readSection<Project[]>(token, PATHS.projects),
+        readSection<TagFile>(token, PATHS.tags),
+        readSection<ProjectLocale>(token, PATHS.locales.en),
+        readSection<ProjectLocale>(token, PATHS.locales.fr),
+        readSection<ProjectLocale>(token, PATHS.locales.de),
+    ]);
+
+    const created: string[] = [];
+    let profile: { sha?: string; value: Profile };
+
+    try {
+        profile = await readSection<Profile>(token, PATHS.profile);
+    } catch (error) {
+        if (!isGitHubFailure(error) || error.status !== 404) throw error;
+
+        logWarn(
+            `${PATHS.profile} does not exist on ${GITHUB.branch}`,
+            'Using the copy bundled with the site; the first save creates the file.'
+        );
+        profile = { value: structuredClone(bundledProfile) };
+        created.push(PATHS.profile);
+    }
+
+    const draft: Draft = {
+        formations: formations.value,
+        projects: projects.value,
+        tags: tags.value,
+        profile: profile.value,
+        locales: { en: en.value, fr: fr.value, de: de.value },
+    };
+
+    const shas: Record<string, string> = {
+        [PATHS.formations]: formations.sha,
+        [PATHS.projects]: projects.sha,
+        [PATHS.tags]: tags.sha,
+        [PATHS.locales.en]: en.sha,
+        [PATHS.locales.fr]: fr.sha,
+        [PATHS.locales.de]: de.sha,
+    };
+
+    if (profile.sha) shas[PATHS.profile] = profile.sha;
+
+    logSuccess('Site content loaded', created.length > 0 ? `Missing: ${created.join(', ')}` : undefined);
+
+    return { draft, shas, created };
+};
+
+export const serialise = (value: unknown): string => `${JSON.stringify(value, null, 4)}\n`;
+
+export type ContentChange = { path: string; value: unknown };
+
+export const diffContent = (draft: Draft, base: Draft): ContentChange[] => {
+    const changes: ContentChange[] = [];
+    const compare = (path: string, value: unknown, original: unknown) => {
+        if (JSON.stringify(value) !== JSON.stringify(original)) changes.push({ path, value });
+    };
+
+    compare(PATHS.formations, draft.formations, base.formations);
+    compare(PATHS.projects, draft.projects, base.projects);
+    compare(PATHS.tags, draft.tags, base.tags);
+    compare(PATHS.profile, draft.profile, base.profile);
+
+    for (const language of LANGUAGES) compare(PATHS.locales[language], draft.locales[language], base.locales[language]);
+
+    return changes;
+};

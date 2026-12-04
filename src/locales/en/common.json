@@ -1,15 +1,40 @@
 {
-  "name": "Eliot Jarrousse", 
+  "name": "Eliot Jarrousse",
   "hello": "Eliot Jarrousse",
   "title": "Master student in Computer Science",
-  "intro": "I am a fourth-year engineering student majoring in cybersecurity at ESIEA. I enjoy working in teams and exploring a wide range of fields. I am familiar with Agile methodologies and comfortable with programming thanks to numerous projects in various languages (C, C#, Java, JavaScript, Python, Lua, Flutter (Dart), HTML/CSS).", 
+  "intro": "I am a fourth-year engineering student majoring in cybersecurity at ESIEA. I enjoy working in teams and exploring a wide range of fields. I am familiar with Agile methodologies and comfortable with programming thanks to numerous projects in various languages (C, C#, Java, JavaScript, Python, Lua, Flutter (Dart), HTML/CSS).",
   "about": {
-     "title": "About me"
-  }, 
+    "title": "About me"
+  },
+  "skills": "Skills",
+  "technologies": "Technologies",
+  "soft_skills": "Soft skills",
+  "mastery": "Mastery",
+  "profile": {
+    "role": "Third-year engineering student in the cybersecurity cycle at ESIEA",
+    "open_to_work": "Open to work · 6-month internship"
+  },
+  "account": {
+    "label": "Account",
+    "edit": "Edit site content"
+  },
+  "menu": {
+    "title": "Site menu",
+    "open": "Open menu",
+    "close": "Close menu",
+    "languages": "Languages",
+    "theme": "Light/dark theme"
+  },
+  "theme": {
+    "light": "Switch to light theme",
+    "dark": "Switch to dark theme"
+  },
   "nav": {
-    "home": "Home", 
-    "formations": "Formations", 
-    "projects": "Projects", 
+    "home": "Home",
+    "formations": "Formations",
+    "projects": "Projects",
+    "blog": "Blog",
+    "work": "Work",
     "contact": "Contact"
   },
   "formations": {
@@ -26,7 +51,16 @@
     "no_results": "No projects found",
     "no_results_hint": "Try adjusting your search or removing some filters.",
     "results_count": "{{count}} project found",
-    "results_count_plural": "{{count}} projects found",
+    "results_count_one": "{{count}} project found",
+    "results_count_other": "{{count}} projects found",
     "reset": "Reset"
+  },
+  "blog": {
+    "intro": "Notes on what I build, learn and break along the way.",
+    "empty": "No articles yet — the first ones are being written."
+  },
+  "work": {
+    "intro": "Internships, team projects and the work I do outside the classroom.",
+    "empty": "Experience will be listed here soon."
   }
 }

@@ -12,13 +12,24 @@
     "WebDevelopment": "Webentwicklung",
     "DatabaseManagement": "Datenbankverwaltung",
     "TeamCollaboration": "Teamzusammenarbeit",
+    "CSharp": "C#",
+    "MUI": "MUI",
+    "Mathematics": "Mathematik",
+    "Physics": "Physik",
+    "EngineeringFundamentals": "Grundlagen der Ingenieurwissenschaften",
+    "ProblemSolving": "Problemlösung",
+    "Communication": "Kommunikation",
+    "Leadership": "Führung",
+    "CriticalThinking": "Kritisches Denken",
     "type": {
         "method": "methode",
         "ptype": "projektart",
         "language": "sprache",
         "prog-language": "programmiersprache",
         "framework": "framework",
-        "application": "anwendung"
+        "application": "anwendung",
+        "hard-skill": "Fachkompetenz",
+        "soft-skill": "Sozialkompetenz"
     },
     "category": {
         "web": "web",

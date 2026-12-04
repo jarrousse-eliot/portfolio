@@ -1,0 +1,84 @@
+.profile-card {
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.profile-card__top {
+  display: flex;
+  gap: 13px;
+  padding: 7px;
+}
+
+.profile-card__photo {
+  flex: none;
+  width: 104px;
+  height: 104px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: var(--surface-strong);
+  overflow: hidden;
+}
+
+.profile-card__photo img {
+  width: 62%;
+  height: auto;
+  opacity: 0.9;
+}
+
+.profile-card__info {
+  min-width: 0;
+  padding-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.profile-card__name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.profile-card__line {
+  font-size: 12px;
+  margin: 0;
+  color: var(--text-primary);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.profile-card__line:hover {
+  color: var(--primary-accent);
+}
+
+.profile-card__role {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--text-secondary);
+}
+
+.profile-card__banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 25px;
+  padding: 5px 13px;
+  background: var(--primary-accent);
+  color: #0d0d0d;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.profile-card__banner:hover {
+  filter: brightness(1.04);
+}
+
+.profile-card__banner i {
+  font-size: 11px;
+}

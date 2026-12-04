@@ -1,15 +1,40 @@
 {
-  "name": "Eliot Jarrousse", 
+  "name": "Eliot Jarrousse",
   "hello": "Eliot Jarrousse",
   "title": "Étudiant en école d'ingénieur spécialisé en cybersécurité",
-  "intro": "Je suis un étudiant en troisième année du cycle ingénieur à l'ESIEA, école d'ingénieur spécialisée en cybersécurité. J'aime travailler en équipe et explorer un large éventail de domaines. Je suis familier avec les méthodologies Agile et à l'aise avec la programmation grâce à de nombreux projets dans divers langages (C, C#, Java, JavaScript, Python, Lua, Flutter (Dart), HTML/CSS).", 
+  "intro": "Je suis un étudiant en troisième année du cycle ingénieur à l'ESIEA, école d'ingénieur spécialisée en cybersécurité. J'aime travailler en équipe et explorer un large éventail de domaines. Je suis familier avec les méthodologies Agile et à l'aise avec la programmation grâce à de nombreux projets dans divers langages (C, C#, Java, JavaScript, Python, Lua, Flutter (Dart), HTML/CSS).",
   "about": {
-     "title": "À propos de moi"
-  }, 
+    "title": "À propos de moi"
+  },
+  "skills": "Compétences",
+  "technologies": "Technologies",
+  "soft_skills": "Compétences humaines",
+  "mastery": "Maîtrise",
+  "profile": {
+    "role": "Étudiant en 3ème année du cycle ingénieur à l'ESIEA",
+    "open_to_work": "Ouvert au travail · stage de 6 mois"
+  },
+  "account": {
+    "label": "Compte",
+    "edit": "Modifier le contenu"
+  },
+  "menu": {
+    "title": "Menu du site",
+    "open": "Ouvrir le menu",
+    "close": "Fermer le menu",
+    "languages": "Langues",
+    "theme": "Thème clair/sombre"
+  },
+  "theme": {
+    "light": "Passer au thème clair",
+    "dark": "Passer au thème sombre"
+  },
   "nav": {
-    "home": "Accueil", 
-    "formations": "Formations", 
-    "projects": "Projets", 
+    "home": "Accueil",
+    "formations": "Formations",
+    "projects": "Projets",
+    "blog": "Blog",
+    "work": "Travail",
     "contact": "Contact"
   },
   "formations": {
@@ -26,7 +51,16 @@
     "no_results": "Aucun projet trouvé",
     "no_results_hint": "Essayez de modifier votre recherche ou de retirer des filtres.",
     "results_count": "{{count}} projet trouvé",
-    "results_count_plural": "{{count}} projets trouvés",
+    "results_count_one": "{{count}} projet trouvé",
+    "results_count_other": "{{count}} projets trouvés",
     "reset": "Réinitialiser"
+  },
+  "blog": {
+    "intro": "Notes sur ce que je construis, apprends et casse en chemin.",
+    "empty": "Aucun article pour le moment — les premiers arrivent bientôt."
+  },
+  "work": {
+    "intro": "Stages, projets d'équipe et le travail que je fais en dehors des cours.",
+    "empty": "L'expérience sera listée ici bientôt."
   }
 }

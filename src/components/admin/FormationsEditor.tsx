@@ -1,0 +1,92 @@
+import type { FunctionComponent } from 'react';
+import type { Formation } from '../../data/formations';
+import { moveItem } from './helpers';
+import { ChipPicker, ItemActions, TextField } from './fields';
+
+interface FormationsEditorProps {
+    formations: Formation[];
+    skills: string[];
+    onChange: (formations: Formation[]) => void;
+}
+
+const FormationsEditor: FunctionComponent<FormationsEditorProps> = ({ formations, skills, onChange }) => {
+    const update = (index: number, patch: Partial<Formation>) => {
+        onChange(formations.map((formation, position) => (position === index ? { ...formation, ...patch } : formation)));
+    };
+
+    const add = () => {
+        onChange([...formations, { degree: 'new-degree', school: '', year: '', logo: '', link: '', skills: [] }]);
+    };
+
+    return (
+        <div>
+            <p className="admin-hint">
+                The order here is the order on the timeline. The degree is a translation key (<code>engineering</code>,{' '}
+                <code>preparatory</code>) — a new value is shown as typed until a translation is added in{' '}
+                <code>src/locales/*/common.json</code>.
+            </p>
+
+            {formations.map((formation, index) => (
+                <article className="admin-item" key={`${formation.school}-${formation.degree}-${index}`}>
+                    <div className="admin-item__head">
+                        <span className="admin-item__title">{formation.school || '(new formation)'}</span>
+                        <ItemActions
+                            onMoveUp={index > 0 ? () => onChange(moveItem(formations, index, -1)) : undefined}
+                            onMoveDown={index < formations.length - 1 ? () => onChange(moveItem(formations, index, 1)) : undefined}
+                            onRemove={() => onChange(formations.filter((_, position) => position !== index))}
+                            removeLabel={`Remove ${formation.school}`}
+                        />
+                    </div>
+
+                    <div className="admin-grid admin-grid--2">
+                        <TextField
+                            label="Degree (translation key)"
+                            value={formation.degree}
+                            onChange={(value) => update(index, { degree: value })}
+                            placeholder="engineering"
+                        />
+                        <TextField
+                            label="School"
+                            value={formation.school}
+                            onChange={(value) => update(index, { school: value })}
+                            placeholder="ESIEA"
+                        />
+                        <TextField
+                            label="Years"
+                            value={formation.year}
+                            onChange={(value) => update(index, { year: value })}
+                            placeholder="2022-2025"
+                        />
+                        <TextField
+                            label="Website"
+                            value={formation.link}
+                            onChange={(value) => update(index, { link: value })}
+                            placeholder="https://…"
+                            type="url"
+                        />
+                        <TextField
+                            label="Logo URL"
+                            value={formation.logo}
+                            onChange={(value) => update(index, { logo: value })}
+                            placeholder="https://…"
+                            type="url"
+                        />
+                    </div>
+
+                    <ChipPicker
+                        label="Skills"
+                        options={skills}
+                        selected={formation.skills}
+                        onChange={(selected) => update(index, { skills: selected })}
+                    />
+                </article>
+            ))}
+
+            <button type="button" className="btn" onClick={add}>
+                Add formation
+            </button>
+        </div>
+    );
+};
+
+export default FormationsEditor;

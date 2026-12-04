@@ -1,15 +1,40 @@
 {
-  "name": "Eliot Jarrousse", 
+  "name": "Eliot Jarrousse",
   "hello": "Eliot Jarrousse",
   "title": "Ingenieurstudent mit Schwerpunkt Cybersicherheit",
   "intro": "Ich bin ein Student im dritten Jahr des Ingenieurstudiums an der ESIEA mit Schwerpunkt Cybersicherheit. Ich arbeite gerne im Team und erkunde viele Bereiche. Ich kenne agile Methoden und bin dank zahlreicher Projekte in verschiedenen Sprachen (C, C#, Java, JavaScript, Python, Lua, Flutter (Dart), HTML/CSS) mit Programmierung vertraut.",
   "about": {
     "title": "Über mich"
   },
+  "skills": "Fähigkeiten",
+  "technologies": "Technologien",
+  "soft_skills": "Soft Skills",
+  "mastery": "Beherrschung",
+  "profile": {
+    "role": "Student im 3. Jahr des Ingenieurstudiums an der ESIEA",
+    "open_to_work": "Offen für Arbeit · 6-monatiges Praktikum"
+  },
+  "account": {
+    "label": "Konto",
+    "edit": "Inhalte bearbeiten"
+  },
+  "menu": {
+    "title": "Seitenmenü",
+    "open": "Menü öffnen",
+    "close": "Menü schließen",
+    "languages": "Sprachen",
+    "theme": "Helles/dunkles Design"
+  },
+  "theme": {
+    "light": "Zum hellen Design wechseln",
+    "dark": "Zum dunklen Design wechseln"
+  },
   "nav": {
     "home": "Startseite",
     "formations": "Ausbildung",
     "projects": "Projekte",
+    "blog": "Blog",
+    "work": "Arbeit",
     "contact": "Kontakt"
   },
   "formations": {
@@ -26,7 +51,16 @@
     "no_results": "Keine Projekte gefunden",
     "no_results_hint": "Versuchen Sie, die Suche anzupassen oder Filter zu entfernen.",
     "results_count": "{{count}} Projekt gefunden",
-    "results_count_plural": "{{count}} Projekte gefunden",
+    "results_count_one": "{{count}} Projekt gefunden",
+    "results_count_other": "{{count}} Projekte gefunden",
     "reset": "Zurücksetzen"
+  },
+  "blog": {
+    "intro": "Notizen zu dem, was ich baue, lerne und zerlege.",
+    "empty": "Noch keine Artikel — die ersten folgen bald."
+  },
+  "work": {
+    "intro": "Praktika, Teamprojekte und meine Arbeit außerhalb des Unterrichts.",
+    "empty": "Erfahrungen werden hier bald aufgeführt."
   }
 }

@@ -1,5 +1,6 @@
 {
     "portfolio": {
+        "name": "Portfolio",
         "title": "Portfolio",
         "description": "Portfolio personnel construit avec React et TypeScript."
     },

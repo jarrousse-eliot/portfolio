@@ -1,113 +1,425 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
-
-.navbar {
-    --top-nav-height: 100px;
-    --bottom-tab-height: 65px;
-    --font-family-sans-serif: "Inter", -apple-system, sans-serif;
-    --transition-speed: 0.2s;
+/* ── Header ───────────────────────────────────────────────── */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 22px;
+  background: var(--background);
 }
 
-
-.page {
-    /* Add padding to the top for the desktop nav AND the bottom for the mobile nav */
-    padding-top: var(--top-nav-height);
-    padding-bottom: var(--bottom-tab-height);
-    min-height: 150vh;
+.site-header__nav {
+  display: none;
 }
 
-/*
- ========================================
- CSS Custom Properties (App/SaaS Theme)
- ========================================
-*/
+.site-header__actions {
+  order: 3;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
 
+/* Language and theme live in the overlay menu on small screens. */
+.site-header__actions .header-menu--langs,
+.site-header__actions .theme-toggle {
+  display: none;
+}
 
-        /*
-        ========================================
-        Base & Page Styles
-        ========================================
-        */
-        *, *::before, *::after { box-sizing: border-box; } 
+.hamburger {
+  order: 1;
+}
 
-        a { text-decoration: none; }
-        
-        /*
-        ========================================
-        Desktop-First Top Navbar Styles
-        ========================================
-        This is one of the two navigation components.
-        It is hidden by default on mobile (see media query at the bottom).
-        */
-        .desktop-nav {
-            position: fixed; top: 0; left: 0; z-index: 1000;
-            width: 100%; height: var(--top-nav-height);
-            display: flex; align-items: center;
-            background-color: var(--surface);
-            border-bottom: 1px solid var(--border);
-            padding: 0 2rem;
-        }
-        
-        .desktop-nav__container {
-            width: 100%; max-width: 1200px;
-            margin: 0 auto; display: flex;
-            align-items: center; justify-content: space-between;
-        }
-        
-        .desktop-nav__brand { font-size: 1.5rem; font-weight: 600; color: var(--text-primary); }
-        .desktop-nav__list { list-style: none; margin: 0; padding: 0; display: flex; gap: 2rem; }
-        .desktop-nav__link { font-weight: 500; color: var(--text-secondary); padding: 15px }
-        .desktop-nav__link:hover, .desktop-nav__link.active { color: var(--primary-accent); }
-        
-        /*
-        ========================================
-        Mobile-First Bottom Tab Bar Styles
-        ========================================
-        This is the second navigation component.
-        It is visible by default (mobile-first).
-        */
-        .mobile-tab-nav {
-            position: fixed; bottom: 0; left: 0; z-index: 1000;
-            width: 100%; height: var(--tab-height);
-            display: flex; justify-content: space-around;
-            background-color: var(--surface);
-            border-top: 1px solid var(--border);
-            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
-        }
-        
-        .tab-link {
-            display: flex; flex-direction: column; align-items: center;
-            justify-content: center; flex-grow: 1;
-            gap: 4px; padding: 6px 0;
-            font-size: 0.75rem; color: var(--text-secondary);
-            transition: color var(--transition-speed) ease;
-        }
-        
-        .tab-link__icon { width: 24px; height: 24px; }
-        
-        /* Active state for the mobile tab */
-        .tab-link.active { color: var(--primary-accent); }
-        
-        /*
-        ========================================
-        The Responsive Switch
-        ========================================
-        */
-        /* On screens LARGER than 768px... */
-        @media (min-width: 768px) {
-            /* Hide the mobile bottom tab bar */
-            .mobile-tab-nav {
-                display: none;
-            }
-        }
-        
-        /* On screens SMALLER than 768px... */
-        @media (max-width: 767px) {
-            /* Hide the desktop top navbar */
-            .desktop-nav {
-                display: none;
-            }
-            /* Reset padding on body to account for hidden top nav */
-            .page {
-                padding-top: 0;
-            }
-        }
+.site-header__brand {
+  order: 2;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+
+.icon-button {
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  background: var(--surface);
+}
+
+.icon-button:focus-visible {
+  outline: 2px solid var(--primary-accent);
+  outline-offset: 2px;
+}
+
+/* ── Brand ────────────────────────────────────────────────── */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  color: var(--text-primary);
+}
+
+.brand__mark {
+  width: 36px;
+  height: auto;
+  display: block;
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.brand__first {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.brand__last {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-top: 3px;
+}
+
+.brand:focus-visible {
+  outline: 2px solid var(--primary-accent);
+  outline-offset: 4px;
+}
+
+/* ── Desktop navigation ───────────────────────────────────── */
+.nav-link {
+  padding: 10px 6px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--text-primary);
+}
+
+.nav-link.active {
+  box-shadow: inset 0 -2px 0 var(--primary-accent);
+}
+
+@media (min-width: 768px) {
+  .site-header {
+    padding: 0 40px;
+  }
+
+  .site-header__brand {
+    order: 1;
+    margin-left: 0;
+  }
+
+  .site-header__nav {
+    order: 2;
+    display: flex;
+    gap: 16px;
+    margin-left: 24px;
+  }
+
+  .nav-link {
+    font-size: 13px;
+  }
+
+  .site-header__actions {
+    order: 3;
+    margin-left: auto;
+  }
+
+  .site-header__actions .header-menu--langs,
+  .site-header__actions .theme-toggle {
+    display: flex;
+  }
+
+  /* The desktop header has a full navigation, so the hamburger menu is mobile-only. */
+  .hamburger {
+    display: none;
+  }
+
+  .brand__text {
+    display: none;
+  }
+}
+
+@media (min-width: 900px) {
+  .brand__text {
+    display: flex;
+  }
+}
+
+@media (min-width: 1100px) {
+  .site-header__nav {
+    gap: 26px;
+    margin-left: 40px;
+  }
+
+  .nav-link {
+    font-size: 14px;
+  }
+}
+
+/* ── Header popovers (languages, account) ─────────────────── */
+.header-menu {
+  position: relative;
+  display: flex;
+}
+
+.header-menu__panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 150;
+  width: 336px;
+  max-width: calc(100vw - 48px);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
+.header-menu__panel--langs {
+  width: 200px;
+  padding: 6px;
+  gap: 2px;
+}
+
+.header-menu__panel--langs .menu-lang {
+  height: 42px;
+  border-radius: 8px;
+}
+
+.header-menu__panel .profile-card {
+  box-shadow: none;
+}
+
+.header-menu__links {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.header-menu__link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.header-menu__link:hover {
+  background: var(--surface);
+}
+
+.header-menu__link i {
+  width: 18px;
+  text-align: center;
+  color: var(--primary-accent);
+}
+
+/* ── Overlay menu ─────────────────────────────────────────── */
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--background);
+  overflow-y: auto;
+  padding: 22px;
+  animation: menu-fade 0.18s ease-out;
+}
+
+@keyframes menu-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.menu-overlay__inner {
+  max-width: 402px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-bottom: 8px;
+}
+
+.menu-overlay__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.menu-tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.menu-tile {
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: var(--surface);
+  border-radius: var(--radius-tile);
+  box-shadow: var(--shadow-tile);
+  text-decoration: none;
+  text-align: center;
+  color: var(--text-primary);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.menu-tile:hover {
+  background: var(--accent-soft);
+}
+
+.menu-tile.active {
+  box-shadow: inset 0 0 0 2px var(--primary-accent);
+}
+
+.menu-tile:focus-visible {
+  outline: 2px solid var(--primary-accent);
+  outline-offset: 2px;
+}
+
+.menu-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 55px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-tile);
+  background: var(--surface);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu-row:hover {
+  background: var(--accent-soft);
+}
+
+.menu-row:focus-visible {
+  outline: 2px solid var(--primary-accent);
+  outline-offset: 2px;
+}
+
+.menu-langs {
+  background: var(--surface);
+  border-radius: var(--radius-tile);
+  overflow: hidden;
+}
+
+.menu-langs .menu-row {
+  background: transparent;
+}
+
+.menu-langs .menu-row:hover {
+  background: var(--accent-soft);
+}
+
+.menu-langs__list {
+  display: none;
+}
+
+.menu-langs.open .menu-langs__list {
+  display: block;
+}
+
+.menu-lang {
+  display: block;
+  width: 100%;
+  height: 58px;
+  padding: 0 14px;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu-lang:hover {
+  background: var(--accent-soft);
+}
+
+.menu-lang.active {
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+.menu-lang:focus-visible {
+  outline: 2px solid var(--primary-accent);
+  outline-offset: -2px;
+}
+
+/* ── Theme switch ─────────────────────────────────────────── */
+.switch {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--surface-strong);
+  transition: background-color 0.2s ease;
+}
+
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 0.2s ease;
+}
+
+.switch[data-on='true'] {
+  background: var(--primary-accent);
+}
+
+.switch[data-on='true']::after {
+  transform: translateX(20px);
+}
