@@ -1,4 +1,5 @@
 .admin {
+  width: 100%;
   max-width: 1040px;
   margin: 0 auto;
   padding: calc(var(--header-height) + 24px) 22px 40px;

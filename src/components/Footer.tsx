@@ -11,15 +11,17 @@ const Footer: FunctionComponent = () => {
 
     return (
         <footer className="site-footer">
-            <p className="site-footer__copy">{t('footer.copyright', { year })}</p>
+            <div className="site-footer__inner">
+                <p className="site-footer__copy">{t('footer.copyright', { year })}</p>
 
-            <nav className="site-footer__links" aria-label={t('footer.links')}>
-                <Link to="/legal">{t('footer.legal')}</Link>
-                <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
-                    {t('footer.github')}
-                </a>
-                <a href={mailHref}>{t('footer.email')}</a>
-            </nav>
+                <nav className="site-footer__links" aria-label={t('footer.links')}>
+                    <Link to="/legal">{t('footer.legal')}</Link>
+                    <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+                        {t('footer.github')}
+                    </a>
+                    <a href={mailHref}>{t('footer.email')}</a>
+                </nav>
+            </div>
         </footer>
     );
 };
