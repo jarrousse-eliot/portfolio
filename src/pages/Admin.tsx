@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { FunctionComponent } from 'react';
+import BlogEditor from '../components/admin/BlogEditor';
 import ConnectCard from '../components/admin/ConnectCard';
 import FormationsEditor from '../components/admin/FormationsEditor';
 import LogPanel from '../components/admin/LogPanel';
@@ -17,10 +18,11 @@ import { describeUnknown, logError, logInfo, logSuccess, logWarn } from '../gith
 import { cleanToken, clearToken, loadToken, saveToken } from '../github/session';
 import '../styles/admin.css';
 
-type Tab = 'projects' | 'formations' | 'skills' | 'profile';
+type Tab = 'projects' | 'blog' | 'formations' | 'skills' | 'profile';
 
 const TABS: { id: Tab; label: string }[] = [
     { id: 'projects', label: 'Projects' },
+    { id: 'blog', label: 'Blog' },
     { id: 'formations', label: 'Formations' },
     { id: 'skills', label: 'Skills & technologies' },
     { id: 'profile', label: 'Profile' },
@@ -299,6 +301,13 @@ const Admin: FunctionComponent = () => {
                             // and spreading the captured draft would undo the first change.
                             onChange={(projects) => setDraft((current) => (current ? { ...current, projects } : current))}
                             onLocalesChange={(locales) => setDraft((current) => (current ? { ...current, locales } : current))}
+                        />
+                    )}
+
+                    {tab === 'blog' && (
+                        <BlogEditor
+                            posts={draft.posts}
+                            onChange={(posts) => setDraft((current) => (current ? { ...current, posts } : current))}
                         />
                     )}
 

@@ -6,7 +6,7 @@ interface TextFieldProps {
     onChange: (value: string) => void;
     placeholder?: string;
     hint?: string;
-    type?: 'text' | 'url' | 'email' | 'tel' | 'number' | 'password';
+    type?: 'text' | 'url' | 'email' | 'tel' | 'number' | 'password' | 'date';
     multiline?: boolean;
     min?: number;
     max?: number;

@@ -9,7 +9,9 @@ import './styles/context.css';
 import './styles/tagContext.css';
 import './styles/progressbar.css';
 import './styles/profile.css';
+import './styles/home.css';
 import './styles/formations.css';
+import './styles/blog.css';
 
 import './i18n.ts';
 

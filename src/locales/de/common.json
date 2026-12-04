@@ -6,6 +6,13 @@
   "about": {
     "title": "Über mich"
   },
+  "home": {
+    "see_projects": "Meine Projekte ansehen",
+    "email": "E-Mail schreiben",
+    "selected_work": "Ausgewählte Arbeiten",
+    "all_projects": "Alle Projekte →",
+    "all_posts": "Alle Notizen →"
+  },
   "skills": "Fähigkeiten",
   "technologies": "Technologien",
   "soft_skills": "Soft Skills",
@@ -57,7 +64,11 @@
   },
   "blog": {
     "intro": "Notizen zu dem, was ich baue, lerne und zerlege.",
-    "empty": "Noch keine Artikel — die ersten folgen bald."
+    "empty": "Noch keine Artikel — die ersten folgen bald.",
+    "latest": "Neueste Notizen",
+    "read": "Artikel lesen",
+    "back": "Zurück zum Blog",
+    "not_found": "Unter dieser Adresse gibt es keinen Artikel."
   },
   "work": {
     "intro": "Praktika, Teamprojekte und meine Arbeit außerhalb des Unterrichts.",

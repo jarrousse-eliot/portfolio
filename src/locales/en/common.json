@@ -6,6 +6,13 @@
   "about": {
     "title": "About me"
   },
+  "home": {
+    "see_projects": "View my projects",
+    "email": "Email me",
+    "selected_work": "Selected work",
+    "all_projects": "All projects →",
+    "all_posts": "All notes →"
+  },
   "skills": "Skills",
   "technologies": "Technologies",
   "soft_skills": "Soft skills",
@@ -57,7 +64,11 @@
   },
   "blog": {
     "intro": "Notes on what I build, learn and break along the way.",
-    "empty": "No articles yet — the first ones are being written."
+    "empty": "No articles yet — the first ones are being written.",
+    "latest": "Latest notes",
+    "read": "Read the article",
+    "back": "Back to the blog",
+    "not_found": "No article lives at this address."
   },
   "work": {
     "intro": "Internships, team projects and the work I do outside the classroom.",

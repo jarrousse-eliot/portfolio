@@ -6,6 +6,13 @@
   "about": {
     "title": "À propos de moi"
   },
+  "home": {
+    "see_projects": "Voir mes projets",
+    "email": "M’écrire",
+    "selected_work": "Travail sélectionné",
+    "all_projects": "Tous les projets →",
+    "all_posts": "Toutes les notes →"
+  },
   "skills": "Compétences",
   "technologies": "Technologies",
   "soft_skills": "Compétences humaines",
@@ -57,7 +64,11 @@
   },
   "blog": {
     "intro": "Notes sur ce que je construis, apprends et casse en chemin.",
-    "empty": "Aucun article pour le moment — les premiers arrivent bientôt."
+    "empty": "Aucun article pour le moment — les premiers arrivent bientôt.",
+    "latest": "Dernières notes",
+    "read": "Lire l’article",
+    "back": "Retour au blog",
+    "not_found": "Aucun article à cette adresse."
   },
   "work": {
     "intro": "Stages, projets d'équipe et le travail que je fais en dehors des cours.",

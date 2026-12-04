@@ -5,6 +5,7 @@ import Home from './pages/Home'
 import Formation from './pages/Formation'
 import Projects from './pages/Project'
 import Blog from './pages/Blog'
+import Post from './pages/Post'
 import Work from './pages/Work'
 import Contact from './pages/Contact'
 import Admin from './pages/Admin'
@@ -19,6 +20,7 @@ function App() {
                 <Route path="/formations" element={<Formation/>}/>
                 <Route path="/projects" element={<Projects/>}/>
                 <Route path="/blog" element={<Blog/>}/>
+                <Route path="/blog/:slug" element={<Post/>}/>
                 <Route path="/work" element={<Work/>}/>
                 <Route path="/contact" element={<Contact/>}/>
                 <Route path="/admin" element={<Admin/>}/>

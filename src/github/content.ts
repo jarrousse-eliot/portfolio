@@ -3,6 +3,7 @@ import { gitHubFailure, isGitHubFailure, readFile } from './client';
 import { describeUnknown, logError, logInfo, logSuccess, logWarn } from './log';
 import type { Formation } from '../data/formations';
 import type { Project, TagFile } from '../data/projects';
+import type { Post } from '../data/posts';
 import { profile as bundledProfile } from '../data/profile';
 import type { Profile } from '../data/profile';
 
@@ -15,6 +16,7 @@ export type ProjectLocale = Record<string, ProjectText>;
 export type Draft = {
     formations: Formation[];
     projects: Project[];
+    posts: Post[];
     tags: TagFile;
     profile: Profile;
     locales: Record<Language, ProjectLocale>;
@@ -30,6 +32,7 @@ export type LoadedContent = {
 export const PATHS = {
     formations: 'src/data/formations.json',
     projects: 'src/data/projects.json',
+    posts: 'src/data/posts.json',
     tags: 'src/data/tags.json',
     profile: 'src/data/profile.json',
     locales: {
@@ -58,9 +61,10 @@ const readSection = async <T>(token: string, path: string): Promise<{ sha: strin
 export const loadContent = async (token: string): Promise<LoadedContent> => {
     logInfo(`Reading the site content from ${GITHUB.owner}/${GITHUB.repo}@${GITHUB.branch}`);
 
-    const [formations, projects, tags, en, fr, de] = await Promise.all([
+    const [formations, projects, posts, tags, en, fr, de] = await Promise.all([
         readSection<Formation[]>(token, PATHS.formations),
         readSection<Project[]>(token, PATHS.projects),
+        readSection<Post[]>(token, PATHS.posts),
         readSection<TagFile>(token, PATHS.tags),
         readSection<ProjectLocale>(token, PATHS.locales.en),
         readSection<ProjectLocale>(token, PATHS.locales.fr),
@@ -86,6 +90,7 @@ export const loadContent = async (token: string): Promise<LoadedContent> => {
     const draft: Draft = {
         formations: formations.value,
         projects: projects.value,
+        posts: posts.value,
         tags: tags.value,
         profile: profile.value,
         locales: { en: en.value, fr: fr.value, de: de.value },
@@ -94,6 +99,7 @@ export const loadContent = async (token: string): Promise<LoadedContent> => {
     const shas: Record<string, string> = {
         [PATHS.formations]: formations.sha,
         [PATHS.projects]: projects.sha,
+        [PATHS.posts]: posts.sha,
         [PATHS.tags]: tags.sha,
         [PATHS.locales.en]: en.sha,
         [PATHS.locales.fr]: fr.sha,
@@ -119,6 +125,7 @@ export const diffContent = (draft: Draft, base: Draft): ContentChange[] => {
 
     compare(PATHS.formations, draft.formations, base.formations);
     compare(PATHS.projects, draft.projects, base.projects);
+    compare(PATHS.posts, draft.posts, base.posts);
     compare(PATHS.tags, draft.tags, base.tags);
     compare(PATHS.profile, draft.profile, base.profile);
 
