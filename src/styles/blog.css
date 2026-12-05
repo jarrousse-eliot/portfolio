@@ -199,6 +199,53 @@
   content: ')';
 }
 
+.post__body .latex-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.6em;
+}
+
+.post__body .latex-hfill {
+  flex: 1 1 0;
+}
+
+.post__body .latex-hspace {
+  display: inline-block;
+}
+
+.post__body .latex-vspace {
+  display: block;
+}
+
+.post__body .latex-underline {
+  text-decoration: underline;
+}
+
+.post__body .latex-ref {
+  color: var(--text-secondary);
+}
+
+.post__body .latex-table-wrap {
+  margin: 0 0 16px;
+  overflow-x: auto;
+}
+
+.post__body .latex-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94em;
+}
+
+.post__body .latex-table td {
+  padding: 2px 12px 2px 0;
+  vertical-align: top;
+}
+
+.post__body .latex-center p {
+  margin: 0 0 4px;
+}
+
 /* ── Compact list on the home page ────────────────────────── */
 .post-list--compact {
   gap: 0;
