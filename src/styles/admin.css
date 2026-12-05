@@ -130,6 +130,67 @@
   font-size: 11px;
 }
 
+/* ── Formatting help ───────────────────────────────────────── */
+.admin-help {
+  margin: 6px 0 4px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.admin-help > summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--text-primary);
+  width: fit-content;
+  padding: 2px 0;
+}
+
+.admin-help > summary:hover {
+  color: var(--primary-accent);
+}
+
+.admin-help__list {
+  display: grid;
+  gap: 5px;
+  margin: 8px 0 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-tile);
+  background: var(--button-background);
+}
+
+.admin-help__row {
+  display: grid;
+  grid-template-columns: minmax(150px, 250px) 1fr;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.admin-help__row dt {
+  overflow-wrap: anywhere;
+}
+
+.admin-help__row dt code {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 4px;
+  font-size: 11px;
+  color: var(--text-primary);
+}
+
+.admin-help__row dd {
+  margin: 0;
+  line-height: 1.45;
+}
+
+@media (max-width: 600px) {
+  .admin-help__row {
+    grid-template-columns: 1fr;
+    gap: 1px;
+  }
+}
+
 /* ── Chips ─────────────────────────────────────────────────── */
 .admin-chips {
   display: flex;

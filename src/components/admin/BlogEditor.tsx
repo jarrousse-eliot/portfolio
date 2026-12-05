@@ -8,6 +8,68 @@ const FORMATS: { value: PostFormat; label: string }[] = [
     { value: 'latex', label: 'LaTeX (.tex)' },
 ];
 
+/**
+ * What the two renderers actually understand — see src/components/Markdown.tsx and
+ * src/components/Latex.tsx. Keeping the list short is the point: a syntax the renderer
+ * ignores would be silently dropped from the page.
+ */
+const MARKDOWN_HELP: { syntax: string; meaning: string }[] = [
+    { syntax: '# Heading', meaning: 'Section title. ## and ### nest under it; the article title is already the page heading.' },
+    { syntax: '**bold** · *italic*', meaning: 'Emphasis. _italic_ works too.' },
+    { syntax: '`code`', meaning: 'Inline code.' },
+    { syntax: '[text](https://example.com)', meaning: 'Link. Links outside the site open in a new tab.' },
+    { syntax: '![alt](https://example.com/a.png)', meaning: 'Image.' },
+    { syntax: '- item', meaning: 'Bullet list, one item per line. Use 1. item for a numbered list.' },
+    { syntax: '> text', meaning: 'Quote.' },
+    { syntax: '```', meaning: 'Code block: open and close it with three backticks.' },
+    { syntax: '---', meaning: 'Horizontal rule.' },
+    { syntax: '(blank line)', meaning: 'Separates paragraphs.' },
+];
+
+const LATEX_HELP: { syntax: string; meaning: string }[] = [
+    { syntax: '\\section{…}', meaning: 'Heading. \\subsection{…} and \\subsubsection{…} nest under it.' },
+    { syntax: '\\textbf{…} \\textit{…}', meaning: 'Bold and italic. Also \\texttt{…}, \\underline{…}, \\textsc{…}.' },
+    { syntax: '\\href{url}{text}', meaning: 'Link.' },
+    { syntax: '\\begin{itemize}\\item …\\end{itemize}', meaning: 'Bullet list. Use enumerate for numbers, description for term lists.' },
+    { syntax: '\\begin{tabular}{l l} a & b \\\\ \\end{tabular}', meaning: 'Table, one & between cells and \\\\ at the end of a row. tabularx works too.' },
+    { syntax: '$x^2$ · \\[ … \\]', meaning: 'Maths: inline with $…$, on its own line with \\[ … \\] or an equation environment.' },
+    { syntax: '\\textcolor{red}{…}', meaning: 'Colour a run of text; any CSS colour name or #hex.' },
+    { syntax: '\\hfill · \\vspace{1em}', meaning: 'Push content to the right, or add vertical / horizontal space.' },
+    { syntax: "\\'e · \\c{c} · \\\"u", meaning: 'Accents: é, ç, ü.' },
+    { syntax: '\\newcommand{\\name}{…}', meaning: 'Your own macros are expanded wherever they are used.' },
+];
+
+const FormattingHelp: FunctionComponent<{ format: PostFormat }> = ({ format }) => (
+    <details className="admin-help">
+        <summary>Formatting help — {format === 'latex' ? 'LaTeX' : 'Markdown'}</summary>
+
+        <dl className="admin-help__list">
+            {(format === 'latex' ? LATEX_HELP : MARKDOWN_HELP).map((entry) => (
+                <div className="admin-help__row" key={entry.syntax}>
+                    <dt>
+                        <code>{entry.syntax}</code>
+                    </dt>
+                    <dd>{entry.meaning}</dd>
+                </div>
+            ))}
+        </dl>
+
+        {format === 'latex' ? (
+            <p className="admin-hint">
+                The preamble (<code>\documentclass</code>, <code>\usepackage</code>, <code>\newcommand</code> definitions and the
+                rest), <code>\maketitle</code> and anything inside <code>\iffalse … \fi</code> are handled for you: the title, date
+                and summary come from the fields above. Paste a whole .tex document if you like — the body between{' '}
+                <code>\begin&#123;document&#125;</code> and <code>\end&#123;document&#125;</code> is what gets rendered.
+            </p>
+        ) : (
+            <p className="admin-hint">
+                Raw HTML is not rendered — only the syntax above. The title, date and summary come from the fields above, not from the
+                body.
+            </p>
+        )}
+    </details>
+);
+
 interface BlogEditorProps {
     posts: Post[];
     onChange: (posts: Post[]) => void;
@@ -84,12 +146,8 @@ const BlogEditor: FunctionComponent<BlogEditorProps> = ({ posts, onChange }) => 
                         onChange={(value) => update(index, { body: value })}
                         multiline
                         rows={14}
-                        hint={
-                            post.format === 'latex'
-                                ? '\\section{…}, \\textbf{…}, \\href{url}{text}, \\begin{itemize}\\item …, $x^2$, \\begin{equation}…\\end{equation}.'
-                                : '# heading, **bold**, *italic*, `code`, [link](https://…), - list, > quote, ```code block```.'
-                        }
                     />
+                    <FormattingHelp format={post.format} />
                 </article>
             ))}
 
