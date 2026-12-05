@@ -13,21 +13,22 @@
 }
 
 :root {
-  --background: #fcfcfc;
-  --surface: #f0f0f0;
-  --surface-strong: #c7c7c7;
-  --text-primary: #111111;
-  --text-secondary: #4d4d4d;
-  --primary-accent: #5bbf34;
-  --accent-soft: #d2f0c7;
-  --border: #e2e2e2;
-  --button-background: #e9e9ed;
-  --shadow-card: 0 4px 4px rgba(0, 0, 0, 0.12);
-  --shadow-tile: 0 1px 6px rgba(91, 191, 52, 0.35);
+  /* Neutrals carry a green cast so the theme reads as tinted rather than grey. */
+  --background: #f9faf5;
+  --surface: #eff3e8;
+  --surface-strong: #c8d1c0;
+  --text-primary: #16201a;
+  --text-secondary: #4b594f;
+  --primary-accent: #3fa72b;
+  --accent-soft: #d8efc7;
+  --border: #dde4d4;
+  --button-background: #eaf0e1;
+  --shadow-card: 0 6px 18px rgba(22, 48, 26, 0.08);
+  --shadow-tile: 0 1px 6px rgba(63, 167, 43, 0.3);
   --header-height: 88px;
   --radius-card: 11px;
   --radius-tile: 10px;
-  --timeline-line: #111111;
+  --timeline-line: #16201a;
   /* Text and icons placed on --primary-accent (buttons, chips, banner). */
   --on-accent: #0d0d0d;
   --danger: #c0392b;
@@ -37,18 +38,18 @@
 }
 
 [data-theme='dark'] {
-  --background: #141414;
-  --surface: #1f1f1f;
-  --surface-strong: #2b2b2b;
-  --text-primary: #f4f4f4;
-  --text-secondary: #b8b8b8;
-  --border: #2e2e2e;
-  --button-background: #242424;
-  --primary-accent: #6ed146;
-  --accent-soft: #26401c;
-  --shadow-card: 0 4px 10px rgba(0, 0, 0, 0.45);
-  --shadow-tile: 0 1px 6px rgba(91, 191, 52, 0.25);
-  --timeline-line: #f4f4f4;
+  --background: #0c110e;
+  --surface: #151d17;
+  --surface-strong: #253029;
+  --text-primary: #f1f6f2;
+  --text-secondary: #b6c3ba;
+  --border: #263029;
+  --button-background: #1d2721;
+  --primary-accent: #74db4c;
+  --accent-soft: #244021;
+  --shadow-card: 0 6px 18px rgba(0, 0, 0, 0.5);
+  --shadow-tile: 0 1px 6px rgba(116, 219, 76, 0.22);
+  --timeline-line: #f1f6f2;
   --on-accent: #0d0d0d;
   --danger: #c0392b;
   --warning: #b9770e;
