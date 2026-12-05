@@ -246,6 +246,17 @@ const colorFromSpec = (model: string, spec: string): string | undefined => {
 
 const colorOf = (colors: Colors, name: string): string | undefined => colors[name.trim()] ?? NAMED_COLORS[name.trim()];
 
+/**
+ * A LaTeX colour is written for white paper (`\definecolor{darkgray}{RGB}{80,80,80}`), so it
+ * cannot be used as it is on the dark theme. The value goes into a custom property and the
+ * .latex-colour class decides per theme (see src/styles/blog.css): exactly as written on the
+ * light theme, mixed towards the text colour on the dark one.
+ */
+const colourAttributes = (value: string): { className: string; style: CSSProperties } => ({
+    className: 'latex-colour',
+    style: { '--latex-colour': value } as CSSProperties,
+});
+
 /** Splits on `\\`, keeping the optional `[2pt]` spacing out of the text. Braces protect line breaks. */
 const splitLines = (text: string): string[] => {
     const lines: string[] = [];
@@ -385,7 +396,11 @@ const readDeclarations = (text: string, colors: Colors): { rest: string; style: 
         const color = /^\s*\\color\s*\{([^{}]*)\}/.exec(rest);
         if (color) {
             const value = colorOf(colors, color[1]);
-            if (value) style.color = value;
+            if (value) {
+                const themed = colourAttributes(value);
+                Object.assign(style, themed.style);
+                className = className ? `${className} ${themed.className}` : themed.className;
+            }
             rest = rest.slice(color[0].length);
             continue;
         }
@@ -626,9 +641,10 @@ function renderInline(input: string, keyBase: string, colors: Colors): ReactNode
 
                     if (colorName !== null && content !== null) {
                         const value = colorOf(colors, colorName);
+                        const themed = value ? colourAttributes(value) : null;
 
                         push(
-                            <span key={nextKey()} style={value ? { color: value } : undefined}>
+                            <span key={nextKey()} className={themed?.className} style={themed?.style}>
                                 {renderInline(content, `${keyBase}-c${counter}`, colors)}
                             </span>
                         );

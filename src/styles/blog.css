@@ -172,6 +172,17 @@
   color: var(--code-type);
 }
 
+/* LaTeX colours come from the .tex file, written for white paper. The renderer passes each one
+   as --latex-colour; on the dark theme it is mixed towards the text colour, so an accent or a
+   dark grey stays readable instead of sinking into the background. */
+.post__body .latex-colour {
+  color: var(--latex-colour);
+}
+
+[data-theme='dark'] .post__body .latex-colour {
+  color: color-mix(in srgb, var(--latex-colour) 55%, var(--text-primary));
+}
+
 .post__body blockquote {
   margin: 0 0 16px;
   padding: 2px 0 2px 16px;

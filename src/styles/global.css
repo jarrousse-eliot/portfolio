@@ -43,6 +43,8 @@
   --code-number: #9a5b12;
   --code-function: #2158c9;
   --code-type: #b04a12;
+  /* LaTeX colours: each one is set inline by src/components/Latex.tsx, this is the default. */
+  --latex-colour: currentColor;
   color-scheme: light;
 }
 
