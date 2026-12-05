@@ -34,5 +34,13 @@
             "SoftwareEngineering",
             "WebDevelopment"
         ]
+    },
+    {
+        "title": "pydoku",
+        "description": "A python sudoku game",
+        "technologies": [],
+        "repo": "https://github.com/jarrousse-eliot/pydoku",
+        "tags": [],
+        "demo": ""
     }
 ]
