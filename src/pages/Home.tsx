@@ -2,13 +2,15 @@ import type { FunctionComponent } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { projects } from '../data/projects';
-import { formatPostDate, postsByDate } from '../data/posts';
+import { resolveAsset } from '../data/assets';
+import { parseRepoUrl } from '../data/repository';
+import { formatPostDate, postsForList } from '../data/posts';
 import { mailHref, profile } from '../data/profile';
 import TagContext from '../components/tagContext';
 
 const Home: FunctionComponent = () => {
     const { t, i18n } = useTranslation();
-    const latest = postsByDate.slice(0, 3);
+    const latest = postsForList.slice(0, 3);
 
     return (
         <section className="page">
@@ -32,23 +34,55 @@ const Home: FunctionComponent = () => {
                     <Link className="home__section-link" to="/projects">{t('home.all_projects')}</Link>
                 </div>
 
-                {projects.map((project) => (
-                    <article className="project-card" key={project.title}>
-                        <h2>{t(`${project.title}.name`, { ns: 'projects', defaultValue: project.title })}</h2>
-                        <p>{t(`${project.title}.description`, { ns: 'projects', defaultValue: project.description })}</p>
-                        <p className="taglist">
-                            {project.technologies.slice(0, 4).map((techno) => (
-                                <TagContext key={techno} tag={techno}/>
-                            ))}
-                        </p>
-                        <div className="project-card__actions">
-                            <a className="btn" href={project.repo} target="_blank" rel="noopener noreferrer">GitHub</a>
-                            {project.demo && (
-                                <a className="btn" href={project.demo} target="_blank" rel="noopener noreferrer">Live Demo</a>
-                            )}
-                        </div>
-                    </article>
-                ))}
+                <div className="work-grid">
+                    {projects.map((project) => {
+                        const name = t(`${project.title}.name`, { ns: 'projects', defaultValue: project.title });
+                        const description = t(`${project.title}.description`, { ns: 'projects', defaultValue: project.description });
+                        const href = `/projects/${encodeURIComponent(project.title)}`;
+
+                        return (
+                            <article className="work-card" key={project.title}>
+                                <Link className="work-card__cover" to={href} aria-hidden="true" tabIndex={-1}>
+                                    {project.image ? (
+                                        <img src={resolveAsset(project.image)} alt="" loading="lazy"/>
+                                    ) : (
+                                        <i className="fa-regular fa-image" aria-hidden="true"/>
+                                    )}
+                                </Link>
+                                <h2 className="work-card__title">
+                                    <Link to={href}>{name}</Link>
+                                </h2>
+                                <p className="work-card__desc">{description}</p>
+
+                                <div className="work-card__foot">
+                                    {project.technologies.length > 0 && (
+                                        <div className="work-card__tags">
+                                            {project.technologies.slice(0, 4).map((techno) => (
+                                                <TagContext key={techno} tag={techno}/>
+                                            ))}
+                                        </div>
+                                    )}
+
+                                    {(project.repo || project.demo) && (
+                                        <div className="work-card__links">
+                                            {project.repo && (
+                                                <a href={project.repo} target="_blank" rel="noopener noreferrer">
+                                                    {parseRepoUrl(project.repo)?.host === 'gitlab' ? 'GitLab' : 'GitHub'}{' '}
+                                                    <span aria-hidden="true">↗</span>
+                                                </a>
+                                            )}
+                                            {project.demo && (
+                                                <a href={project.demo} target="_blank" rel="noopener noreferrer">
+                                                    {t('project.demo')} <span aria-hidden="true">↗</span>
+                                                </a>
+                                            )}
+                                        </div>
+                                    )}
+                                </div>
+                            </article>
+                        );
+                    })}
+                </div>
             </section>
 
             {latest.length > 0 && (

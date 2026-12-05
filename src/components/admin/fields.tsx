@@ -106,6 +106,23 @@ export const ChipPicker: FunctionComponent<ChipPickerProps> = ({ label, options,
     );
 };
 
+interface CheckFieldProps {
+    label: string;
+    checked: boolean;
+    onChange: (checked: boolean) => void;
+    hint?: string;
+}
+
+export const CheckField: FunctionComponent<CheckFieldProps> = ({ label, checked, onChange, hint }) => (
+    <label className="admin-field admin-check">
+        <span className="admin-check__row">
+            <input type="checkbox" checked={checked} onChange={(event) => onChange(event.target.checked)} />
+            {label}
+        </span>
+        {hint && <span className="admin-hint">{hint}</span>}
+    </label>
+);
+
 interface ItemActionsProps {
     onMoveUp?: () => void;
     onMoveDown?: () => void;

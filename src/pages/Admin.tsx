@@ -7,7 +7,7 @@ import LogPanel from '../components/admin/LogPanel';
 import ProfileEditor from '../components/admin/ProfileEditor';
 import ProjectsEditor from '../components/admin/ProjectsEditor';
 import SkillsEditor from '../components/admin/SkillsEditor';
-import { deleteFile, getUser, isGitHubFailure, writeFile } from '../github/client';
+import { deleteFile, getUser, isGitHubFailure, writeBytes, writeFile } from '../github/client';
 import type { GhUser, GitHubFailure } from '../github/client';
 import { GITHUB } from '../github/config';
 import { diffContent, loadContent, serialise } from '../github/content';
@@ -229,6 +229,36 @@ const Admin: FunctionComponent = () => {
         }
     };
 
+    /**
+     * Pictures are files, not text: the draft cannot carry them, so the upload commits straight
+     * away and the field keeps the path it answers. The folder is a path in public/
+     * ("public/blog", "public/images/projects").
+     */
+    const uploadImage = async (file: File, folder: string): Promise<string> => {
+        if (!token) throw new Error('Connect GitHub before uploading a picture.');
+        if (!file.type.startsWith('image/')) throw new Error(`${file.name} is not an image.`);
+        if (file.size > 4_000_000) {
+            throw new Error(`${file.name} is ${(file.size / 1_000_000).toFixed(1)} MB — keep pictures under 4 MB.`);
+        }
+
+        const slug = file.name
+            .toLowerCase()
+            .replace(/[^a-z0-9.]+/g, '-')
+            .replace(/^-+|-+$/g, '');
+        const path = `${folder}/${Date.now().toString(36)}-${slug || 'picture.png'}`;
+        const bytes = new Uint8Array(await file.arrayBuffer());
+
+        const result = await writeBytes(token, {
+            path,
+            bytes,
+            message: `content: add ${path.split('/').pop()} from the site editor`,
+        });
+        logSuccess(`Uploaded ${path}`, result.commitUrl || undefined);
+
+        // The site publishes public/ at its root, so the returned path has no "public/" in it.
+        return path.replace(/^public\//, '');
+    };
+
     const loading = Boolean(token && !draft && !error);
     const connected = Boolean(user && draft && base);
 
@@ -310,6 +340,7 @@ const Admin: FunctionComponent = () => {
                             // and spreading the captured draft would undo the first change.
                             onChange={(projects) => setDraft((current) => (current ? { ...current, projects } : current))}
                             onLocalesChange={(locales) => setDraft((current) => (current ? { ...current, locales } : current))}
+                            onUploadImage={(file) => uploadImage(file, 'public/images/projects')}
                         />
                     )}
 
@@ -317,6 +348,7 @@ const Admin: FunctionComponent = () => {
                         <BlogEditor
                             posts={draft.posts}
                             onChange={(posts) => setDraft((current) => (current ? { ...current, posts } : current))}
+                            onUploadImage={(file) => uploadImage(file, 'public/blog')}
                         />
                     )}
 

@@ -311,18 +311,16 @@ export const deleteFile = async (
     });
 };
 
-export const writeFile = async (
+const putContent = async (
     token: string,
-    file: { path: string; text: string; sha?: string; message: string }
+    file: { path: string; base64: string; message: string; sha?: string }
 ): Promise<{ sha: string; commitUrl: string }> => {
     const body = JSON.stringify({
         message: file.message,
-        content: encodeBase64(file.text),
+        content: file.base64,
         branch: GITHUB.branch,
         ...(file.sha ? { sha: file.sha } : {}),
     });
-
-    logInfo(`Committing ${file.path}`, `${file.text.length} characters${file.sha ? '' : ' · new file'}`);
 
     const answer = await request(`/repos/${GITHUB.owner}/${GITHUB.repo}/contents/${file.path}`, token, {
         method: 'PUT',
@@ -349,12 +347,32 @@ export const writeFile = async (
     return { sha: data.content.sha, commitUrl: data.commit?.html_url ?? '' };
 };
 
-const encodeBase64 = (text: string): string => {
-    const bytes = new TextEncoder().encode(text);
+export const writeFile = async (
+    token: string,
+    file: { path: string; text: string; sha?: string; message: string }
+): Promise<{ sha: string; commitUrl: string }> => {
+    logInfo(`Committing ${file.path}`, `${file.text.length} characters${file.sha ? '' : ' · new file'}`);
+
+    return putContent(token, { path: file.path, base64: encodeBase64(file.text), message: file.message, sha: file.sha });
+};
+
+/** A picture: the bytes go to the repository as they are, without a text round trip. */
+export const writeBytes = async (
+    token: string,
+    file: { path: string; bytes: Uint8Array; message: string }
+): Promise<{ sha: string; commitUrl: string }> => {
+    logInfo(`Uploading ${file.path}`, `${Math.round(file.bytes.length / 1024)} KB · new file`);
+
+    return putContent(token, { path: file.path, base64: encodeBytes(file.bytes), message: file.message });
+};
+
+const encodeBytes = (bytes: Uint8Array): string => {
     let binary = '';
     for (const byte of bytes) binary += String.fromCharCode(byte);
     return btoa(binary);
 };
+
+const encodeBase64 = (text: string): string => encodeBytes(new TextEncoder().encode(text));
 
 const decodeBase64 = (value: string): string => {
     const binary = atob(value.replace(/\s/g, ''));

@@ -1,7 +1,7 @@
 import type { FunctionComponent } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { formatPostDate, postsByDate } from '../data/posts';
+import { formatPostDate, postsForList } from '../data/posts';
 
 const Blog: FunctionComponent = () => {
     const { t, i18n } = useTranslation();
@@ -11,13 +11,14 @@ const Blog: FunctionComponent = () => {
             <h1 className="page__title">{t('nav.blog')}</h1>
             <p className="page__lead">{t('blog.intro')}</p>
 
-            {postsByDate.length === 0 ? (
+            {postsForList.length === 0 ? (
                 <div className="empty-card">{t('blog.empty')}</div>
             ) : (
                 <ul className="post-list">
-                    {postsByDate.map((post) => (
+                    {postsForList.map((post) => (
                         <li key={post.slug}>
                             <article className="post-card">
+                                {post.pinned && <p className="pinned-badge">{t('blog.pinned')}</p>}
                                 <p className="post-card__date">{formatPostDate(post.date, i18n.language)}</p>
                                 <h2 className="post-card__title">
                                     <Link to={`/blog/${post.slug}`}>{post.title}</Link>

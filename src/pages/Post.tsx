@@ -31,6 +31,7 @@ const Post: FunctionComponent = () => {
                 ← {t('blog.back')}
             </Link>
             <h1 className="page__title">{post.title}</h1>
+            {post.pinned && <p className="pinned-badge">{t('blog.pinned')}</p>}
             <p className="post__date">{formatPostDate(post.date, i18n.language)}</p>
             <div className={`post__body post__body--${post.format}`}>
                 {post.format === 'latex' ? (

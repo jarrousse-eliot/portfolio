@@ -1,5 +1,6 @@
 import type { FunctionComponent, ReactNode } from 'react';
 import CodeBlock from './CodeBlock';
+import { resolveAsset } from '../data/assets';
 
 /**
  * A small Markdown renderer: headings, paragraphs, lists, quotes, fenced code, rules,
@@ -25,7 +26,7 @@ const renderInline = (text: string, keyPrefix: string): ReactNode[] => {
         index += 1;
 
         if (match[1]) {
-            nodes.push(<img key={key} src={match[3]} alt={match[2]} loading="lazy"/>);
+            nodes.push(<img key={key} src={resolveAsset(match[3])} alt={match[2]} loading="lazy"/>);
         } else if (match[4]) {
             const external = /^https?:/i.test(match[6]);
             nodes.push(

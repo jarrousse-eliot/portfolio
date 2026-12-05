@@ -13,6 +13,8 @@ export type Project = {
     repo: string
     tags: string[] // Tag key
     demo?: string
+    /** Cover picture: a path in public/ ("images/projects/x.jpg") or a full URL. */
+    image?: string
 }
 
 import tagJson from "./tags.json";

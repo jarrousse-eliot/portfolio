@@ -21,6 +21,20 @@
   margin: 0 0 4px;
 }
 
+/* Shown on a pinned article, in the list and at the top of the article. */
+.pinned-badge {
+  display: inline-block;
+  margin: 0 0 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--text-primary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 .post-card__title {
   font-size: 18px;
   margin: 0 0 6px;
@@ -94,6 +108,17 @@
 
 .post__body p {
   margin: 0 0 14px;
+}
+
+/* An image sits on its own line: the Markdown renderer puts it inside the paragraph it
+   was written in, so the inline box is turned back into a block. */
+.post__body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 6px 0 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-tile);
 }
 
 .post__body ul,

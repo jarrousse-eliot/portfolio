@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { FunctionComponent } from 'react';
 import { LANGUAGES } from '../../github/content';
 import type { Language, ProjectLocale, ProjectText } from '../../github/content';
@@ -7,6 +7,8 @@ import { fetchRepoDetails, parseRepoUrl } from '../../data/repository';
 import type { RepoDetails } from '../../data/repository';
 import { moveItem, uniqueKey } from './helpers';
 import { ChipPicker, ItemActions, TextField } from './fields';
+import Collapsible from './Collapsible';
+import ImagePicker from './ImagePicker';
 
 interface ProjectsEditorProps {
     projects: Project[];
@@ -15,6 +17,8 @@ interface ProjectsEditorProps {
     tags: string[];
     onChange: (projects: Project[]) => void;
     onLocalesChange: (locales: Record<Language, ProjectLocale>) => void;
+    /** Commits a picture and answers its path relative to the site root. */
+    onUploadImage?: (file: File) => Promise<string>;
 }
 
 const LABELS: Record<Language, string> = { en: 'English', fr: 'Français', de: 'Deutsch' };
@@ -40,10 +44,22 @@ const ProjectsEditor: FunctionComponent<ProjectsEditorProps> = ({
     tags,
     onChange,
     onLocalesChange,
+    onUploadImage,
 }) => {
     const [repoUrl, setRepoUrl] = useState('');
     const [reading, setReading] = useState(false);
+    const [fresh, setFresh] = useState<number | null>(null);
     const [note, setNote] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null);
+
+    // An upload answers seconds later: the path lands in the project as it is *then*.
+    const latest = useRef(projects);
+    useEffect(() => {
+        latest.current = projects;
+    }, [projects]);
+
+    const setImage = (index: number, value: string) => {
+        onChange(latest.current.map((project, position) => (position === index ? { ...project, image: value } : project)));
+    };
 
     const update = (index: number, patch: Partial<Project>) => {
         onChange(projects.map((project, position) => (position === index ? { ...project, ...patch } : project)));
@@ -95,6 +111,7 @@ const ProjectsEditor: FunctionComponent<ProjectsEditorProps> = ({
         }
 
         onChange([...projects, { title, description: '', technologies: [], repo: '', tags: [], demo: '' }]);
+        setFresh(projects.length);
 
         const nextLocales = {} as Record<Language, ProjectLocale>;
         for (const language of LANGUAGES) {
@@ -136,6 +153,7 @@ const ProjectsEditor: FunctionComponent<ProjectsEditorProps> = ({
             // Only English: the repository speaks one language, and the site falls back to the
             // project's own description until French and German are written.
             onLocalesChange({ ...locales, en: { ...locales.en, [title]: { name: parsed.name, description } } });
+            setFresh(projects.length);
 
             setNote(
                 details
@@ -159,16 +177,19 @@ const ProjectsEditor: FunctionComponent<ProjectsEditorProps> = ({
             </p>
 
             {projects.map((project, index) => (
-                <article className="admin-item" key={`${project.title}-${index}`}>
-                    <div className="admin-item__head">
-                        <span className="admin-item__title">{project.title || '(untitled project)'}</span>
+                <Collapsible
+                    key={index}
+                    title={project.title || '(untitled project)'}
+                    defaultOpen={fresh === index}
+                    actions={
                         <ItemActions
                             onMoveUp={index > 0 ? () => onChange(moveItem(projects, index, -1)) : undefined}
                             onMoveDown={index < projects.length - 1 ? () => onChange(moveItem(projects, index, 1)) : undefined}
                             onRemove={() => remove(index)}
                             removeLabel={`Remove ${project.title}`}
                         />
-                    </div>
+                    }
+                >
 
                     <div className="admin-grid admin-grid--2">
                         <TextField
@@ -192,6 +213,14 @@ const ProjectsEditor: FunctionComponent<ProjectsEditorProps> = ({
                             type="url"
                         />
                     </div>
+
+                    <ImagePicker
+                        label="Cover picture (optional)"
+                        value={project.image ?? ''}
+                        onChange={(value) => setImage(index, value)}
+                        onUpload={onUploadImage}
+                        hint="Shown on the card on the home page. An upload is committed to public/images/projects/ straight away."
+                    />
 
                     <div className="admin-grid admin-grid--2">
                         <ChipPicker
@@ -229,7 +258,7 @@ const ProjectsEditor: FunctionComponent<ProjectsEditorProps> = ({
                             </div>
                         );
                     })}
-                </article>
+                </Collapsible>
             ))}
 
             <form

@@ -1,7 +1,9 @@
+import { useState } from 'react';
 import type { FunctionComponent } from 'react';
 import type { Formation } from '../../data/formations';
 import { moveItem } from './helpers';
 import { ChipPicker, ItemActions, TextField } from './fields';
+import Collapsible from './Collapsible';
 
 interface FormationsEditorProps {
     formations: Formation[];
@@ -10,12 +12,15 @@ interface FormationsEditorProps {
 }
 
 const FormationsEditor: FunctionComponent<FormationsEditorProps> = ({ formations, skills, onChange }) => {
+    const [fresh, setFresh] = useState<number | null>(null);
+
     const update = (index: number, patch: Partial<Formation>) => {
         onChange(formations.map((formation, position) => (position === index ? { ...formation, ...patch } : formation)));
     };
 
     const add = () => {
         onChange([...formations, { degree: 'new-degree', school: '', year: '', logo: '', link: '', skills: [] }]);
+        setFresh(formations.length);
     };
 
     return (
@@ -27,16 +32,19 @@ const FormationsEditor: FunctionComponent<FormationsEditorProps> = ({ formations
             </p>
 
             {formations.map((formation, index) => (
-                <article className="admin-item" key={`${formation.school}-${formation.degree}-${index}`}>
-                    <div className="admin-item__head">
-                        <span className="admin-item__title">{formation.school || '(new formation)'}</span>
+                <Collapsible
+                    key={index}
+                    title={formation.school || '(new formation)'}
+                    defaultOpen={fresh === index}
+                    actions={
                         <ItemActions
                             onMoveUp={index > 0 ? () => onChange(moveItem(formations, index, -1)) : undefined}
                             onMoveDown={index < formations.length - 1 ? () => onChange(moveItem(formations, index, 1)) : undefined}
                             onRemove={() => onChange(formations.filter((_, position) => position !== index))}
                             removeLabel={`Remove ${formation.school}`}
                         />
-                    </div>
+                    }
+                >
 
                     <div className="admin-grid admin-grid--2">
                         <TextField
@@ -79,7 +87,7 @@ const FormationsEditor: FunctionComponent<FormationsEditorProps> = ({ formations
                         selected={formation.skills}
                         onChange={(selected) => update(index, { skills: selected })}
                     />
-                </article>
+                </Collapsible>
             ))}
 
             <button type="button" className="btn" onClick={add}>

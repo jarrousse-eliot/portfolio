@@ -7,6 +7,8 @@ export type Post = {
     /** ISO date, YYYY-MM-DD. */
     date: string;
     summary: string;
+    /** Pinned articles are listed before the others, whatever their date. */
+    pinned?: boolean;
     /** Markdown source, or LaTeX source for a latex article. */
     body: string;
     format: PostFormat;
@@ -94,6 +96,7 @@ const parseMarkdown = (raw: string, slug: string): Post => {
         title: fields.title ?? slug,
         date: fields.date ?? '',
         summary: fields.summary ?? '',
+        ...(fields.pinned === 'true' ? { pinned: true } : {}),
         body: text.slice(match[0].length).trim(),
         format: 'markdown',
     };
@@ -117,6 +120,7 @@ const parseLatex = (raw: string, slug: string): Post => {
         title,
         date: rawDate === '\\today' ? today() : rawDate,
         summary: (abstract?.[1] ?? '').trim(),
+        ...(/^%\s*pinned\s*:\s*true\s*$/im.test(text) ? { pinned: true } : {}),
         body,
         format: 'latex',
     };
@@ -132,6 +136,7 @@ export const toMarkdown = (post: Post): string =>
         `title: ${JSON.stringify(post.title)}`,
         `date: ${post.date.trim() || today()}`,
         `summary: ${JSON.stringify(post.summary)}`,
+        ...(post.pinned ? ['pinned: true'] : []),
         '---',
         '',
         post.body.trim(),
@@ -142,6 +147,7 @@ export const toLatex = (post: Post): string =>
     [
         `\\title{${post.title}}`,
         `\\date{${post.date.trim() || today()}}`,
+        ...(post.pinned ? ['% pinned: true'] : []),
         '\\begin{document}',
         '\\maketitle',
         ...(post.summary.trim() ? ['\\begin{abstract}', post.summary.trim(), '\\end{abstract}'] : []),
@@ -159,8 +165,10 @@ export const posts: Post[] = [
     ...Object.entries(LATEX_FILES).map(([path, raw]) => parsePost(raw, slugFromPath(path), 'latex')),
 ];
 
-/** Newest first, without touching the order stored on disk. */
-export const postsByDate: Post[] = [...posts].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
+/** How the lists show articles: pinned ones first, then newest first. */
+export const postsForList: Post[] = [...posts].sort(
+    (a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)) || (b.date ?? '').localeCompare(a.date ?? '')
+);
 
 /** `2026-11-02` → `2 November 2026` in the visitor's language; the raw value if the date is unreadable. */
 export const formatPostDate = (date: string, language: string): string => {

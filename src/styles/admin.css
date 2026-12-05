@@ -625,3 +625,103 @@
 .admin-log__detail {
   opacity: 0.85;
 }
+
+/* ── Folded entries ────────────────────────────────────────── */
+.admin-fold {
+  padding: 0;
+}
+
+.admin-fold__summary {
+  justify-content: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 12px 14px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.admin-fold__summary::-webkit-details-marker {
+  display: none;
+}
+
+/* A chevron that points at the entry until it is opened. */
+.admin-fold__summary::before {
+  content: '▸';
+  flex-shrink: 0;
+  color: var(--text-secondary);
+  font-size: 11px;
+  transition: transform 0.15s ease;
+}
+
+.admin-fold[open] > .admin-fold__summary::before {
+  transform: rotate(90deg);
+}
+
+.admin-fold__summary .admin-item__title {
+  flex: 1;
+}
+
+.admin-fold__summary .admin-item__actions {
+  margin-left: auto;
+}
+
+.admin-fold__badge {
+  margin-left: 8px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--text-primary);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.admin-fold__body {
+  padding: 0 14px 14px;
+}
+
+/* ── Pictures ───────────────────────────────────────────────── */
+.admin-image {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-image > input[type='text'] {
+  flex: 1 1 220px;
+  width: auto;
+}
+
+.admin-image__file {
+  display: none;
+}
+
+.admin-image__preview {
+  width: 100%;
+  max-width: 220px;
+  aspect-ratio: 324 / 132;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+/* ── Checkbox rows ──────────────────────────────────────────── */
+.admin-check__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.admin-check input[type='checkbox'] {
+  width: 15px;
+  height: 15px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--primary-accent);
+}

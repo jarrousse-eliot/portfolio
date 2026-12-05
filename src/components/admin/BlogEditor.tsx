@@ -1,7 +1,10 @@
+import { useEffect, useRef, useState } from 'react';
 import type { FunctionComponent } from 'react';
 import type { Post, PostFormat } from '../../data/posts';
 import { moveItem, uniqueKey } from './helpers';
-import { ItemActions, SelectField, TextField } from './fields';
+import { CheckField, ItemActions, SelectField, TextField } from './fields';
+import Collapsible from './Collapsible';
+import ImagePicker from './ImagePicker';
 import SourceEditor from './SourceEditor';
 
 const FORMATS: { value: PostFormat; label: string }[] = [
@@ -74,9 +77,20 @@ const FormattingHelp: FunctionComponent<{ format: PostFormat }> = ({ format }) =
 interface BlogEditorProps {
     posts: Post[];
     onChange: (posts: Post[]) => void;
+    /** Commits a picture and answers its path relative to the site root. */
+    onUploadImage?: (file: File) => Promise<string>;
 }
 
-const BlogEditor: FunctionComponent<BlogEditorProps> = ({ posts, onChange }) => {
+const BlogEditor: FunctionComponent<BlogEditorProps> = ({ posts, onChange, onUploadImage }) => {
+    const [fresh, setFresh] = useState<number | null>(null);
+
+    // An upload answers seconds later: the picture line is added to the body as it is *then*,
+    // not to the copy of the article that was on screen when the file was picked.
+    const latest = useRef(posts);
+    useEffect(() => {
+        latest.current = posts;
+    }, [posts]);
+
     const update = (index: number, patch: Partial<Post>) => {
         onChange(posts.map((post, position) => (position === index ? { ...post, ...patch } : post)));
     };
@@ -87,6 +101,18 @@ const BlogEditor: FunctionComponent<BlogEditorProps> = ({ posts, onChange }) => 
             { slug, title: '', date: new Date().toISOString().slice(0, 10), summary: '', body: '', format: 'markdown' as PostFormat },
             ...posts,
         ]);
+        setFresh(0);
+    };
+
+    /** The picture is already in the repository: its line goes at the end of the body, to be moved. */
+    const insertPicture = (index: number, path: string) => {
+        const alt = latest.current[index]?.title.trim() || 'Illustration';
+
+        onChange(
+            latest.current.map((post, position) =>
+                position === index ? { ...post, body: `${post.body.trimEnd()}\n\n![${alt}](${path})\n` } : post
+            )
+        );
     };
 
     return (
@@ -100,16 +126,20 @@ const BlogEditor: FunctionComponent<BlogEditorProps> = ({ posts, onChange }) => 
             {posts.length === 0 && <p className="admin-hint">No articles yet — “Add article” creates the first one.</p>}
 
             {posts.map((post, index) => (
-                <article className="admin-item" key={`${post.slug}-${index}`}>
-                    <div className="admin-item__head">
-                        <span className="admin-item__title">{post.title || post.slug || '(untitled article)'}</span>
+                <Collapsible
+                    key={index}
+                    title={post.title || post.slug || '(untitled article)'}
+                    badge={post.pinned ? 'Pinned' : undefined}
+                    defaultOpen={fresh === index}
+                    actions={
                         <ItemActions
                             onMoveUp={index > 0 ? () => onChange(moveItem(posts, index, -1)) : undefined}
                             onMoveDown={index < posts.length - 1 ? () => onChange(moveItem(posts, index, 1)) : undefined}
                             onRemove={() => onChange(posts.filter((_, position) => position !== index))}
                             removeLabel={`Remove ${post.title || post.slug}`}
                         />
-                    </div>
+                    }
+                >
 
                     <div className="admin-grid admin-grid--2">
                         <SelectField
@@ -133,6 +163,13 @@ const BlogEditor: FunctionComponent<BlogEditorProps> = ({ posts, onChange }) => 
                         />
                     </div>
 
+                    <CheckField
+                        label="Pin this article"
+                        checked={Boolean(post.pinned)}
+                        onChange={(checked) => update(index, { pinned: checked })}
+                        hint="A pinned article is listed before the others, in the blog and on the home page."
+                    />
+
                     <TextField label="Title" value={post.title} onChange={(value) => update(index, { title: value })} />
                     <TextField
                         label="Summary"
@@ -148,8 +185,17 @@ const BlogEditor: FunctionComponent<BlogEditorProps> = ({ posts, onChange }) => 
                         onChange={(value) => update(index, { body: value })}
                         hint="Colours show the syntax as you type; saved articles keep the plain text."
                     />
+                    {post.format === 'markdown' && onUploadImage && (
+                        <ImagePicker
+                            label="Picture"
+                            onUpload={onUploadImage}
+                            onUploaded={(path) => insertPicture(index, path)}
+                            hint="The file is committed to public/blog/ straight away, and its Markdown line is added at the end of the body — move it where the picture belongs."
+                        />
+                    )}
+
                     <FormattingHelp format={post.format} />
-                </article>
+                </Collapsible>
             ))}
 
             <button type="button" className="btn" onClick={add}>
