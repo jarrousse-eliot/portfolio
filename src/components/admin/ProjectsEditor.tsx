@@ -1,8 +1,11 @@
+import { useState } from 'react';
 import type { FunctionComponent } from 'react';
 import { LANGUAGES } from '../../github/content';
 import type { Language, ProjectLocale, ProjectText } from '../../github/content';
 import type { Project } from '../../data/projects';
-import { moveItem } from './helpers';
+import { fetchRepoDetails, parseRepoUrl } from '../../data/repository';
+import type { RepoDetails } from '../../data/repository';
+import { moveItem, uniqueKey } from './helpers';
 import { ChipPicker, ItemActions, TextField } from './fields';
 
 interface ProjectsEditorProps {
@@ -16,6 +19,24 @@ interface ProjectsEditorProps {
 
 const LABELS: Record<Language, string> = { en: 'English', fr: 'Français', de: 'Deutsch' };
 
+/** "Next.js" and "next-js" are the same technology: topics write them both ways. */
+const normalise = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+/** The repository's language and topics, kept only when they name a technology the site already has. */
+const suggestTechnologies = (known: string[], details: RepoDetails | null): string[] => {
+    if (!details) return [];
+
+    const byName = new Map(known.map((name) => [normalise(name), name]));
+    const matches = [details.language, ...details.topics]
+        .map((candidate) => (candidate ? byName.get(normalise(candidate)) : undefined))
+        .filter((name): name is string => Boolean(name));
+
+    return [...new Set(matches)];
+};
+
+const sentence = (items: string[]): string =>
+    items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
+
 const ProjectsEditor: FunctionComponent<ProjectsEditorProps> = ({
     projects,
     locales,
@@ -24,6 +45,10 @@ const ProjectsEditor: FunctionComponent<ProjectsEditorProps> = ({
     onChange,
     onLocalesChange,
 }) => {
+    const [repoUrl, setRepoUrl] = useState('');
+    const [reading, setReading] = useState(false);
+    const [note, setNote] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null);
+
     const update = (index: number, patch: Partial<Project>) => {
         onChange(projects.map((project, position) => (position === index ? { ...project, ...patch } : project)));
     };
@@ -80,6 +105,61 @@ const ProjectsEditor: FunctionComponent<ProjectsEditorProps> = ({
             nextLocales[language] = { ...locales[language], [title]: { name: 'New project', description: '' } };
         }
         onLocalesChange(nextLocales);
+    };
+
+    /** Reads the public repository and fills a new project with what it finds; nothing is removed or overwritten. */
+    const addFromRepository = async () => {
+        const parsed = parseRepoUrl(repoUrl);
+        if (!parsed) {
+            setNote({ tone: 'error', text: 'That is not a repository URL — paste a link such as https://github.com/owner/repo.' });
+            return;
+        }
+
+        setReading(true);
+        setNote(null);
+
+        try {
+            const details = await fetchRepoDetails(parsed);
+            const title = uniqueKey(
+                parsed.name.toLowerCase(),
+                projects.map((project) => project.title)
+            );
+            const description = details?.description ?? '';
+            const suggested = suggestTechnologies(technologies, details);
+            const host = parsed.host === 'gitlab' ? 'GitLab' : parsed.host === 'github' ? 'GitHub' : parsed.domain;
+
+            onChange([
+                ...projects,
+                { title, description, technologies: suggested, repo: parsed.url, tags: [], demo: details?.homepage ?? '' },
+            ]);
+            // Only English: the repository speaks one language, and the site falls back to the
+            // project's own description until French and German are written.
+            onLocalesChange({ ...locales, en: { ...locales.en, [title]: { name: parsed.name, description } } });
+
+            const filled = [
+                ...(description ? ['the description'] : []),
+                ...(suggested.length > 0 ? [`the technologies (${sentence(suggested)})`] : []),
+                ...(details?.homepage ? ['the website'] : []),
+            ];
+
+            setNote(
+                details
+                    ? {
+                          tone: 'ok',
+                          text:
+                              filled.length > 0
+                                  ? `Added “${title}” — ${sentence(filled)} came from ${host}.`
+                                  : `Added “${title}” — ${host} had no description, website or known technology to suggest.`,
+                      }
+                    : {
+                          tone: 'error',
+                          text: `Added “${title}” — ${host} did not answer (private repository or rate limit), so only the URL was filled in.`,
+                      }
+            );
+            setRepoUrl('');
+        } finally {
+            setReading(false);
+        }
     };
 
     return (
@@ -162,6 +242,32 @@ const ProjectsEditor: FunctionComponent<ProjectsEditorProps> = ({
                     })}
                 </article>
             ))}
+
+            <form
+                className="admin-suggest"
+                onSubmit={(event) => {
+                    event.preventDefault();
+                    void addFromRepository();
+                }}
+            >
+                <TextField
+                    label="Add from a repository"
+                    value={repoUrl}
+                    onChange={setRepoUrl}
+                    placeholder="https://github.com/owner/repo"
+                    hint="Reads the public description, language, topics and website, then fills the project in. Everything stays editable."
+                    type="url"
+                />
+                <button type="submit" className="admin-btn-sm" disabled={reading || repoUrl.trim() === ''}>
+                    {reading ? 'Reading…' : 'Add from repository'}
+                </button>
+            </form>
+
+            {note && (
+                <p className={`admin-status admin-status--${note.tone}`} role="status">
+                    {note.text}
+                </p>
+            )}
 
             <button type="button" className="btn" onClick={add}>
                 Add project

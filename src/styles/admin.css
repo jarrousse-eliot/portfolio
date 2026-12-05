@@ -445,6 +445,19 @@
   color: var(--on-accent);
 }
 
+/* ── Adding from a repository ──────────────────────────────── */
+.admin-suggest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin: 4px 0 10px;
+}
+
+.admin-suggest .admin-field {
+  flex: 1 1 260px;
+}
+
 /* ── Translations block ────────────────────────────────────── */
 .admin-lang {
   border-top: 1px dashed var(--border);

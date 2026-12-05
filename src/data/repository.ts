@@ -21,6 +21,8 @@ export type Repo = {
 
 export type RepoDetails = {
     description: string | null;
+    /** Website set on the repository itself, if any. */
+    homepage: string | null;
     stars: number | null;
     forks: number | null;
     openIssues: number | null;
@@ -100,6 +102,7 @@ const githubDetails = async (repo: Repo): Promise<RepoDetails | null> => {
 
     return {
         description: asText(body.description),
+        homepage: asText(body.homepage),
         stars: asCount(body.stargazers_count),
         forks: asCount(body.forks_count),
         openIssues: asCount(body.open_issues_count),
@@ -121,6 +124,8 @@ const gitlabDetails = async (repo: Repo): Promise<RepoDetails | null> => {
 
     return {
         description: asText(body.description),
+        // GitLab projects have no website field, only the repository page.
+        homepage: null,
         stars: asCount(body.star_count),
         forks: asCount(body.forks_count),
         openIssues: asCount(body.open_issues_count),
