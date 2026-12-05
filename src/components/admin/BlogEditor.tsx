@@ -34,6 +34,7 @@ const LATEX_HELP: { syntax: string; meaning: string }[] = [
     { syntax: '\\section{…}', meaning: 'Heading. \\subsection{…} and \\subsubsection{…} nest under it.' },
     { syntax: '\\textbf{…} \\textit{…}', meaning: 'Bold and italic. Also \\texttt{…}, \\underline{…}, \\textsc{…}.' },
     { syntax: '\\href{url}{text}', meaning: 'Link.' },
+    { syntax: '\\includegraphics{path}', meaning: 'Picture from public/, e.g. \\includegraphics{blog/shot.png}. Width options are ignored.' },
     { syntax: '\\begin{itemize}\\item …\\end{itemize}', meaning: 'Bullet list. Use enumerate for numbers, description for term lists.' },
     { syntax: '\\begin{tabular}{l l} a & b \\\\ \\end{tabular}', meaning: 'Table, one & between cells and \\\\ at the end of a row. tabularx works too.' },
     { syntax: '$x^2$ · \\[ … \\]', meaning: 'Maths: inline with $…$, on its own line with \\[ … \\] or an equation environment.' },
@@ -106,11 +107,16 @@ const BlogEditor: FunctionComponent<BlogEditorProps> = ({ posts, onChange, onUpl
 
     /** The picture is already in the repository: its line goes at the end of the body, to be moved. */
     const insertPicture = (index: number, path: string) => {
-        const alt = latest.current[index]?.title.trim() || 'Illustration';
+        const post = latest.current[index];
+        if (!post) return;
+
+        const line = post.format === 'latex'
+            ? String.raw`\includegraphics{${path}}`
+            : `![${post.title.trim() || 'Illustration'}](${path})`;
 
         onChange(
-            latest.current.map((post, position) =>
-                position === index ? { ...post, body: `${post.body.trimEnd()}\n\n![${alt}](${path})\n` } : post
+            latest.current.map((entry, position) =>
+                position === index ? { ...entry, body: `${entry.body.trimEnd()}\n\n${line}\n` } : entry
             )
         );
     };
@@ -185,12 +191,12 @@ const BlogEditor: FunctionComponent<BlogEditorProps> = ({ posts, onChange, onUpl
                         onChange={(value) => update(index, { body: value })}
                         hint="Colours show the syntax as you type; saved articles keep the plain text."
                     />
-                    {post.format === 'markdown' && onUploadImage && (
+                    {onUploadImage && (
                         <ImagePicker
                             label="Picture"
                             onUpload={onUploadImage}
                             onUploaded={(path) => insertPicture(index, path)}
-                            hint="The file is committed to public/blog/ straight away, and its Markdown line is added at the end of the body — move it where the picture belongs."
+                            hint={`The file is committed to public/blog/ straight away, then its ${post.format === 'latex' ? '\\includegraphics' : 'Markdown'} line is added at the end of the body — move it where the picture belongs.`}
                         />
                     )}
 

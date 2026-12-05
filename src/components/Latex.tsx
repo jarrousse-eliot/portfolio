@@ -3,6 +3,7 @@ import { Fragment } from 'react';
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
 import { readBraced } from '../data/posts';
+import { resolveAsset } from '../data/assets';
 import CodeBlock from './CodeBlock';
 
 /**
@@ -630,6 +631,21 @@ function renderInline(input: string, keyBase: string, colors: Colors): ReactNode
                             </a>
                         );
 
+                        index = cursor;
+                        continue;
+                    }
+                }
+
+                if (name === 'includegraphics') {
+                    // The optional [width=…, height=…] is ignored: the picture fills the column.
+                    const options = skipSpace(input, cursor);
+                    const close = input[options] === '[' ? input.indexOf(']', options) : -1;
+                    if (close !== -1) cursor = close + 1;
+
+                    const path = argument();
+
+                    if (path !== null) {
+                        push(<img key={nextKey()} src={resolveAsset(path.trim())} alt="" loading="lazy"/>);
                         index = cursor;
                         continue;
                     }
