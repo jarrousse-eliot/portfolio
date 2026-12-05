@@ -19,23 +19,19 @@ interface ProjectsEditorProps {
 
 const LABELS: Record<Language, string> = { en: 'English', fr: 'Français', de: 'Deutsch' };
 
-/** "Next.js" and "next-js" are the same technology: topics write them both ways. */
-const normalise = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, '');
+/** "Next.js" and "next-js" are the same technology: topics write them both ways. Separators go, but "C"/"C#"/"C++" stay apart. */
+const normalise = (value: string) => value.toLowerCase().replace(/[\s\-_.]/g, '');
 
 /** The repository's language and topics, kept only when they name a technology the site already has. */
 const suggestTechnologies = (known: string[], details: RepoDetails | null): string[] => {
-    if (!details) return [];
+    const named = new Set(
+        [details?.language, ...(details?.topics ?? [])]
+            .filter((candidate): candidate is string => Boolean(candidate))
+            .map(normalise)
+    );
 
-    const byName = new Map(known.map((name) => [normalise(name), name]));
-    const matches = [details.language, ...details.topics]
-        .map((candidate) => (candidate ? byName.get(normalise(candidate)) : undefined))
-        .filter((name): name is string => Boolean(name));
-
-    return [...new Set(matches)];
+    return known.filter((name) => named.has(normalise(name)));
 };
-
-const sentence = (items: string[]): string =>
-    items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
 
 const ProjectsEditor: FunctionComponent<ProjectsEditorProps> = ({
     projects,
@@ -111,7 +107,7 @@ const ProjectsEditor: FunctionComponent<ProjectsEditorProps> = ({
     const addFromRepository = async () => {
         const parsed = parseRepoUrl(repoUrl);
         if (!parsed) {
-            setNote({ tone: 'error', text: 'That is not a repository URL — paste a link such as https://github.com/owner/repo.' });
+            setNote({ tone: 'error', text: 'Not a repository URL. Paste a link such as https://github.com/owner/repo.' });
             return;
         }
 
@@ -125,35 +121,28 @@ const ProjectsEditor: FunctionComponent<ProjectsEditorProps> = ({
                 projects.map((project) => project.title)
             );
             const description = details?.description ?? '';
-            const suggested = suggestTechnologies(technologies, details);
-            const host = parsed.host === 'gitlab' ? 'GitLab' : parsed.host === 'github' ? 'GitHub' : parsed.domain;
 
             onChange([
                 ...projects,
-                { title, description, technologies: suggested, repo: parsed.url, tags: [], demo: details?.homepage ?? '' },
+                {
+                    title,
+                    description,
+                    technologies: suggestTechnologies(technologies, details),
+                    repo: parsed.url,
+                    tags: [],
+                    demo: details?.homepage ?? '',
+                },
             ]);
             // Only English: the repository speaks one language, and the site falls back to the
             // project's own description until French and German are written.
             onLocalesChange({ ...locales, en: { ...locales.en, [title]: { name: parsed.name, description } } });
 
-            const filled = [
-                ...(description ? ['the description'] : []),
-                ...(suggested.length > 0 ? [`the technologies (${sentence(suggested)})`] : []),
-                ...(details?.homepage ? ['the website'] : []),
-            ];
-
             setNote(
                 details
-                    ? {
-                          tone: 'ok',
-                          text:
-                              filled.length > 0
-                                  ? `Added “${title}” — ${sentence(filled)} came from ${host}.`
-                                  : `Added “${title}” — ${host} had no description, website or known technology to suggest.`,
-                      }
+                    ? { tone: 'ok', text: `Added “${title}” from ${parsed.domain}.` }
                     : {
                           tone: 'error',
-                          text: `Added “${title}” — ${host} did not answer (private repository or rate limit), so only the URL was filled in.`,
+                          text: `Added “${title}” — ${parsed.domain} gave no details (private repository or rate limit), so only the URL was filled in.`,
                       }
             );
             setRepoUrl('');
@@ -256,7 +245,6 @@ const ProjectsEditor: FunctionComponent<ProjectsEditorProps> = ({
                     onChange={setRepoUrl}
                     placeholder="https://github.com/owner/repo"
                     hint="Reads the public description, language, topics and website, then fills the project in. Everything stays editable."
-                    type="url"
                 />
                 <button type="submit" className="admin-btn-sm" disabled={reading || repoUrl.trim() === ''}>
                     {reading ? 'Reading…' : 'Add from repository'}
