@@ -1,7 +1,9 @@
+import { useEffect, useState } from 'react';
 import type { FunctionComponent } from 'react';
 import type { Tag, TagFile } from '../../data/projects';
 import { uniqueKey } from './helpers';
 import { ItemActions, TextField } from './fields';
+import Collapsible from './Collapsible';
 
 type Group = 'technologies' | 'tags';
 
@@ -29,22 +31,73 @@ const TYPES: { value: string; label: string }[] = [
     { value: 'ptype', label: 'Project type' },
 ];
 
+interface KeyFieldProps {
+    value: string;
+    /** Answers false when the rename was refused (empty or already taken), so the field goes back. */
+    onCommit: (next: string) => boolean;
+}
+
+/**
+ * The key is the dictionary key of the entry, so renaming it on every keystroke rebuilt the entry
+ * under a new React key and stole the focus. The field keeps its own draft and commits on blur or
+ * Enter instead.
+ */
+const KeyField: FunctionComponent<KeyFieldProps> = ({ value, onCommit }) => {
+    const [draft, setDraft] = useState(value);
+
+    useEffect(() => {
+        setDraft(value);
+    }, [value]);
+
+    const commit = () => {
+        const next = draft.trim();
+
+        if (!next || next === value) {
+            setDraft(value);
+            return;
+        }
+
+        if (!onCommit(next)) setDraft(value);
+    };
+
+    return (
+        <label className="admin-field">
+            <span>Key</span>
+            <input
+                type="text"
+                value={draft}
+                onChange={(event) => setDraft(event.target.value)}
+                onBlur={commit}
+                onKeyDown={(event) => {
+                    if (event.key !== 'Enter') return;
+                    event.preventDefault();
+                    commit();
+                }}
+            />
+            <span className="admin-hint">What projects and formations refer to. Saved when you leave the field.</span>
+        </label>
+    );
+};
+
 interface SkillsEditorProps {
     tags: TagFile;
     onChange: (tags: TagFile) => void;
 }
 
 const SkillsEditor: FunctionComponent<SkillsEditorProps> = ({ tags, onChange }) => {
+    const [fresh, setFresh] = useState<string | null>(null);
+
     const updateEntry = (group: Group, key: string, patch: Partial<Tag>) => {
         onChange({ ...tags, [group]: { ...tags[group], [key]: { ...tags[group][key], ...patch } } });
     };
 
-    const renameEntry = (group: Group, previous: string, next: string) => {
-        if (!next || next === previous || tags[group][next]) return;
+    const renameEntry = (group: Group, previous: string, next: string): boolean => {
+        if (!next || next === previous || tags[group][next]) return false;
 
         const rebuilt: Record<string, Tag> = {};
         for (const [key, tag] of Object.entries(tags[group])) rebuilt[key === previous ? next : key] = tag;
         onChange({ ...tags, [group]: rebuilt });
+        return true;
     };
 
     const removeEntry = (group: Group, key: string) => {
@@ -62,6 +115,7 @@ const SkillsEditor: FunctionComponent<SkillsEditorProps> = ({ tags, onChange }) 
                 [key]: { name: key, type: group === 'tags' ? 'hard-skill' : 'prog-language', mastery: 5 },
             },
         });
+        setFresh(`${group}:${key}`);
     };
 
     return (
@@ -71,59 +125,60 @@ const SkillsEditor: FunctionComponent<SkillsEditorProps> = ({ tags, onChange }) 
                     <h2 className="admin-card__title">{group.title}</h2>
                     <p className="admin-hint">{group.description}</p>
 
-                    {Object.entries(tags[group.id]).map(([key, tag]) => (
-                        <article className="admin-item" key={key}>
-                            <div className="admin-item__head">
-                                <span className="admin-item__title">{tag.name || key}</span>
-                                <ItemActions onRemove={() => removeEntry(group.id, key)} removeLabel={`Remove ${key}`} />
-                            </div>
+                    {Object.entries(tags[group.id]).map(([key, tag], index) => {
+                        const id = `${group.id}:${key}`;
 
-                            <div className="admin-grid admin-grid--2">
-                                <TextField
-                                    label="Key"
-                                    value={key}
-                                    onChange={(value) => renameEntry(group.id, key, value)}
-                                    hint="What projects and formations refer to."
-                                />
-                                <TextField
-                                    label="Displayed name"
-                                    value={tag.name}
-                                    onChange={(value) => updateEntry(group.id, key, { name: value })}
-                                />
-                                <label className="admin-field">
-                                    <span>Type</span>
-                                    <select
-                                        value={tag.type}
-                                        onChange={(event) => updateEntry(group.id, key, { type: event.target.value })}
-                                    >
-                                        {TYPES.map((type) => (
-                                            <option key={type.value} value={type.value}>
-                                                {type.label}
-                                            </option>
-                                        ))}
-                                    </select>
-                                </label>
-                                <TextField
-                                    label="Mastery (0–10)"
-                                    value={tag.mastery === undefined ? '' : String(tag.mastery)}
-                                    onChange={(event) => {
-                                        const next = event.trim();
-                                        updateEntry(group.id, key, { mastery: next === '' ? undefined : Number(next) });
-                                    }}
-                                    type="number"
-                                    min={0}
-                                    max={10}
-                                    hint="Leave empty to keep it off the skills list."
-                                />
-                                <TextField
-                                    label="Category (optional)"
-                                    value={tag.category ?? ''}
-                                    onChange={(value) => updateEntry(group.id, key, { category: value === '' ? undefined : value })}
-                                    hint="Shown as {category} in the tag popover."
-                                />
-                            </div>
-                        </article>
-                    ))}
+                        return (
+                            <Collapsible
+                                key={`${group.id}-${index}`}
+                                title={tag.name || key}
+                                defaultOpen={fresh === id}
+                                actions={
+                                    <ItemActions onRemove={() => removeEntry(group.id, key)} removeLabel={`Remove ${key}`} />
+                                }
+                            >
+                                <div className="admin-grid admin-grid--2">
+                                    <KeyField value={key} onCommit={(next) => renameEntry(group.id, key, next)} />
+                                    <TextField
+                                        label="Displayed name"
+                                        value={tag.name}
+                                        onChange={(value) => updateEntry(group.id, key, { name: value })}
+                                    />
+                                    <label className="admin-field">
+                                        <span>Type</span>
+                                        <select
+                                            value={tag.type}
+                                            onChange={(event) => updateEntry(group.id, key, { type: event.target.value })}
+                                        >
+                                            {TYPES.map((type) => (
+                                                <option key={type.value} value={type.value}>
+                                                    {type.label}
+                                                </option>
+                                            ))}
+                                        </select>
+                                    </label>
+                                    <TextField
+                                        label="Mastery (0–10)"
+                                        value={tag.mastery === undefined ? '' : String(tag.mastery)}
+                                        onChange={(event) => {
+                                            const next = event.trim();
+                                            updateEntry(group.id, key, { mastery: next === '' ? undefined : Number(next) });
+                                        }}
+                                        type="number"
+                                        min={0}
+                                        max={10}
+                                        hint="Leave empty to keep it off the skills list."
+                                    />
+                                    <TextField
+                                        label="Category (optional)"
+                                        value={tag.category ?? ''}
+                                        onChange={(value) => updateEntry(group.id, key, { category: value === '' ? undefined : value })}
+                                        hint="Shown as {category} in the tag popover."
+                                    />
+                                </div>
+                            </Collapsible>
+                        );
+                    })}
 
                     <button type="button" className="btn" onClick={() => addEntry(group.id)}>
                         Add {group.id === 'tags' ? 'skill' : 'technology'}
