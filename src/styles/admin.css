@@ -448,14 +448,31 @@
 /* ── Adding from a repository ──────────────────────────────── */
 .admin-suggest {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 12px;
-  margin: 4px 0 10px;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-tile);
+  background: var(--background);
+  margin: 16px 0;
 }
 
-.admin-suggest .admin-field {
+/* The button sits on the input's baseline, so it stops looking attached to the
+   "Add project" button that follows the form. */
+.admin-suggest__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.admin-suggest__row .admin-field {
   flex: 1 1 260px;
+}
+
+.admin-suggest .admin-hint,
+.admin-suggest .admin-status {
+  margin: 0;
 }
 
 /* ── Translations block ────────────────────────────────────── */

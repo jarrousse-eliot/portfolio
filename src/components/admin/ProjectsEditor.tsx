@@ -239,23 +239,26 @@ const ProjectsEditor: FunctionComponent<ProjectsEditorProps> = ({
                     void addFromRepository();
                 }}
             >
-                <TextField
-                    label="Add from a repository"
-                    value={repoUrl}
-                    onChange={setRepoUrl}
-                    placeholder="https://github.com/owner/repo"
-                    hint="Reads the public description, language, topics and website, then fills the project in. Everything stays editable."
-                />
-                <button type="submit" className="admin-btn-sm" disabled={reading || repoUrl.trim() === ''}>
-                    {reading ? 'Reading…' : 'Add from repository'}
-                </button>
-            </form>
-
-            {note && (
-                <p className={`admin-status admin-status--${note.tone}`} role="status">
-                    {note.text}
+                <div className="admin-suggest__row">
+                    <TextField
+                        label="Add from a repository"
+                        value={repoUrl}
+                        onChange={setRepoUrl}
+                        placeholder="https://github.com/owner/repo"
+                    />
+                    <button type="submit" className="admin-btn-sm" disabled={reading || repoUrl.trim() === ''}>
+                        {reading ? 'Reading…' : 'Add from repository'}
+                    </button>
+                </div>
+                <p className="admin-hint">
+                    Reads the public description, language, topics and website, then fills the project in. Everything stays editable.
                 </p>
-            )}
+                {note && (
+                    <p className={`admin-status admin-status--${note.tone}`} role="status">
+                        {note.text}
+                    </p>
+                )}
+            </form>
 
             <button type="button" className="btn" onClick={add}>
                 Add project
