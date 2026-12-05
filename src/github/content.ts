@@ -4,7 +4,7 @@ import type { DirEntry } from './client';
 import { describeUnknown, logError, logInfo, logSuccess, logWarn } from './log';
 import type { Formation } from '../data/formations';
 import type { Project, TagFile } from '../data/projects';
-import { parsePost, slugFromPath, toMarkdown } from '../data/posts';
+import { extensionOf, formatFromPath, parsePost, slugFromPath, toSource } from '../data/posts';
 import type { Post } from '../data/posts';
 import { profile as bundledProfile } from '../data/profile';
 import type { Profile } from '../data/profile';
@@ -41,11 +41,11 @@ export const PATHS = {
         fr: 'src/locales/fr/projects.json',
         de: 'src/locales/de/projects.json',
     } as Record<Language, string>,
-    /** One Markdown file per article. */
+    /** One file per article: Markdown (.md) or LaTeX (.tex). */
     postsDir: 'content/blog',
 } as const;
 
-export const postPath = (slug: string): string => `${PATHS.postsDir}/${slug}.md`;
+export const postPath = (slug: string, format: Post['format']): string => `${PATHS.postsDir}/${slug}.${extensionOf(format)}`;
 
 const readSection = async <T>(token: string, path: string): Promise<{ sha: string; value: T }> => {
     const file = await readFile(token, path);
@@ -63,7 +63,7 @@ const readSection = async <T>(token: string, path: string): Promise<{ sha: strin
     }
 };
 
-/** Reads every .md file of content/blog; a missing folder simply means no articles yet. */
+/** Reads every .md and .tex file of content/blog; a missing folder simply means no articles yet. */
 const readPosts = async (token: string): Promise<{ posts: Post[]; shas: Record<string, string> }> => {
     let entries: DirEntry[];
 
@@ -79,13 +79,13 @@ const readPosts = async (token: string): Promise<{ posts: Post[]; shas: Record<s
     }
 
     const shas: Record<string, string> = {};
-    const files = entries.filter((entry) => entry.name.toLowerCase().endsWith('.md'));
+    const files = entries.filter((entry) => /\.(md|tex)$/i.test(entry.name));
 
     const posts = await Promise.all(
         files.map(async (entry) => {
             const file = await readFile(token, entry.path);
             shas[entry.path] = file.sha;
-            return parsePost(file.text, slugFromPath(entry.path));
+            return parsePost(file.text, slugFromPath(entry.path), formatFromPath(entry.path));
         })
     );
 
@@ -173,17 +173,22 @@ export const diffContent = (draft: Draft, base: Draft): ContentChange[] => {
 
     for (const language of LANGUAGES) compare(PATHS.locales[language], draft.locales[language], base.locales[language]);
 
-    const original = new Map(base.posts.map((post) => [post.slug, post]));
+    const original = new Map(base.posts.map((post) => [`${post.slug}.${extensionOf(post.format)}`, post]));
 
     for (const post of draft.posts) {
-        const text = toMarkdown(post);
-        const previous = original.get(post.slug);
-        if (!previous || toMarkdown(previous) !== text) changes.push({ kind: 'markdown', path: postPath(post.slug), text });
+        const text = toSource(post);
+        const previous = original.get(`${post.slug}.${extensionOf(post.format)}`);
+        if (!previous || toSource(previous) !== text) {
+            changes.push({ kind: 'markdown', path: postPath(post.slug, post.format), text });
+        }
     }
 
-    const kept = new Set(draft.posts.map((post) => post.slug));
+    // A file is removed when its article is deleted, and when an article switches format
+    // (the .md file goes away as the .tex file is written).
+    const kept = new Set(draft.posts.map((post) => postPath(post.slug, post.format)));
     for (const post of base.posts) {
-        if (!kept.has(post.slug)) changes.push({ kind: 'delete', path: postPath(post.slug) });
+        const path = postPath(post.slug, post.format);
+        if (!kept.has(path)) changes.push({ kind: 'delete', path });
     }
 
     return changes;

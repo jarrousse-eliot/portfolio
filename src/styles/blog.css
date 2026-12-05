@@ -165,6 +165,40 @@
   border-radius: var(--radius-tile);
 }
 
+/* ── LaTeX articles ───────────────────────────────────────── */
+.post__body .math {
+  font-size: 1.05em;
+}
+
+.post__body .math--display,
+.post__body .katex-display {
+  margin: 0 0 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.post__body .latex-center {
+  margin: 0 0 16px;
+  text-align: center;
+}
+
+.post__body .latex-small {
+  font-variant: small-caps;
+}
+
+.post__body .latex-footnote {
+  font-size: 0.85em;
+  color: var(--text-secondary);
+}
+
+.post__body .latex-footnote::before {
+  content: ' (';
+}
+
+.post__body .latex-footnote::after {
+  content: ')';
+}
+
 /* ── Compact list on the home page ────────────────────────── */
 .post-list--compact {
   gap: 0;

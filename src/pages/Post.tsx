@@ -1,7 +1,11 @@
+import { Suspense, lazy } from 'react';
 import type { FunctionComponent } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Markdown from '../components/Markdown';
+
+// KaTeX and its fonts are large: they are only downloaded for a LaTeX article.
+const Latex = lazy(() => import('../components/Latex'));
 import { formatPostDate, posts } from '../data/posts';
 
 const Post: FunctionComponent = () => {
@@ -28,8 +32,14 @@ const Post: FunctionComponent = () => {
             </Link>
             <h1 className="page__title">{post.title}</h1>
             <p className="post__date">{formatPostDate(post.date, i18n.language)}</p>
-            <div className="post__body">
-                <Markdown text={post.body} idPrefix={post.slug}/>
+            <div className={`post__body post__body--${post.format}`}>
+                {post.format === 'latex' ? (
+                    <Suspense fallback={null}>
+                        <Latex source={post.body} idPrefix={post.slug}/>
+                    </Suspense>
+                ) : (
+                    <Markdown text={post.body} idPrefix={post.slug}/>
+                )}
             </div>
         </article>
     );

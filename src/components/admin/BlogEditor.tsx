@@ -1,7 +1,12 @@
 import type { FunctionComponent } from 'react';
-import type { Post } from '../../data/posts';
+import type { Post, PostFormat } from '../../data/posts';
 import { moveItem, uniqueKey } from './helpers';
-import { ItemActions, TextField } from './fields';
+import { ItemActions, SelectField, TextField } from './fields';
+
+const FORMATS: { value: PostFormat; label: string }[] = [
+    { value: 'markdown', label: 'Markdown (.md)' },
+    { value: 'latex', label: 'LaTeX (.tex)' },
+];
 
 interface BlogEditorProps {
     posts: Post[];
@@ -15,15 +20,18 @@ const BlogEditor: FunctionComponent<BlogEditorProps> = ({ posts, onChange }) => 
 
     const add = () => {
         const slug = uniqueKey('new-article', posts.map((post) => post.slug));
-        onChange([{ slug, title: '', date: new Date().toISOString().slice(0, 10), summary: '', body: '' }, ...posts]);
+        onChange([
+            { slug, title: '', date: new Date().toISOString().slice(0, 10), summary: '', body: '', format: 'markdown' as PostFormat },
+            ...posts,
+        ]);
     };
 
     return (
         <div>
             <p className="admin-hint">
-                Each article is a Markdown file in <code>content/blog/</code>: the title, date and summary live at the top of the
-                file, the body is Markdown. There is one version per article, in the language you write it in. The newest date is
-                shown first. Removing an article deletes its file when you save.
+                Each article is a file in <code>content/blog/</code> — <code>.md</code> for Markdown, <code>.tex</code> for LaTeX.
+                There is one version per article, in the language you write it in. The newest date is shown first. Removing an
+                article deletes its file when you save, and switching the format replaces the file with the other extension.
             </p>
 
             {posts.length === 0 && <p className="admin-hint">No articles yet — “Add article” creates the first one.</p>}
@@ -41,6 +49,13 @@ const BlogEditor: FunctionComponent<BlogEditorProps> = ({ posts, onChange }) => 
                     </div>
 
                     <div className="admin-grid admin-grid--2">
+                        <SelectField
+                            label="Format"
+                            value={post.format}
+                            options={FORMATS}
+                            onChange={(value) => update(index, { format: value as PostFormat })}
+                            hint="Switching format keeps the text as it is; it is not converted."
+                        />
                         <TextField
                             label="Slug (key)"
                             value={post.slug}
@@ -64,12 +79,16 @@ const BlogEditor: FunctionComponent<BlogEditorProps> = ({ posts, onChange }) => 
                         hint="One or two lines shown in the list and on the home page."
                     />
                     <TextField
-                        label="Body (Markdown)"
+                        label={post.format === 'latex' ? 'Body (LaTeX)' : 'Body (Markdown)'}
                         value={post.body}
                         onChange={(value) => update(index, { body: value })}
                         multiline
                         rows={14}
-                        hint="# heading, **bold**, *italic*, `code`, [link](https://…), - list, > quote, ```code block```."
+                        hint={
+                            post.format === 'latex'
+                                ? '\\section{…}, \\textbf{…}, \\href{url}{text}, \\begin{itemize}\\item …, $x^2$, \\begin{equation}…\\end{equation}.'
+                                : '# heading, **bold**, *italic*, `code`, [link](https://…), - list, > quote, ```code block```.'
+                        }
                     />
                 </article>
             ))}

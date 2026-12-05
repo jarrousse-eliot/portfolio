@@ -1,50 +1,92 @@
+export type PostFormat = 'markdown' | 'latex';
+
 export type Post = {
-    /** File name without the extension: content/blog/<slug>.md */
+    /** File name without the extension: content/blog/<slug>.md or .tex */
     slug: string;
     title: string;
     /** ISO date, YYYY-MM-DD. */
     date: string;
     summary: string;
-    /** Markdown. */
+    /** Markdown source, or LaTeX source for a latex article. */
     body: string;
+    format: PostFormat;
 };
 
-/** Every Markdown file of the blog, bundled at build time. */
-const FILES = import.meta.glob('/content/blog/*.md', {
+/** Both extensions are bundled at build time. */
+const MARKDOWN_FILES = import.meta.glob('/content/blog/*.md', {
     eager: true,
     query: '?raw',
     import: 'default',
 }) as Record<string, string>;
 
-export const slugFromPath = (path: string): string =>
-    (path.split('/').pop() ?? path).replace(/\.md$/i, '');
+const LATEX_FILES = import.meta.glob('/content/blog/*.tex', {
+    eager: true,
+    query: '?raw',
+    import: 'default',
+}) as Record<string, string>;
 
-const FRONT_MATTER = /^---\n([\s\S]*?)\n---\n?/;
-const FIELD = /^([A-Za-z_]+)\s*:\s*(.*)$/;
+export const extensionOf = (format: PostFormat): string => (format === 'latex' ? 'tex' : 'md');
 
-/** Reads the optional `--- title/date/summary ---` block; everything after it is the Markdown body. */
-export const parsePost = (raw: string, slug: string): Post => {
+export const formatFromPath = (path: string): PostFormat => (/\.tex$/i.test(path) ? 'latex' : 'markdown');
+
+export const slugFromPath = (path: string): string => (path.split('/').pop() ?? path).replace(/\.(md|tex)$/i, '');
+
+const today = (): string => new Date().toISOString().slice(0, 10);
+
+/** Reads `{…}` starting at `start`, honouring nested braces; null when there is no group there. */
+export const readBraced = (text: string, start: number): { content: string; end: number } | null => {
+    if (text[start] !== '{') return null;
+
+    let depth = 0;
+
+    for (let index = start; index < text.length; index += 1) {
+        const character = text[index];
+
+        if (character === '\\') {
+            index += 1;
+            continue;
+        }
+
+        if (character === '{') depth += 1;
+        else if (character === '}') {
+            depth -= 1;
+            if (depth === 0) return { content: text.slice(start + 1, index), end: index + 1 };
+        }
+    }
+
+    return null;
+};
+
+const latexField = (text: string, name: string): string | null => {
+    const match = new RegExp(`\\\\${name}\\s*\\{`).exec(text);
+    if (!match) return null;
+
+    const braced = readBraced(text, match.index + match[0].length - 1);
+    return braced ? braced.content.trim() : null;
+};
+
+const parseMarkdown = (raw: string, slug: string): Post => {
     const text = raw.replace(/\r\n/g, '\n');
-    const match = FRONT_MATTER.exec(text);
+    const match = /^---\n([\s\S]*?)\n---\n?/.exec(text);
 
-    if (!match) return { slug, title: slug, date: '', summary: '', body: text.trim() };
+    if (!match) return { slug, title: slug, date: '', summary: '', body: text.trim(), format: 'markdown' };
 
     const fields: Record<string, string> = {};
 
     for (const line of match[1].split('\n')) {
-        const entry = FIELD.exec(line);
+        const entry = /^([A-Za-z_]+)\s*:\s*(.*)$/.exec(line);
         if (!entry) continue;
 
-        const raw_value = entry[2].trim();
-        fields[entry[1]] = raw_value.startsWith('"') && raw_value.endsWith('"')
+        const value = entry[2].trim();
+        fields[entry[1]] = value.startsWith('"') && value.endsWith('"')
             ? ((): string => {
                   try {
-                      return JSON.parse(raw_value) as string;
+                      return JSON.parse(value) as string;
                   } catch {
-                      return raw_value.slice(1, -1);
+                      return value.slice(1, -1);
                   }
               })()
-            : raw_value;
+            : value;
     }
 
     return {
@@ -53,15 +95,42 @@ export const parsePost = (raw: string, slug: string): Post => {
         date: fields.date ?? '',
         summary: fields.summary ?? '',
         body: text.slice(match[0].length).trim(),
+        format: 'markdown',
     };
 };
+
+/** A LaTeX article is an ordinary .tex file: \title, \date, an optional abstract, then the document. */
+const parseLatex = (raw: string, slug: string): Post => {
+    const text = raw.replace(/\r\n/g, '\n');
+    const title = latexField(text, 'title') ?? slug;
+    const rawDate = latexField(text, 'date') ?? '';
+    const abstract = /\\begin\{abstract\}([\s\S]*?)\\end\{abstract\}/.exec(text);
+    const document = /\\begin\{document\}([\s\S]*?)(?:\\end\{document\}|$)/.exec(text);
+
+    const body = (document ? document[1] : text)
+        .replace(/\\begin\{abstract\}[\s\S]*?\\end\{abstract\}/g, '')
+        .replace(/\\(maketitle|tableofcontents|newpage|clearpage)\b/g, '')
+        .trim();
+
+    return {
+        slug,
+        title,
+        date: rawDate === '\\today' ? today() : rawDate,
+        summary: (abstract?.[1] ?? '').trim(),
+        body,
+        format: 'latex',
+    };
+};
+
+export const parsePost = (raw: string, slug: string, format: PostFormat = 'markdown'): Post =>
+    format === 'latex' ? parseLatex(raw, slug) : parseMarkdown(raw, slug);
 
 /** Front matter values are written as JSON strings so a title with a colon or quotes survives the round trip. */
 export const toMarkdown = (post: Post): string =>
     [
         '---',
         `title: ${JSON.stringify(post.title)}`,
-        `date: ${post.date.trim() || new Date().toISOString().slice(0, 10)}`,
+        `date: ${post.date.trim() || today()}`,
         `summary: ${JSON.stringify(post.summary)}`,
         '---',
         '',
@@ -69,7 +138,26 @@ export const toMarkdown = (post: Post): string =>
         '',
     ].join('\n');
 
-export const posts: Post[] = Object.entries(FILES).map(([path, raw]) => parsePost(raw, slugFromPath(path)));
+export const toLatex = (post: Post): string =>
+    [
+        `\\title{${post.title}}`,
+        `\\date{${post.date.trim() || today()}}`,
+        '\\begin{document}',
+        '\\maketitle',
+        ...(post.summary.trim() ? ['\\begin{abstract}', post.summary.trim(), '\\end{abstract}'] : []),
+        '',
+        post.body.trim(),
+        '',
+        '\\end{document}',
+        '',
+    ].join('\n');
+
+export const toSource = (post: Post): string => (post.format === 'latex' ? toLatex(post) : toMarkdown(post));
+
+export const posts: Post[] = [
+    ...Object.entries(MARKDOWN_FILES).map(([path, raw]) => parsePost(raw, slugFromPath(path), 'markdown')),
+    ...Object.entries(LATEX_FILES).map(([path, raw]) => parsePost(raw, slugFromPath(path), 'latex')),
+];
 
 /** Newest first, without touching the order stored on disk. */
 export const postsByDate: Post[] = [...posts].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));

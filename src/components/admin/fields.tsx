@@ -46,6 +46,28 @@ export const TextField: FunctionComponent<TextFieldProps> = ({
     </label>
 );
 
+interface SelectFieldProps {
+    label: string;
+    value: string;
+    options: { value: string; label: string }[];
+    onChange: (value: string) => void;
+    hint?: string;
+}
+
+export const SelectField: FunctionComponent<SelectFieldProps> = ({ label, value, options, onChange, hint }) => (
+    <label className="admin-field">
+        <span>{label}</span>
+        <select value={value} onChange={(event) => onChange(event.target.value)}>
+            {options.map((option) => (
+                <option key={option.value} value={option.value}>
+                    {option.label}
+                </option>
+            ))}
+        </select>
+        {hint && <span className="admin-hint">{hint}</span>}
+    </label>
+);
+
 interface ChipPickerProps {
     label: string;
     options: string[];
