@@ -1,4 +1,5 @@
 import type { FunctionComponent, ReactNode } from 'react';
+import CodeBlock from './CodeBlock';
 
 /**
  * A small Markdown renderer: headings, paragraphs, lists, quotes, fenced code, rules,
@@ -53,7 +54,10 @@ const renderInline = (text: string, keyPrefix: string): ReactNode[] => {
     return nodes;
 };
 
-const FENCE = /^```/;
+// Opening fence: ``` or ```bash. The closing fence is bare, so a ```python line inside a block
+// cannot end it early.
+const FENCE = /^```\s*([A-Za-z0-9_+.#-]*)\s*$/;
+const FENCE_CLOSE = /^```\s*$/;
 const HEADING = /^(#{1,6})\s+(.*)$/;
 const RULE = /^(-{3,}|\*{3,}|_{3,})$/;
 const QUOTE = /^>\s?/;
@@ -77,19 +81,17 @@ const Markdown: FunctionComponent<{ text: string; idPrefix?: string }> = ({ text
             continue;
         }
 
-        if (FENCE.test(line.trim())) {
+        const fence = FENCE.exec(line.trim());
+        if (fence) {
+            const language = fence[1];
             const code: string[] = [];
             position += 1;
-            while (position < lines.length && !FENCE.test(lines[position].trim())) {
+            while (position < lines.length && !FENCE_CLOSE.test(lines[position].trim())) {
                 code.push(lines[position]);
                 position += 1;
             }
             position += 1;
-            blocks.push(
-                <pre key={key}>
-                    <code>{code.join('\n')}</code>
-                </pre>
-            );
+            blocks.push(<CodeBlock key={key} code={code.join('\n')} language={language}/>);
             key += 1;
             continue;
         }

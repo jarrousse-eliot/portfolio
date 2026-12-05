@@ -34,6 +34,15 @@
   --danger: #c0392b;
   --warning: #b9770e;
   --toggle-knob: #ffffff;
+  /* Syntax highlighting for code samples (src/components/CodeBlock.tsx). */
+  --code-background: #f1f5ec;
+  --code-text: #1b2a20;
+  --code-comment: #5f6f65;
+  --code-keyword: #8b3dbf;
+  --code-string: #1a7350;
+  --code-number: #9a5b12;
+  --code-function: #2158c9;
+  --code-type: #b04a12;
   color-scheme: light;
 }
 
@@ -54,6 +63,14 @@
   --danger: #c0392b;
   --warning: #b9770e;
   --toggle-knob: #ffffff;
+  --code-background: #101913;
+  --code-text: #e7efe9;
+  --code-comment: #8b9c91;
+  --code-keyword: #c792ea;
+  --code-string: #7ee787;
+  --code-number: #ffb86b;
+  --code-function: #82aaff;
+  --code-type: #ffa657;
   color-scheme: dark;
 }
 

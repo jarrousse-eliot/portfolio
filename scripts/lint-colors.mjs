@@ -43,6 +43,14 @@ const CONTRAST_PAIRS = [
     ['--text-secondary', '--surface'],
     ['--text-secondary', '--button-background'],
     ['--on-accent', '--primary-accent'],
+    // Code samples: every syntax colour has to stay readable on the code background.
+    ['--code-text', '--code-background'],
+    ['--code-comment', '--code-background'],
+    ['--code-keyword', '--code-background'],
+    ['--code-string', '--code-background'],
+    ['--code-number', '--code-background'],
+    ['--code-function', '--code-background'],
+    ['--code-type', '--code-background'],
 ];
 const MIN_CONTRAST = 4.5;
 

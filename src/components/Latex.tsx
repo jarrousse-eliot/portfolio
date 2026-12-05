@@ -3,6 +3,7 @@ import { Fragment } from 'react';
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
 import { readBraced } from '../data/posts';
+import CodeBlock from './CodeBlock';
 
 /**
  * Renders a LaTeX article as HTML, for the subset an ordinary article or CV uses: the preamble is
@@ -983,11 +984,12 @@ function renderEnvironment(name: string, rawBody: string, key: string, colors: C
     }
 
     if (name === 'verbatim' || name === 'lstlisting') {
-        return (
-            <pre key={key}>
-                <code>{rawBody.replace(/^\n+|\n+$/g, '')}</code>
-            </pre>
-        );
+        // lstlisting keeps its options in the body: [language=Python, …]
+        const options = name === 'lstlisting' ? /^\s*\[([^\]]*)\]/.exec(rawBody) : null;
+        const asked = options ? /language\s*=\s*\{?([A-Za-z0-9_+-]+)/i.exec(options[1]) : null;
+        const code = (options ? rawBody.slice(options[0].length) : rawBody).replace(/^\n+|\n+$/g, '');
+
+        return <CodeBlock key={key} code={code} language={asked ? asked[1] : 'latex'}/>;
     }
 
     if (TABLE_ENVIRONMENTS.has(name)) return renderTable(name, rawBody, key, colors);

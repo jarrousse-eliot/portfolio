@@ -122,7 +122,8 @@
 .post__body code {
   padding: 1px 5px;
   border-radius: 4px;
-  background: var(--surface);
+  background: var(--code-background);
+  color: var(--code-text);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.9em;
 }
@@ -130,16 +131,45 @@
 .post__body pre {
   margin: 0 0 16px;
   padding: 14px;
+  border: 1px solid var(--border);
   border-radius: var(--radius-tile);
-  background: var(--surface);
+  background: var(--code-background);
+  color: var(--code-text);
   overflow-x: auto;
 }
 
 .post__body pre code {
   padding: 0;
   background: none;
+  color: inherit;
   font-size: 13px;
   line-height: 1.6;
+}
+
+/* Syntax colours, from the --code-* tokens in global.css. */
+.post__body .code-comment {
+  color: var(--code-comment);
+  font-style: italic;
+}
+
+.post__body .code-keyword {
+  color: var(--code-keyword);
+}
+
+.post__body .code-string {
+  color: var(--code-string);
+}
+
+.post__body .code-number {
+  color: var(--code-number);
+}
+
+.post__body .code-function {
+  color: var(--code-function);
+}
+
+.post__body .code-type {
+  color: var(--code-type);
 }
 
 .post__body blockquote {
