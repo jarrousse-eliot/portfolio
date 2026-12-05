@@ -2,6 +2,7 @@ import type { FunctionComponent } from 'react';
 import type { Post, PostFormat } from '../../data/posts';
 import { moveItem, uniqueKey } from './helpers';
 import { ItemActions, SelectField, TextField } from './fields';
+import SourceEditor from './SourceEditor';
 
 const FORMATS: { value: PostFormat; label: string }[] = [
     { value: 'markdown', label: 'Markdown (.md)' },
@@ -140,12 +141,12 @@ const BlogEditor: FunctionComponent<BlogEditorProps> = ({ posts, onChange }) => 
                         multiline
                         hint="One or two lines shown in the list and on the home page."
                     />
-                    <TextField
+                    <SourceEditor
                         label={post.format === 'latex' ? 'Body (LaTeX)' : 'Body (Markdown)'}
                         value={post.body}
+                        format={post.format}
                         onChange={(value) => update(index, { body: value })}
-                        multiline
-                        rows={14}
+                        hint="Colours show the syntax as you type; saved articles keep the plain text."
                     />
                     <FormattingHelp format={post.format} />
                 </article>

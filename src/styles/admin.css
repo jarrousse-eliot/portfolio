@@ -191,6 +191,103 @@
   }
 }
 
+/* ── Body source editor ────────────────────────────────────── */
+/* A transparent textarea over a coloured copy of its text. Both children below share
+   every metric that affects layout, so characters sit exactly over their colours. */
+.admin-code {
+  position: relative;
+  background: var(--code-background);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Named with .admin-field so these win over the generic `.admin-field textarea` rules above. */
+.admin-field .admin-code__view,
+.admin-field .admin-code__input {
+  margin: 0;
+  padding: 10px 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.6;
+  letter-spacing: normal;
+  tab-size: 4;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+
+.admin-field .admin-code__view {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  color: var(--code-text);
+  pointer-events: none;
+}
+
+.admin-field .admin-code__input {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 240px;
+  border: 0;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--code-text);
+  resize: vertical;
+}
+
+/* The textarea fills the box, so an outside outline would be clipped: draw it inside. */
+.admin-field .admin-code__input:focus-visible {
+  outline: 2px solid var(--primary-accent);
+  outline-offset: -2px;
+}
+
+.admin-code__input::selection {
+  background: var(--accent-soft);
+  color: transparent;
+}
+
+/* Same colours as the published article (src/styles/blog.css), from the --code-* tokens. */
+.admin-code__view .code-comment {
+  color: var(--code-comment);
+  font-style: italic;
+}
+
+.admin-code__view .code-keyword {
+  color: var(--code-keyword);
+}
+
+.admin-code__view .code-string {
+  color: var(--code-string);
+}
+
+.admin-code__view .code-number {
+  color: var(--code-number);
+}
+
+.admin-code__view .code-function {
+  color: var(--code-function);
+}
+
+.admin-code__view .code-type {
+  color: var(--code-type);
+}
+
+.admin-code__view .code-heading {
+  color: var(--code-keyword);
+  font-weight: 600;
+}
+
+.admin-code__view .code-strong {
+  font-weight: 700;
+}
+
+.admin-code__view .code-emphasis {
+  font-style: italic;
+}
+
 /* ── Chips ─────────────────────────────────────────────────── */
 .admin-chips {
   display: flex;
