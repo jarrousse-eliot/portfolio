@@ -194,6 +194,11 @@
             "type": "framework",
             "mastery": 5,
             "category": "web"
+        },
+        "clarity": {
+            "name": "Clarity",
+            "type": "application",
+            "mastery": 8
         }
     }
 }
