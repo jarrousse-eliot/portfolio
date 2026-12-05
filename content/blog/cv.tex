@@ -1,0 +1,161 @@
+\title{My CV}
+\date{2026-12-05}
+\begin{document}
+\maketitle
+
+\documentclass{article}
+
+% Language setting
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[margin=1.8cm, top=1.5cm, bottom=1.5cm]{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{parskip}
+\usepackage{helvet}
+ 
+% Couleurs
+\definecolor{accentcolor}{RGB}{6, 112, 142}
+\definecolor{linkcolor}{RGB}{1, 169, 141}
+\definecolor{lightgray}{RGB}{240, 240, 240}
+\definecolor{darkgray}{RGB}{80, 80, 80}
+
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[colorlinks=true, allcolors=linkcolor]{hyperref}
+
+% Titres de sections
+\titleformat{\section}
+  {\large\bfseries\color{accentcolor}}
+  {}{0em}
+  {}
+  [\vspace{-9pt}\color{accentcolor}\rule{\linewidth}{0.8pt}\vspace{1pt}]
+ 
+\titlespacing{\section}{0pt}{5pt}{2pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1pt}
+ 
+\newcommand{\entete}[2]{%
+  \textbf{#1} \hfill \textcolor{darkgray}{\small #2}\\[-2pt]
+}
+ 
+\newcommand{\soustitre}[1]{%
+  \textit{\textcolor{darkgray}{#1}}\\[-8pt]
+}
+ 
+\begin{document}
+ 
+% ─── EN-TÊTE ───────────────────────────────────────────────────────────────────
+\begin{center}
+  {\huge\bfseries Stage fin d'étude en Développement logiciel}\\[4pt]
+  {\large\bfseries 6 mois -- Février 2027}\\[6pt]
+  {\Large\color{accentcolor} Eliot \textsc{Jarrousse}}\\[8pt]
+  \small
+  07 49 92 19 95 \quad $\bullet$ \quad
+  \href{mailto:jarrousse@et.esiea.fr}{jarrousse@et.esiea.fr} \quad $\bullet$ \quad
+  Andrésy, France \quad $\bullet$ \quad
+  \href{https://linkedin.com/in/eliot-jarrousse}{linkedin.com/in/eliot-jarrousse} \quad $\bullet$ \quad
+  \href{https://jarrousse-eliot.github.io/portfolio}{Portfolio}
+\end{center}
+ 
+\vspace{2pt}
+ 
+% ─── PROFIL ────────────────────────────────────────────────────────────────────
+\section{Profil}
+J'ai con\c{c}u et d\'eploy\'e des applications web back-end en
+Python/Django et des interfaces front-end en Vue.js, en créant des API REST
+liées à des bases de données SQL modélisées en amont. Attentif \`a la qualit\'e du
+code et \`a l'architecture logicielle, je souhaite approfondir ces comp\'etences
+au sein d'une \'equipe produit Agile, en contribuant activement aux choix
+techniques adaptés au métier et à l'utilisateur.
+ 
+% ─── EXPÉRIENCES & PROJETS ─────────────────────────────────────────────────────
+\section{Expériences}
+
+\entete{Stage en qualité logicielle — EDF Recherche\&Développement, Fontainebleau}{Avril – Août 2026}
+\soustitre{Mission : Refonte du module de génération de rapports PDF de PVNOV, outil de simulation de centrales photovoltaïques développé en interne par EDF R\&D.}
+\begin{itemize}[leftmargin=1.2em, itemsep=0pt, topsep=-1pt]
+    \item Analyse de l'architecture existante et sélection puis implémentation d'une approche technique adaptée pour une solution robuste et maintenable
+    \item Conception et mise en place d'une stratégie de tests automatisés (pytest/unittest) : identification des fonctionnalités critiques, tests unitaires et d'intégration, validation des sorties PDF\\[1pt]
+\end{itemize}
+
+\entete{Stage en Recette Utilisateur (UAT) — BPCE Solutions Informatiques, Nantes}{Juillet – Août 2023}
+\soustitre{Mission : Participation au cycle de validation d'une application métier bancaire avant déploiement en production.}
+\begin{itemize}[leftmargin=1.2em, itemsep=0pt, topsep=1pt]
+  \item Conception d'un plan de recette composé d'une vingtaine de cas de test couvrant les scénarios nominaux et les cas limites.
+  \item Rédaction de rapports de non-conformité et suivi des corrections avec les équipes de développement.
+  \item Application de la méthodologie Agile (sprints, daily stand-ups, rétrospectives) au sein d'une équipe pluridisciplinaire.
+\end{itemize}
+
+\section{Projets}
+\vspace{4pt}
+\entete{Application mobile d'aide à la rénovation de chauffage — ESIEA, Paris}{2025 – 2026}
+\soustitre{Mission : Développement d'une solution d'optimisation d'installation de chauffage.}
+\begin{itemize}[leftmargin=1.2em, itemsep=0pt, topsep=1pt]
+  \item Application mobile (Flutter/Dart) et backend Django (Python) avec base de données.
+  \item Conception et implémentation d'un algorithme de simulation de distribution de chaleur.
+\end{itemize}
+\iffalse
+\vspace{4pt}
+\entete{Projet Académique Kindergarten — FOI, Varaždin, Croatie}{2025}
+\soustitre{Mission : Conception et développement d'un logiciel de gestion administrative pour une structure d'accueil de la petite enfance.}
+\begin{itemize}[leftmargin=1.2em, itemsep=0pt, topsep=1pt]
+  \item Développement d'une application de bureau en C\# (WPF) gérant inscriptions, présences et facturation.
+  \item Rédaction de 40 user stories et modélisation UML complète (diagrammes de flux, cas d'utilisation, séquences).
+\end{itemize}
+
+\vspace{4pt}
+\entete{Site TechDay Paris ESIEA — \href{https://techday-paris.esiea.fr}{techday-paris.esiea.fr}}{2022}
+\soustitre{Mission : Création du site officiel d'un événement étudiant ouvert aux professionnels du secteur numérique.}
+\begin{itemize}[leftmargin=1.2em, itemsep=0pt, topsep=1pt]
+  \item Co-développement du site en Django (Python) ; architecture reprise et maintenue par les promotions suivantes.
+  \item Gestion du déploiement et de l'hébergement en autonomie.
+\end{itemize}
+\fi
+% ─── FORMATION ─────────────────────────────────────────────────────────────────
+\section{Formation}
+ 
+\entete{Dipl\^ome d'Ing\'enieur en Informatique --- ESIEA, Paris}{2022 -- 2027}
+\soustitre{majeure Cybers\'ecurit\'e}\\[1pt]
+\entete{Semestre d'\'Etudes International --- FOI, Vara\v{z}din, Croatie}{F\'evrier -- Juillet 2025}
+ 
+% ─── COMPÉTENCES TECHNIQUES ────────────────────────────────────────────────────
+\section{Comp\'etences Techniques}
+ 
+\begin{tabularx}{\linewidth}{@{} l X @{}}
+  \textbf{Langages}      & Python, C\#, Java, Assembleur, C \\[1pt]
+  \textbf{Embarqué \& bas niveau} & STM32CubeIDE, Arduino, électronique \\[1pt]
+  \textbf{Outils}        & Git, GitHub, Agile/Scrum, UML, rédaction de procédures de test \\[1pt]
+  \textbf{IA}            & Claude, ChatGPT, Gemini, Mistral, Copilot \\
+  \iffalse
+  \textbf{Cybers\'ecurit\'e} & Protection des SI, audit de code, bonnes pratiques OWASP, Security by Design \\
+  \fi
+\end{tabularx}
+ 
+% ─── LANGUES ───────────────────────────────────────────────────────────────────
+\section{Langues}
+ 
+\begin{tabularx}{\linewidth}{@{} l X l X l X @{}}
+  \textbf{Fran\c{c}ais} & Langue maternelle &
+  \textbf{Anglais}  & Niveau B2 -- TOEIC 845 &
+  \textbf{Allemand} & Notions (A2) \\
+\end{tabularx}
+ 
+% ─── ENGAGEMENTS & CENTRES D'INTÉRÊT ───────────────────────────────────────────
+\section{Engagements \& Centres d'int\'er\^et}
+ 
+\begin{tabularx}{\linewidth}{@{} l X @{}}
+  \textbf{Associations}      & Kernel Panic System --- Association d'informatique \textcolor{darkgray}{\small(2023--2026)} \quad$\bullet$\quad
+  
+  Zup de Co --- aide aux devoirs \textcolor{darkgray}{\small(F\'ev.--Juin~2024)} \quad$\bullet$\quad SGDF --- Jeune scout \textcolor{darkgray}{\small(2013--2023)} \\[1pt]
+  \textbf{Centres d'int\'er\^et} & Lecture, \'ecriture po\'etique, programmation, dessin, cyclisme \\
+\end{tabularx}
+ 
+\end{document}
+
+\end{document}
