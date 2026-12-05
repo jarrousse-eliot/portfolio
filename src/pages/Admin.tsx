@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { FunctionComponent } from 'react';
 import BlogEditor from '../components/admin/BlogEditor';
 import ConnectCard from '../components/admin/ConnectCard';
+import ExperienceEditor from '../components/admin/ExperienceEditor';
 import FormationsEditor from '../components/admin/FormationsEditor';
 import LogPanel from '../components/admin/LogPanel';
 import ProfileEditor from '../components/admin/ProfileEditor';
@@ -18,12 +19,13 @@ import { describeUnknown, logError, logInfo, logSuccess, logWarn } from '../gith
 import { cleanToken, clearToken, loadToken, saveToken } from '../github/session';
 import '../styles/admin.css';
 
-type Tab = 'projects' | 'blog' | 'formations' | 'skills' | 'profile';
+type Tab = 'projects' | 'blog' | 'formations' | 'experience' | 'skills' | 'profile';
 
 const TABS: { id: Tab; label: string }[] = [
     { id: 'projects', label: 'Projects' },
     { id: 'blog', label: 'Blog' },
     { id: 'formations', label: 'Formations' },
+    { id: 'experience', label: 'Experience' },
     { id: 'skills', label: 'Skills & technologies' },
     { id: 'profile', label: 'Profile' },
 ];
@@ -357,6 +359,16 @@ const Admin: FunctionComponent = () => {
                             formations={draft.formations}
                             skills={Object.keys(draft.tags.tags)}
                             onChange={(formations) => setDraft({ ...draft, formations })}
+                            onUploadImage={(file) => uploadImage(file, 'public/images/logos')}
+                        />
+                    )}
+
+                    {tab === 'experience' && (
+                        <ExperienceEditor
+                            experience={draft.experience}
+                            skills={Object.keys(draft.tags.tags)}
+                            onChange={(experience) => setDraft({ ...draft, experience })}
+                            onUploadImage={(file) => uploadImage(file, 'public/images/logos')}
                         />
                     )}
 

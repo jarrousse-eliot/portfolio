@@ -2,6 +2,8 @@ import { GITHUB } from './config';
 import { gitHubFailure, isGitHubFailure, listDir, readFile } from './client';
 import type { DirEntry } from './client';
 import { describeUnknown, logError, logInfo, logSuccess, logWarn } from './log';
+import { experience as bundledExperience } from '../data/experience';
+import type { Experience } from '../data/experience';
 import type { Formation } from '../data/formations';
 import type { Project, TagFile } from '../data/projects';
 import { extensionOf, formatFromPath, parsePost, slugFromPath, toSource } from '../data/posts';
@@ -17,6 +19,7 @@ export type ProjectLocale = Record<string, ProjectText>;
 
 export type Draft = {
     formations: Formation[];
+    experience: Experience[];
     projects: Project[];
     posts: Post[];
     tags: TagFile;
@@ -33,6 +36,7 @@ export type LoadedContent = {
 
 export const PATHS = {
     formations: 'src/data/formations.json',
+    experience: 'src/data/experience.json',
     projects: 'src/data/projects.json',
     tags: 'src/data/tags.json',
     profile: 'src/data/profile.json',
@@ -122,8 +126,24 @@ export const loadContent = async (token: string): Promise<LoadedContent> => {
         created.push(PATHS.profile);
     }
 
+    let work: { sha?: string; value: Experience[] };
+
+    try {
+        work = await readSection<Experience[]>(token, PATHS.experience);
+    } catch (error) {
+        if (!isGitHubFailure(error) || error.status !== 404) throw error;
+
+        logWarn(
+            `${PATHS.experience} does not exist on ${GITHUB.branch}`,
+            'Using the copy bundled with the site; the first save creates the file.'
+        );
+        work = { value: structuredClone(bundledExperience) };
+        created.push(PATHS.experience);
+    }
+
     const draft: Draft = {
         formations: formations.value,
+        experience: work.value,
         projects: projects.value,
         posts: articles.posts,
         tags: tags.value,
@@ -142,6 +162,7 @@ export const loadContent = async (token: string): Promise<LoadedContent> => {
     };
 
     if (profile.sha) shas[PATHS.profile] = profile.sha;
+    if (work.sha) shas[PATHS.experience] = work.sha;
 
     logSuccess('Site content loaded', created.length > 0 ? `Missing: ${created.join(', ')}` : undefined);
 
@@ -167,6 +188,7 @@ export const diffContent = (draft: Draft, base: Draft): ContentChange[] => {
     };
 
     compare(PATHS.formations, draft.formations, base.formations);
+    compare(PATHS.experience, draft.experience, base.experience);
     compare(PATHS.projects, draft.projects, base.projects);
     compare(PATHS.tags, draft.tags, base.tags);
     compare(PATHS.profile, draft.profile, base.profile);

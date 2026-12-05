@@ -45,7 +45,8 @@
     "contact": "Kontakt"
   },
   "formations": {
-    "title": "Ausbildung",
+    "title": "Ausbildung & Berufserfahrung",
+    "now": "Jetzt",
     "degrees": {
       "engineering": "Ingenieurstudium - Cybersicherheit",
       "preparatory": "Vorbereitungsstudium"

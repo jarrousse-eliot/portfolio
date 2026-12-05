@@ -4,14 +4,16 @@ import type { Formation } from '../../data/formations';
 import { moveItem } from './helpers';
 import { ChipPicker, ItemActions, TextField } from './fields';
 import Collapsible from './Collapsible';
+import ImagePicker from './ImagePicker';
 
 interface FormationsEditorProps {
     formations: Formation[];
     skills: string[];
     onChange: (formations: Formation[]) => void;
+    onUploadImage?: (file: File) => Promise<string>;
 }
 
-const FormationsEditor: FunctionComponent<FormationsEditorProps> = ({ formations, skills, onChange }) => {
+const FormationsEditor: FunctionComponent<FormationsEditorProps> = ({ formations, skills, onChange, onUploadImage }) => {
     const [fresh, setFresh] = useState<number | null>(null);
 
     const update = (index: number, patch: Partial<Formation>) => {
@@ -72,12 +74,12 @@ const FormationsEditor: FunctionComponent<FormationsEditorProps> = ({ formations
                             placeholder="https://…"
                             type="url"
                         />
-                        <TextField
-                            label="Logo URL"
+                        <ImagePicker
+                            label="Logo"
                             value={formation.logo}
                             onChange={(value) => update(index, { logo: value })}
-                            placeholder="https://…"
-                            type="url"
+                            onUpload={onUploadImage}
+                            hint="images/logos/esiea.png, or upload a file to public/images/logos/."
                         />
                     </div>
 

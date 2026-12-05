@@ -45,7 +45,8 @@
     "contact": "Contact"
   },
   "formations": {
-    "title": "Formations",
+    "title": "Formation & expérience",
+    "now": "Aujourd’hui",
     "degrees": {
       "engineering": "Cycle Ingénieur - Cybersécurité",
       "preparatory": "Cycle Préparatoire"
