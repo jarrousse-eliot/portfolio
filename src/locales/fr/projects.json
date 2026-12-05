@@ -7,5 +7,9 @@
     "thermonova": {
         "name": "Thermonova",
         "description": "Développement d'une solution innovante de contrôle de chauffage qui combine l'efficacité énergétique et la convivialité. Le projet comprend l'implémentation de technologies IoT et l'intégration avec les systèmes domestiques intelligents."
+    },
+    "pydoku": {
+        "name": "pydoku",
+        "description": "Un jeu sudoku fait en python"
     }
 }

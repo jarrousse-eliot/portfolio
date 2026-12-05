@@ -15,7 +15,8 @@
             "solo",
             "english",
             "french",
-            "german"
+            "german",
+            "WebDevelopment"
         ],
         "demo": "https://jarrousse-eliot.github.io/portfolio/"
     },
@@ -34,5 +35,21 @@
             "SoftwareEngineering",
             "WebDevelopment"
         ]
+    },
+    {
+        "title": "pydoku",
+        "description": "A python sudoku game",
+        "technologies": [
+            "Python"
+        ],
+        "repo": "https://github.com/jarrousse-eliot/pydoku",
+        "tags": [
+            "solo",
+            "french",
+            "Mathematics",
+            "ProblemSolving",
+            "SoftwareEngineering"
+        ],
+        "demo": ""
     }
 ]
