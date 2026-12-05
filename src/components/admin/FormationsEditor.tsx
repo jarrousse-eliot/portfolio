@@ -79,12 +79,13 @@ const FormationsEditor: FunctionComponent<FormationsEditorProps> = ({ formations
                             value={formation.logo}
                             onChange={(value) => update(index, { logo: value })}
                             onUpload={onUploadImage}
+                            placeholder="images/logos/esiea.png"
                             hint="images/logos/esiea.png, or upload a file to public/images/logos/."
                         />
                     </div>
 
                     <ChipPicker
-                        label="Skills"
+                        label="Skills & technologies"
                         options={skills}
                         selected={formation.skills}
                         onChange={(selected) => update(index, { skills: selected })}

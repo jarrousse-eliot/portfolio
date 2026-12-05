@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef } from 'react';
 import type { FunctionComponent, ReactNode } from 'react';
 
 interface CollapsibleProps {
@@ -13,12 +13,20 @@ interface CollapsibleProps {
 /**
  * One entry of the admin lists. Folded until its summary is clicked, so a tab with a dozen
  * projects stays readable. The move and remove buttons act without folding the entry back.
+ *
+ * The `open` attribute is left to the browser: React only sets it once, when the entry is the
+ * one that was just added. Re-applying it on every render (a controlled attribute) made the
+ * panel fold back while a field inside it was being typed in.
  */
 const Collapsible: FunctionComponent<CollapsibleProps> = ({ title, badge, actions, defaultOpen = false, children }) => {
-    const [open, setOpen] = useState(defaultOpen);
+    const panel = useRef<HTMLDetailsElement>(null);
+
+    useEffect(() => {
+        if (defaultOpen && panel.current) panel.current.open = true;
+    }, [defaultOpen]);
 
     return (
-        <details className="admin-item admin-fold" open={open} onToggle={(event) => setOpen(event.currentTarget.open)}>
+        <details ref={panel} className="admin-item admin-fold">
             <summary className="admin-item__head admin-fold__summary">
                 <span className="admin-item__title">
                     {title}

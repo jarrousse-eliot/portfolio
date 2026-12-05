@@ -10,6 +10,7 @@ interface ImagePickerProps {
     /** Commits the file and answers its path relative to the site root ("blog/shot.png"). */
     onUpload?: (file: File) => Promise<string>;
     onUploaded?: (path: string) => void;
+    placeholder?: string;
     hint?: string;
 }
 
@@ -19,7 +20,7 @@ const message = (error: unknown): string => {
 };
 
 /** A picture for an entry: a path typed by hand, a file uploaded to the repository, or both. */
-const ImagePicker: FunctionComponent<ImagePickerProps> = ({ label, value, onChange, onUpload, onUploaded, hint }) => {
+const ImagePicker: FunctionComponent<ImagePickerProps> = ({ label, value, onChange, onUpload, onUploaded, placeholder, hint }) => {
     const input = useRef<HTMLInputElement>(null);
     const [busy, setBusy] = useState(false);
     const [status, setStatus] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null);
@@ -51,7 +52,7 @@ const ImagePicker: FunctionComponent<ImagePickerProps> = ({ label, value, onChan
                     <input
                         type="text"
                         value={value ?? ''}
-                        placeholder="images/projects/cover.jpg"
+                        placeholder={placeholder ?? 'images/projects/cover.jpg'}
                         onChange={(event) => onChange(event.target.value)}
                     />
                 )}

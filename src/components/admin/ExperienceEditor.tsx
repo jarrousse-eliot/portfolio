@@ -103,11 +103,12 @@ const ExperienceEditor: FunctionComponent<ExperienceEditorProps> = ({ experience
                         value={item.logo}
                         onChange={(value) => update(index, { logo: value })}
                         onUpload={onUploadImage}
+                        placeholder="images/logos/edf.png"
                         hint="images/logos/edf.png, or upload a file to public/images/logos/."
                     />
 
                     <ChipPicker
-                        label="Skills"
+                        label="Skills & technologies"
                         options={skills}
                         selected={item.skills}
                         onChange={(selected) => update(index, { skills: selected })}

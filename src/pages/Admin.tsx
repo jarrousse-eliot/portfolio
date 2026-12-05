@@ -261,6 +261,11 @@ const Admin: FunctionComponent = () => {
         return path.replace(/^public\//, '');
     };
 
+    /* Skills, tags and technologies share one picker: an internship lists Python as often as Agile. */
+    const skillOptions = draft
+        ? [...new Set([...Object.keys(draft.tags.tags), ...Object.keys(draft.tags.technologies)])]
+        : [];
+
     const loading = Boolean(token && !draft && !error);
     const connected = Boolean(user && draft && base);
 
@@ -357,7 +362,7 @@ const Admin: FunctionComponent = () => {
                     {tab === 'formations' && (
                         <FormationsEditor
                             formations={draft.formations}
-                            skills={Object.keys(draft.tags.tags)}
+                            skills={skillOptions}
                             onChange={(formations) => setDraft({ ...draft, formations })}
                             onUploadImage={(file) => uploadImage(file, 'public/images/logos')}
                         />
@@ -366,7 +371,7 @@ const Admin: FunctionComponent = () => {
                     {tab === 'experience' && (
                         <ExperienceEditor
                             experience={draft.experience}
-                            skills={Object.keys(draft.tags.tags)}
+                            skills={skillOptions}
                             onChange={(experience) => setDraft({ ...draft, experience })}
                             onUploadImage={(file) => uploadImage(file, 'public/images/logos')}
                         />
