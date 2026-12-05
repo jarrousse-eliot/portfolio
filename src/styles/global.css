@@ -302,3 +302,11 @@ p {
     padding-top: calc(var(--header-height) + 40px);
   }
 }
+
+/* Desktop: the content column takes more of the screen instead of staying a
+   phone-width strip in the middle of it. */
+@media (min-width: 900px) {
+  .page {
+    max-width: 900px;
+  }
+}
