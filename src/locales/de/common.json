@@ -60,7 +60,26 @@
     "results_count": "{{count}} Projekt gefunden",
     "results_count_one": "{{count}} Projekt gefunden",
     "results_count_other": "{{count}} Projekte gefunden",
-    "reset": "Zurücksetzen"
+    "reset": "Zurücksetzen",
+    "details": "Details"
+  },
+  "project": {
+    "back": "Zurück zu den Projekten",
+    "not_found": "Unter dieser Adresse gibt es kein Projekt.",
+    "readme": "README",
+    "loading": "Repository wird geladen…",
+    "no_readme": "Die README ist hier nicht verfügbar — das Repository ist eventuell privat oder die Plattform liefert sie nicht aus.",
+    "demo": "Live-Demo",
+    "stars": "Sterne",
+    "forks": "Forks",
+    "issues": "Offene Issues",
+    "language": "Sprache",
+    "license": "Lizenz",
+    "branch": "Branch",
+    "updated": "Letzter Commit",
+    "tags": "Tags",
+    "repository_topics": "Repository-Themen",
+    "archived": "Archiviert"
   },
   "blog": {
     "intro": "Notizen zu dem, was ich baue, lerne und zerlege.",

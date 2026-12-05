@@ -4,6 +4,7 @@ import Footer from './components/Footer'
 import Home from './pages/Home'
 import Formation from './pages/Formation'
 import Projects from './pages/Project'
+import ProjectDetail from './pages/ProjectDetail'
 import Blog from './pages/Blog'
 import Post from './pages/Post'
 import Work from './pages/Work'
@@ -19,6 +20,7 @@ function App() {
                 <Route path="/" element={<Home/>}/>
                 <Route path="/formations" element={<Formation/>}/>
                 <Route path="/projects" element={<Projects/>}/>
+                <Route path="/projects/:slug" element={<ProjectDetail/>}/>
                 <Route path="/blog" element={<Blog/>}/>
                 <Route path="/blog/:slug" element={<Post/>}/>
                 <Route path="/work" element={<Work/>}/>

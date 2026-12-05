@@ -1,5 +1,6 @@
 import type { FunctionComponent } from "react";
 import { useState, useMemo } from "react";
+import { Link } from "react-router-dom";
 import { projects } from '../data/projects';
 import { useTranslation } from "react-i18next";
 import TagContext from "../components/tagContext";
@@ -153,6 +154,9 @@ const Projects: FunctionComponent = () => {
                                 <TagContext key={i} tag={tag} />
                             ))}
                         </p>
+                        <Link to={`/projects/${encodeURIComponent(project.title)}`} className="btn">
+                            {t('projects.details', { ns: 'common' })}
+                        </Link>
                         <a href={project.repo} target="_blank" rel="noopener noreferrer" className="btn">GitHub</a>
                         {project.demo && (
                             <a href={project.demo} target="_blank" rel="noopener noreferrer" className="btn">Live Demo</a>

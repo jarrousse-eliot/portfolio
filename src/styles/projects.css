@@ -146,3 +146,65 @@
     width: auto;
     padding: 0 1.5rem;
 }
+
+/* ── Project page ──────────────────────────────────────────── */
+.project__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 0 0 14px;
+}
+
+.project__badge {
+    display: inline-block;
+    margin: 0 0 12px;
+    padding: 2px 10px;
+    border: 1px solid var(--warning);
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--warning);
+}
+
+.repo-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+    gap: 8px;
+    margin: 0 0 18px;
+}
+
+.repo-fact {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-tile);
+    padding: 9px 11px;
+}
+
+.repo-fact dt {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+.repo-fact dd {
+    margin: 2px 0 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+}
+
+.project__status {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.project__readme {
+    margin-top: 8px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
