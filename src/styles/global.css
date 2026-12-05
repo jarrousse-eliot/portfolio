@@ -28,6 +28,11 @@
   --radius-card: 11px;
   --radius-tile: 10px;
   --timeline-line: #111111;
+  /* Text and icons placed on --primary-accent (buttons, chips, banner). */
+  --on-accent: #0d0d0d;
+  --danger: #c0392b;
+  --warning: #b9770e;
+  --toggle-knob: #ffffff;
   color-scheme: light;
 }
 
@@ -44,6 +49,10 @@
   --shadow-card: 0 4px 10px rgba(0, 0, 0, 0.45);
   --shadow-tile: 0 1px 6px rgba(91, 191, 52, 0.25);
   --timeline-line: #f4f4f4;
+  --on-accent: #0d0d0d;
+  --danger: #c0392b;
+  --warning: #b9770e;
+  --toggle-knob: #ffffff;
   color-scheme: dark;
 }
 
@@ -142,7 +151,7 @@ p {
 
 .techno {
   background: var(--primary-accent);
-  color: #0d0d0d;
+  color: var(--on-accent);
   border: 0;
   border-radius: 6px;
   padding: 4px 9px;
@@ -219,7 +228,7 @@ p {
 
 .btn:hover {
   background: var(--primary-accent);
-  color: #0d0d0d;
+  color: var(--on-accent);
 }
 
 .btn:focus-visible {

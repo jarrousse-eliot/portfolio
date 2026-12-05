@@ -70,7 +70,7 @@
   min-height: 25px;
   padding: 5px 13px;
   background: var(--primary-accent);
-  color: #0d0d0d;
+  color: var(--on-accent);
   font-size: 12px;
   text-decoration: none;
 }

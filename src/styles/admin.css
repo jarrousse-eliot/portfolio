@@ -212,7 +212,7 @@
 .admin-chip[aria-pressed='true'] {
   background: var(--primary-accent);
   border-color: var(--primary-accent);
-  color: #0d0d0d;
+  color: var(--on-accent);
 }
 
 .admin-chip:hover {
@@ -309,8 +309,8 @@
 }
 
 .admin-btn-sm--danger:hover:not(:disabled) {
-  border-color: #c0392b;
-  color: #c0392b;
+  border-color: var(--danger);
+  color: var(--danger);
 }
 
 .admin .btn:disabled {
@@ -345,7 +345,7 @@
 .admin-tab[aria-selected='true'] {
   background: var(--primary-accent);
   border-color: var(--primary-accent);
-  color: #0d0d0d;
+  color: var(--on-accent);
 }
 
 /* ── Translations block ────────────────────────────────────── */
@@ -387,7 +387,7 @@
 }
 
 .admin-status--error {
-  color: #c0392b;
+  color: var(--danger);
 }
 
 /* ── Errors & connection check ─────────────────────────────── */
@@ -433,15 +433,15 @@
 }
 
 .admin-check-row--warn .admin-check-row__dot {
-  background: #d68910;
+  background: var(--warning);
 }
 
 .admin-check-row--fail .admin-check-row__dot {
-  background: #c0392b;
+  background: var(--danger);
 }
 
 .admin-check-row--fail strong {
-  color: #c0392b;
+  color: var(--danger);
 }
 
 /* ── Connection log ────────────────────────────────────────── */
@@ -484,11 +484,11 @@
 }
 
 .admin-log__row--error .admin-log__message {
-  color: #c0392b;
+  color: var(--danger);
 }
 
 .admin-log__row--warn .admin-log__message {
-  color: #b9770e;
+  color: var(--warning);
 }
 
 .admin-log__row--success .admin-log__message {

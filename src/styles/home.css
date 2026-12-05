@@ -56,12 +56,12 @@
    stylesheets are injected in. */
 .btn.btn--solid {
   background: var(--primary-accent);
-  color: #0d0d0d;
+  color: var(--on-accent);
 }
 
 .btn.btn--solid:hover {
   background: var(--primary-accent);
-  color: #0d0d0d;
+  color: var(--on-accent);
   filter: brightness(1.06);
 }
 
