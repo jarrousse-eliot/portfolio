@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { FunctionComponent } from 'react';
 import BlogEditor from '../components/admin/BlogEditor';
 import ConnectCard from '../components/admin/ConnectCard';
+import CopyEditor from '../components/admin/CopyEditor';
 import ExperienceEditor from '../components/admin/ExperienceEditor';
 import FormationsEditor from '../components/admin/FormationsEditor';
 import LogPanel from '../components/admin/LogPanel';
@@ -19,7 +20,7 @@ import { describeUnknown, logError, logInfo, logSuccess, logWarn } from '../gith
 import { cleanToken, clearToken, loadToken, saveToken } from '../github/session';
 import '../styles/admin.css';
 
-type Tab = 'projects' | 'blog' | 'formations' | 'experience' | 'skills' | 'profile';
+type Tab = 'projects' | 'blog' | 'formations' | 'experience' | 'skills' | 'copy' | 'profile';
 
 const TABS: { id: Tab; label: string }[] = [
     { id: 'projects', label: 'Projects' },
@@ -27,6 +28,7 @@ const TABS: { id: Tab; label: string }[] = [
     { id: 'formations', label: 'Formations' },
     { id: 'experience', label: 'Experience' },
     { id: 'skills', label: 'Skills & technologies' },
+    { id: 'copy', label: 'Text & labels' },
     { id: 'profile', label: 'Profile' },
 ];
 
@@ -36,6 +38,7 @@ const Admin: FunctionComponent = () => {
     const [draft, setDraft] = useState<Draft | null>(null);
     const [base, setBase] = useState<Draft | null>(null);
     const [shas, setShas] = useState<Record<string, string>>({});
+    const [indents, setIndents] = useState<Record<string, number>>({});
     const [created, setCreated] = useState<string[]>([]);
     const [error, setError] = useState<string | null>(null);
     const [hint, setHint] = useState<string | null>(null);
@@ -66,6 +69,7 @@ const Admin: FunctionComponent = () => {
                 setDraft(content.draft);
                 setBase(structuredClone(content.draft));
                 setShas(content.shas);
+                setIndents(content.indents);
                 setCreated(content.created);
                 setError(null);
                 setHint(null);
@@ -197,7 +201,7 @@ const Admin: FunctionComponent = () => {
 
                 const result = await writeFile(token, {
                     path: change.path,
-                    text: change.kind === 'json' ? serialise(change.value) : change.text,
+                    text: change.kind === 'json' ? serialise(change.value, indents[change.path]) : change.text,
                     sha: nextShas[change.path],
                     message: `content: update ${fileName} from the site editor`,
                 });
@@ -379,6 +383,18 @@ const Admin: FunctionComponent = () => {
 
                     {tab === 'skills' && <SkillsEditor tags={draft.tags} onChange={(tags) => setDraft({ ...draft, tags })} />}
 
+                    {tab === 'copy' && (
+                        <CopyEditor
+                            copy={draft.copy}
+                            tagLabels={draft.tagLabels}
+                            tagKeys={skillOptions}
+                            onCopyChange={(copy) => setDraft((current) => (current ? { ...current, copy } : current))}
+                            onTagLabelsChange={(tagLabels) =>
+                                setDraft((current) => (current ? { ...current, tagLabels } : current))
+                            }
+                        />
+                    )}
+
                     {tab === 'profile' && (
                         <ProfileEditor profile={draft.profile} onChange={(profile) => setDraft({ ...draft, profile })} />
                     )}
@@ -415,7 +431,7 @@ const Admin: FunctionComponent = () => {
 
             {!connected && !loading && (
                 <p className="admin-hint">
-                    Page copy (headings, intros, role) lives in <code>src/locales</code> and is edited in the repository.
+                    Connect to edit the projects, articles, timeline, skills, site text and profile.
                 </p>
             )}
 

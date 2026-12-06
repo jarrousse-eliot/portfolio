@@ -11,8 +11,8 @@ const ProfileEditor: FunctionComponent<ProfileEditorProps> = ({ profile, onChang
     <section className="admin-card">
         <h2 className="admin-card__title">Profile</h2>
         <p className="admin-hint">
-            Used by the profile card on the contact page and by the home page hero. The role and the “open to work” banner are translated text in{' '}
-            <code>src/locales/*/common.json</code>.
+            Used by the profile card on the contact page and by the home page hero. The role and the “open to work” banner are
+            edited in the <strong>Text &amp; labels</strong> tab.
         </p>
 
         <div className="admin-grid admin-grid--2">
