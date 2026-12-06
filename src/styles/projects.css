@@ -173,9 +173,9 @@
 }
 
 .project-tile {
+    position: relative;
     display: flex;
     flex-direction: column;
-    overflow: hidden;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-card);
@@ -189,12 +189,20 @@
     box-shadow: var(--shadow-tile);
 }
 
+/* The tile no longer clips its children (the tag popover has to escape the card),
+   so it is lifted above its neighbours while one is open. */
+.project-tile:hover,
+.project-tile:focus-within {
+    z-index: 5;
+}
+
 .project-tile__cover {
     display: flex;
     align-items: center;
     justify-content: center;
     aspect-ratio: 16 / 9;
     overflow: hidden;
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
     background: linear-gradient(135deg, var(--surface-strong), var(--surface));
     color: var(--text-secondary);
 }
