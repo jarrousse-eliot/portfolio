@@ -11,7 +11,7 @@
     "email": "E-Mail schreiben",
     "selected_work": "Ausgewählte Arbeiten",
     "all_projects": "Alle Projekte →",
-    "all_posts": "Alle Notizen →"
+    "all_posts": "Alle Artikel →"
   },
   "skills": "Fähigkeiten",
   "technologies": "Technologien",
@@ -81,7 +81,7 @@
   "blog": {
     "intro": "Notizen zu dem, was ich baue, lerne und zerlege.",
     "empty": "Noch keine Artikel — die ersten folgen bald.",
-    "latest": "Neueste Notizen",
+    "latest": "Neueste Artikel",
     "pinned": "Angeheftet",
     "read": "Artikel lesen",
     "back": "Zurück zum Blog",
