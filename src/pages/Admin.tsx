@@ -381,17 +381,19 @@ const Admin: FunctionComponent = () => {
                         />
                     )}
 
-                    {tab === 'skills' && <SkillsEditor tags={draft.tags} onChange={(tags) => setDraft({ ...draft, tags })} />}
+                    {tab === 'skills' && (
+                        <SkillsEditor
+                            tags={draft.tags}
+                            tagLabels={draft.tagLabels}
+                            onChange={(tags) => setDraft({ ...draft, tags })}
+                            onTagLabelsChange={(tagLabels) => setDraft({ ...draft, tagLabels })}
+                        />
+                    )}
 
                     {tab === 'copy' && (
                         <CopyEditor
                             copy={draft.copy}
-                            tagLabels={draft.tagLabels}
-                            tagKeys={skillOptions}
                             onCopyChange={(copy) => setDraft((current) => (current ? { ...current, copy } : current))}
-                            onTagLabelsChange={(tagLabels) =>
-                                setDraft((current) => (current ? { ...current, tagLabels } : current))
-                            }
                         />
                     )}
 

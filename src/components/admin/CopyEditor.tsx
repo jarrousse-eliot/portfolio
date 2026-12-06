@@ -64,21 +64,15 @@ const CopyGroup: FunctionComponent<CopyGroupProps> = ({ title, paths, tree, engl
 
 interface CopyEditorProps {
     copy: Record<Language, CopyTree>;
-    tagLabels: Record<Language, CopyTree>;
-    /** Every tag and technology of the site: a new one needs its label in all three languages. */
-    tagKeys: string[];
     onCopyChange: (copy: Record<Language, CopyTree>) => void;
-    onTagLabelsChange: (tagLabels: Record<Language, CopyTree>) => void;
 }
 
-const CopyEditor: FunctionComponent<CopyEditorProps> = ({ copy, tagLabels, tagKeys, onCopyChange, onTagLabelsChange }) => {
+const CopyEditor: FunctionComponent<CopyEditorProps> = ({ copy, onCopyChange }) => {
     const [language, setLanguage] = useState<Language>('en');
 
     /* English is the base: a text it has and another language does not is a text to translate. */
     const copyPaths = leafPaths(copy.en);
-    const tagPaths = [...new Set([...tagKeys, ...leafPaths(tagLabels.en)])];
-
-    const missing = [...new Set([...missingLanguages(copy, copyPaths), ...missingLanguages(tagLabels, tagPaths)])];
+    const missing = missingLanguages(copy, copyPaths);
 
     /** Clearing a translation removes the key, so the visitor reads the English text instead of a blank. */
     const setLeaf = (tree: CopyTree, path: string, value: string): CopyTree =>
@@ -87,9 +81,9 @@ const CopyEditor: FunctionComponent<CopyEditorProps> = ({ copy, tagLabels, tagKe
     return (
         <div>
             <p className="admin-hint">
-                The wording of the site itself: headings, intros, navigation and menu labels, the legal notice, and the label shown
-                for each skill, type and category. One tab per language — a yellow triangle marks a language still missing text,
-                which the site fills with the English wording.
+                The wording of the site itself: headings, intros, navigation and menu labels, the legal notice. One tab per
+                language — a yellow triangle marks a language still missing text, which the site fills with the English wording.
+                The label of each skill, type and category lives in the <strong>Skills &amp; technologies</strong> tab.
             </p>
 
             <LanguageTabs label="Site text" active={language} missing={missing} onChange={setLanguage} />
@@ -109,27 +103,6 @@ const CopyEditor: FunctionComponent<CopyEditorProps> = ({ copy, tagLabels, tagKe
                         english={copy.en}
                         language={language}
                         onChange={(path, value) => onCopyChange({ ...copy, [language]: setLeaf(copy[language], path, value) })}
-                    />
-                ))}
-            </section>
-
-            <section className="admin-card">
-                <h2 className="admin-card__title">Skill, type and category labels</h2>
-                <p className="admin-hint">
-                    <code>src/locales/{language}/tags.json</code> — a tag added in the skills tab needs a label here.
-                </p>
-
-                {groupPaths(tagPaths).map(({ group, paths }) => (
-                    <CopyGroup
-                        key={group || 'general'}
-                        title={groupTitle(group)}
-                        paths={paths}
-                        tree={tagLabels[language]}
-                        english={tagLabels.en}
-                        language={language}
-                        onChange={(path, value) =>
-                            onTagLabelsChange({ ...tagLabels, [language]: setLeaf(tagLabels[language], path, value) })
-                        }
                     />
                 ))}
             </section>
