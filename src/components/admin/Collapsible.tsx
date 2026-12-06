@@ -4,6 +4,8 @@ import type { FunctionComponent, ReactNode } from 'react';
 interface CollapsibleProps {
     title: string;
     badge?: ReactNode;
+    /** `warning` paints the badge yellow: the entry still has something to finish. */
+    badgeTone?: 'warning';
     actions?: ReactNode;
     /** Only the entry just added opens itself; every existing one starts folded. */
     defaultOpen?: boolean;
@@ -18,7 +20,14 @@ interface CollapsibleProps {
  * one that was just added. Re-applying it on every render (a controlled attribute) made the
  * panel fold back while a field inside it was being typed in.
  */
-const Collapsible: FunctionComponent<CollapsibleProps> = ({ title, badge, actions, defaultOpen = false, children }) => {
+const Collapsible: FunctionComponent<CollapsibleProps> = ({
+    title,
+    badge,
+    badgeTone,
+    actions,
+    defaultOpen = false,
+    children,
+}) => {
     const panel = useRef<HTMLDetailsElement>(null);
 
     useEffect(() => {
@@ -30,7 +39,11 @@ const Collapsible: FunctionComponent<CollapsibleProps> = ({ title, badge, action
             <summary className="admin-item__head admin-fold__summary">
                 <span className="admin-item__title">
                     {title}
-                    {badge && <span className="admin-fold__badge">{badge}</span>}
+                    {badge && (
+                        <span className={`admin-fold__badge${badgeTone === 'warning' ? ' admin-fold__badge--warning' : ''}`}>
+                            {badge}
+                        </span>
+                    )}
                 </span>
 
                 {actions && (

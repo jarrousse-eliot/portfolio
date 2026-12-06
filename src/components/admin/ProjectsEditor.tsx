@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FunctionComponent } from 'react';
 import { LANGUAGES } from '../../github/content';
-import type { Language, ProjectLocale, ProjectText } from '../../github/content';
+import type { Language, ProjectLocale } from '../../github/content';
 import type { Project } from '../../data/projects';
 import { fetchRepoDetails, parseRepoUrl } from '../../data/repository';
 import type { RepoDetails } from '../../data/repository';
@@ -20,8 +20,6 @@ interface ProjectsEditorProps {
     /** Commits a picture and answers its path relative to the site root. */
     onUploadImage?: (file: File) => Promise<string>;
 }
-
-const LABELS: Record<Language, string> = { en: 'English', fr: 'Français', de: 'Deutsch' };
 
 /** "Next.js" and "next-js" are the same technology: topics write them both ways. Separators go, but "C"/"C#"/"C++" stay apart. */
 const normalise = (value: string) => value.toLowerCase().replace(/[\s\-_.]/g, '');
@@ -63,12 +61,6 @@ const ProjectsEditor: FunctionComponent<ProjectsEditorProps> = ({
 
     const update = (index: number, patch: Partial<Project>) => {
         onChange(projects.map((project, position) => (position === index ? { ...project, ...patch } : project)));
-    };
-
-    const setText = (language: Language, title: string, field: keyof ProjectText, value: string) => {
-        const entries = locales[language];
-        const current = entries[title] ?? { name: '', description: '' };
-        onLocalesChange({ ...locales, [language]: { ...entries, [title]: { ...current, [field]: value } } });
     };
 
     const rename = (index: number, nextTitle: string) => {
@@ -172,8 +164,8 @@ const ProjectsEditor: FunctionComponent<ProjectsEditorProps> = ({
     return (
         <div>
             <p className="admin-hint">
-                The title is the key used to link translations — renaming it moves the text in all three languages with it. Names and
-                descriptions are per language; the site shows the language the visitor picked.
+                The title is the key used to link translations — renaming it moves the text in all three languages with it. The name
+                and the description of each language are edited in the <strong>Translations</strong> tab.
             </p>
 
             {projects.map((project, index) => (
@@ -237,27 +229,6 @@ const ProjectsEditor: FunctionComponent<ProjectsEditorProps> = ({
                         />
                     </div>
 
-                    {LANGUAGES.map((language) => {
-                        const text = locales[language][project.title];
-                        return (
-                            <div className="admin-lang" key={language}>
-                                <p className="admin-lang__label">{LABELS[language]}</p>
-                                <div className="admin-grid admin-grid--2">
-                                    <TextField
-                                        label="Name"
-                                        value={text?.name ?? ''}
-                                        onChange={(value) => setText(language, project.title, 'name', value)}
-                                    />
-                                    <TextField
-                                        label="Description"
-                                        value={text?.description ?? ''}
-                                        onChange={(value) => setText(language, project.title, 'description', value)}
-                                        multiline
-                                    />
-                                </div>
-                            </div>
-                        );
-                    })}
                 </Collapsible>
             ))}
 

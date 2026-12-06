@@ -429,6 +429,9 @@
 }
 
 .admin-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font: inherit;
   font-size: 13px;
   padding: 7px 14px;
@@ -443,6 +446,22 @@
   background: var(--primary-accent);
   border-color: var(--primary-accent);
   color: var(--on-accent);
+}
+
+/* The Translations tab carries the triangle while work is left. */
+.admin-tab__warning {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Yellow triangle drawn from borders, so its colour comes from the theme token. */
+.admin-warning {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-bottom: 9px solid var(--warning);
 }
 
 /* ── Adding from a repository ──────────────────────────────── */
@@ -475,20 +494,40 @@
   margin: 0;
 }
 
-/* ── Translations block ────────────────────────────────────── */
-.admin-lang {
-  border-top: 1px dashed var(--border);
-  margin-top: 10px;
-  padding-top: 10px;
+/* ── Language tabs ─────────────────────────────────────────── */
+.admin-lang-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
 }
 
-.admin-lang__label {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.admin-lang-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
   color: var(--text-secondary);
-  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.admin-lang-tab:hover {
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+
+.admin-lang-tab[aria-selected='true'] {
+  background: var(--button-background);
+  border-color: var(--border);
+  color: var(--text-primary);
+  font-weight: 600;
 }
 
 /* ── Save bar ──────────────────────────────────────────────── */
@@ -666,6 +705,9 @@
 }
 
 .admin-fold__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   margin-left: 8px;
   padding: 1px 7px;
   border-radius: 999px;
@@ -675,6 +717,15 @@
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+/* Missing translations: the badge keeps the triangle and the languages left to write. */
+.admin-fold__badge--warning {
+  background: transparent;
+  border: 1px solid var(--warning);
+  color: var(--warning);
+  text-transform: none;
+  letter-spacing: 0.02em;
 }
 
 .admin-fold__body {
