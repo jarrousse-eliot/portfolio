@@ -47,7 +47,7 @@ const TagContext: FunctionComponent<TagProps> = ({ tag }) => {
                     <span className="tag-popover__head">
                         <strong>{meta.name}</strong>
                         {meta.category !== undefined && (
-                            <em>{`{${t(`category.${meta.category}`, { ns: 'tags' })}}`}</em>
+                            <em>{`{${t(`category.${meta.category}`, { ns: 'tags', defaultValue: meta.category })}}`}</em>
                         )}
                     </span>
                     <span className="tag-popover__type">{t(`type.${meta.type}`, { ns: 'tags' })}</span>

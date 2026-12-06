@@ -33,6 +33,11 @@
     },
     "category": {
         "web": "web",
-        "Agile": "Agile"
+        "Agile": "Agile",
+        "security": "sécurité",
+        "programming": "programmation",
+        "engineering": "ingénierie",
+        "database": "base de données",
+        "science": "science"
     }
 }
