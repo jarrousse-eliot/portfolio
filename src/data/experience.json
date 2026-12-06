@@ -12,7 +12,21 @@
             "Python",
             "SoftwareEngineering",
             "ProblemSolving"
-        ]
+        ],
+        "translations": {
+            "fr": {
+                "role": "Stagiaire ingénierie de la qualité logicielle",
+                "place": "Fontainebleau, France",
+                "period": "Avril – Août 2026",
+                "summary": "Refonte du générateur de rapports PDF de PVNOV, l'outil interne de simulation de centrales photovoltaïques d'EDF R&D : analyse de l'architecture existante, une implémentation maintenable et une stratégie de tests automatisés (pytest) couvrant les fonctionnalités critiques, les tests unitaires et d'intégration, ainsi que la validation des PDF générés."
+            },
+            "de": {
+                "role": "Praktikant Software-Qualitätssicherung",
+                "place": "Fontainebleau, Frankreich",
+                "period": "April – August 2026",
+                "summary": "Neuentwicklung des PDF-Berichtsgenerators von PVNOV, dem internen Simulationswerkzeug für Photovoltaikanlagen von EDF R&D: Analyse der bestehenden Architektur, eine wartbare Umsetzung und eine automatisierte Teststrategie (pytest) für die kritischen Funktionen, Unit- und Integrationstests sowie die Prüfung der erzeugten PDFs."
+            }
+        }
     },
     {
         "role": "User Acceptance Testing Intern",
@@ -28,6 +42,20 @@
             "Communication",
             "CriticalThinking",
             "clarity"
-        ]
+        ],
+        "translations": {
+            "fr": {
+                "role": "Stagiaire en recette fonctionnelle",
+                "place": "Nantes, France",
+                "period": "Juillet – Août 2023",
+                "summary": "Participation au cycle de validation d'une application métier bancaire avant sa mise en production : plan de test d'une vingtaine de cas couvrant les scénarios nominaux et limites, rapports de non-conformité et suivi avec les équipes de développement, au sein d'une équipe Agile."
+            },
+            "de": {
+                "role": "Praktikant im Abnahmetest",
+                "place": "Nantes, Frankreich",
+                "period": "Juli – August 2023",
+                "summary": "Mitwirkung im Validierungszyklus einer bankfachlichen Anwendung vor dem Produktivstart: Testplan mit rund zwanzig Fällen für Norm- und Grenzszenarien, Fehlerberichte und Nachverfolgung mit den Entwicklungsteams, in einem agilen Team."
+            }
+        }
     }
 ]

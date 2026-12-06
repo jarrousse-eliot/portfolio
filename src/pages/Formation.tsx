@@ -2,7 +2,7 @@ import type { FunctionComponent } from 'react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import TagContext from '../components/tagContext';
-import { experience } from '../data/experience';
+import { experience, localiseExperience } from '../data/experience';
 import { formations } from '../data/formations';
 import { resolveAsset } from '../data/assets';
 
@@ -50,20 +50,24 @@ interface Entry {
 }
 
 const Formation: FunctionComponent = () => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
 
     const entries: Entry[] = [
-        ...experience.map((item) => ({
-            key: `${item.company}-${item.role}`,
-            period: item.period,
-            title: item.role,
-            place: `${item.company} · ${item.place}`,
-            summary: item.summary,
-            skills: item.skills,
-            logo: item.logo,
-            mark: item.company,
-            sort: item.end,
-        })),
+        ...experience.map((item) => {
+            const text = localiseExperience(item, i18n.language);
+
+            return {
+                key: `${item.company}-${item.role}`,
+                period: text.period,
+                title: text.role,
+                place: `${item.company} · ${text.place}`,
+                summary: text.summary,
+                skills: item.skills,
+                logo: item.logo,
+                mark: item.company,
+                sort: item.end,
+            };
+        }),
         ...formations.map((item, index) => {
             const years = item.year.match(/\d{4}/g) ?? [];
 
