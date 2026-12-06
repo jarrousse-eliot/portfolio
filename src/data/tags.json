@@ -32,7 +32,7 @@
         "Cybersecurity": {
             "name": "Cybersecurity",
             "type": "hard-skill",
-            "mastery": 7,
+            "mastery": 8,
             "category": "security"
         },
         "AdvancedProgramming": {
