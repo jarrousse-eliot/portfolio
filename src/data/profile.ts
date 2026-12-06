@@ -2,6 +2,10 @@ export type Profile = {
     name: string;
     phone: string;
     email: string;
+    /** Profile picture: a path in public/ ("images/profile/me.jpg"); the site logo when empty. */
+    photo?: string;
+    /** Describes the picture; the name is used when it is empty. */
+    photoAlt?: string;
 };
 
 import profileJson from './profile.json';

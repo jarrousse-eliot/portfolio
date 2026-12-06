@@ -29,6 +29,14 @@
   opacity: 0.9;
 }
 
+/* A real picture fills the square instead of sitting small like the logo mark. */
+.profile-card__photo--picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 1;
+}
+
 .profile-card__info {
   min-width: 0;
   padding-top: 4px;

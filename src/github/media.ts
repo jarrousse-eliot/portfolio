@@ -68,6 +68,7 @@ export const usedMedia = (draft: Draft): string[] => {
     const references = [
         ...SITE_PICTURES,
         ...draft.projects.map((project) => project.image),
+        draft.profile.photo,
         ...draft.experience.map((item) => item.logo),
         ...draft.formations.map((item) => item.logo),
         ...draft.posts.flatMap((post) =>

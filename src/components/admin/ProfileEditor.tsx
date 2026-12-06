@@ -1,13 +1,18 @@
 import type { FunctionComponent } from 'react';
 import type { Profile } from '../../data/profile';
 import { TextField } from './fields';
+import ImagePicker from './ImagePicker';
 
 interface ProfileEditorProps {
     profile: Profile;
     onChange: (profile: Profile) => void;
+    /** Commits a picture and answers its path relative to the site root. */
+    onUploadImage?: (file: File) => Promise<string>;
+    /** Lists the pictures already in the repository, to pick one instead of uploading again. */
+    onBrowseMedia?: () => Promise<string[]>;
 }
 
-const ProfileEditor: FunctionComponent<ProfileEditorProps> = ({ profile, onChange }) => (
+const ProfileEditor: FunctionComponent<ProfileEditorProps> = ({ profile, onChange, onUploadImage, onBrowseMedia }) => (
     <section className="admin-card">
         <h2 className="admin-card__title">Profile</h2>
         <p className="admin-hint">
@@ -32,6 +37,24 @@ const ProfileEditor: FunctionComponent<ProfileEditorProps> = ({ profile, onChang
                 placeholder="you@example.com"
             />
         </div>
+
+        <ImagePicker
+            label="Profile picture"
+            value={profile.photo ?? ''}
+            onChange={(value) => onChange({ ...profile, photo: value })}
+            onUpload={onUploadImage}
+            onBrowse={onBrowseMedia}
+            placeholder="images/profile/me.jpg"
+            hint="Shown on the profile card. An upload is committed to public/images/profile/ straight away; empty shows the site logo."
+        />
+
+        <TextField
+            label="Picture alt text (optional)"
+            value={profile.photoAlt ?? ''}
+            onChange={(value) => onChange({ ...profile, photoAlt: value })}
+            placeholder="Eliot Jarrousse"
+            hint="Describes the picture for screen readers and search engines; empty uses your name."
+        />
     </section>
 );
 

@@ -425,7 +425,12 @@ const Admin: FunctionComponent = () => {
                     )}
 
                     {tab === 'profile' && (
-                        <ProfileEditor profile={draft.profile} onChange={(profile) => setDraft({ ...draft, profile })} />
+                        <ProfileEditor
+                            profile={draft.profile}
+                            onChange={(profile) => setDraft({ ...draft, profile })}
+                            onUploadImage={(file) => uploadImage(file, 'public/images/profile')}
+                            onBrowseMedia={browseMedia}
+                        />
                     )}
 
                     <div className="admin-savebar">

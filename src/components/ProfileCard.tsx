@@ -1,6 +1,7 @@
 import type { FunctionComponent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { mailHref, phoneHref, profile } from '../data/profile';
+import { resolveAsset } from '../data/assets';
 
 const LOGO = `${import.meta.env.BASE_URL}logo.svg`;
 
@@ -10,8 +11,11 @@ const ProfileCard: FunctionComponent = () => {
     return (
         <article className="profile-card">
             <div className="profile-card__top">
-                <div className="profile-card__photo" aria-hidden="true">
-                    <img src={LOGO} alt="" />
+                <div className={`profile-card__photo${profile.photo ? ' profile-card__photo--picture' : ''}`} aria-hidden="true">
+                    <img
+                        src={profile.photo ? resolveAsset(profile.photo) : LOGO}
+                        alt={profile.photo ? profile.photoAlt || profile.name : ''}
+                    />
                 </div>
                 <div className="profile-card__info">
                     <p className="profile-card__name">{profile.name}</p>
