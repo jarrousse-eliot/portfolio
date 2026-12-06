@@ -2,15 +2,18 @@ import type { FunctionComponent } from "react";
 import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { projects } from '../data/projects';
+import { resolveAsset } from '../data/assets';
+import { parseRepoUrl } from '../data/repository';
 import { useTranslation } from "react-i18next";
 import TagContext from "../components/tagContext";
 import '../styles/projects.css';
 import type { TFunction } from "i18next";
 
-// Collect all unique tag keys from all projects
-const allTagKeys = Array.from(
-    new Set(projects.flatMap(p => [...p.technologies, ...p.tags]))
-);
+const unique = (keys: string[]) => Array.from(new Set(keys));
+
+// Technologies and tags are filtered separately so the toolbar can label each group.
+const technologyKeys = unique(projects.flatMap(p => p.technologies));
+const tagKeys = unique(projects.flatMap(p => p.tags));
 
 function getTagName(key: string, t: TFunction<"translation",undefined>): string {
     return t(key, { ns: "tags" });
@@ -72,60 +75,74 @@ const Projects: FunctionComponent = () => {
 
     const hasActiveFilters = query.trim() !== "" || activeTags.size > 0;
 
+    const filters = (keys: string[]) => (
+        <div className="filter-tags">
+            {keys.map(key => (
+                <button
+                    key={key}
+                    type="button"
+                    className={"techno filter-tag" + (activeTags.has(key) ? ' active' : '')}
+                    aria-pressed={activeTags.has(key)}
+                    onClick={() => toggleTag(key)}
+                >
+                    {getTagName(key, t)}
+                </button>
+            ))}
+        </div>
+    );
+
     return (
         <section className="page">
-            <h1 className="page__title">{t('nav.projects', { ns: 'common' })}</h1>
-
-            {/* Search bar */}
-            <div className="projects-search-bar">
-                <span className="search-icon">🔍</span>
-                <input
-                    type="text"
-                    className="projects-search-input"
-                    placeholder={t('projects.search_placeholder', { ns: 'common' })}
-                    value={query}
-                    onChange={e => setQuery(e.target.value)}
-                    aria-label="Search projects"
-                />
-                {query && (
-                    <button className="search-clear" onClick={() => setQuery("")} aria-label="Clear search">
-                        ✕
-                    </button>
-                )}
-            </div>
-
-            {/* Tag filters */}
-            <div className="projects-tag-filters">
-                <span className="filter-label">{t('projects.filter_by', { ns: 'common' })}</span>
-                <div className="filter-tags">
-                    {allTagKeys.map(key => (
-                        <button
-                            key={key}
-                            className={"techno filter-tag" + (activeTags.has(key) ? ' active' : '')}
-                            onClick={() => toggleTag(key)}
-                        >
-                            {getTagName(key, t)}
-                        </button>
-                    ))}
-                </div>
-                {activeTags.size > 0 && (
-                    <button className="filter-clear" onClick={() => setActiveTags(new Set())}>
-                        {t('projects.clear_filters', { ns: 'common' })}
-                    </button>
-                )}
-            </div>
-
-            {/* Results count */}
-            {hasActiveFilters && filteredAndSorted.length > 0 && (
-                <p className="results-count">
+            <div className="projects-head">
+                <h1 className="page__title">{t('nav.projects', { ns: 'common' })}</h1>
+                <p className="projects-count">
                     {t('projects.results_count', { ns: 'common', count: filteredAndSorted.length })}
                 </p>
-            )}
+            </div>
 
-            {/* Project cards or empty state */}
+            <div className="projects-toolbar">
+                <div className="projects-search-bar">
+                    <i className="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"/>
+                    <input
+                        type="text"
+                        className="projects-search-input"
+                        placeholder={t('projects.search_placeholder', { ns: 'common' })}
+                        value={query}
+                        onChange={e => setQuery(e.target.value)}
+                        aria-label={t('projects.search_placeholder', { ns: 'common' })}
+                    />
+                    {query && (
+                        <button
+                            type="button"
+                            className="search-clear"
+                            onClick={() => setQuery("")}
+                            aria-label={t('projects.clear_search', { ns: 'common', defaultValue: 'Clear search' })}
+                        >
+                            ✕
+                        </button>
+                    )}
+                </div>
+
+                <div className="projects-filters">
+                    <div className="projects-filter-group">
+                        <span className="filter-label">{t('technologies', { ns: 'common' })}</span>
+                        {filters(technologyKeys)}
+                    </div>
+                    <div className="projects-filter-group">
+                        <span className="filter-label">{t('project.tags', { defaultValue: 'Tags' })}</span>
+                        {filters(tagKeys)}
+                    </div>
+                    {activeTags.size > 0 && (
+                        <button type="button" className="filter-clear" onClick={() => setActiveTags(new Set())}>
+                            {t('projects.clear_filters', { ns: 'common' })}
+                        </button>
+                    )}
+                </div>
+            </div>
+
             {filteredAndSorted.length === 0 ? (
                 <div className="no-results">
-                    <span className="no-results-icon">🔎</span>
+                    <i className="fa-regular fa-face-frown no-results-icon" aria-hidden="true"/>
                     <p className="no-results-title">{t('projects.no_results', { ns: 'common' })}</p>
                     <p className="no-results-sub">{t('projects.no_results_hint', { ns: 'common' })}</p>
                     {hasActiveFilters && (
@@ -138,31 +155,68 @@ const Projects: FunctionComponent = () => {
                     )}
                 </div>
             ) : (
-                filteredAndSorted.map((project, idx) => (
-                    <div key={idx} className="project-card">
-                        <h2>{t(`${project.title}.name`, { ns: 'projects', defaultValue: project.title })}</h2>
-                        <p>{t(`${project.title}.description`, { ns: 'projects', defaultValue: project.description })}</p>
-                        <p className="taglist">
-                            <strong>Tech:</strong>
-                            {project.technologies.map((techno, i) => (
-                                <TagContext key={i} tag={techno} />
-                            ))}
-                        </p>
-                        <p className="taglist">
-                            <strong>Tags:</strong>
-                            {project.tags.map((tag, i) => (
-                                <TagContext key={i} tag={tag} />
-                            ))}
-                        </p>
-                        <Link to={`/projects/${encodeURIComponent(project.title)}`} className="btn">
-                            {t('projects.details', { ns: 'common' })}
-                        </Link>
-                        <a href={project.repo} target="_blank" rel="noopener noreferrer" className="btn">GitHub</a>
-                        {project.demo && (
-                            <a href={project.demo} target="_blank" rel="noopener noreferrer" className="btn">Live Demo</a>
-                        )}
-                    </div>
-                ))
+                <div className="projects-grid">
+                    {filteredAndSorted.map(project => {
+                        const name = t(`${project.title}.name`, { ns: 'projects', defaultValue: project.title });
+                        const description = t(`${project.title}.description`, { ns: 'projects', defaultValue: project.description });
+                        const href = `/projects/${encodeURIComponent(project.title)}`;
+                        const repoLabel = parseRepoUrl(project.repo)?.host === 'gitlab' ? 'GitLab' : 'GitHub';
+
+                        return (
+                            <article className="project-tile" key={project.title}>
+                                <Link className="project-tile__cover" to={href} aria-hidden="true" tabIndex={-1}>
+                                    {project.image ? (
+                                        <img src={resolveAsset(project.image)} alt="" loading="lazy"/>
+                                    ) : (
+                                        <span className="project-tile__monogram">{name.charAt(0).toUpperCase()}</span>
+                                    )}
+                                </Link>
+
+                                <div className="project-tile__body">
+                                    <h2 className="project-tile__title">
+                                        <Link to={href}>{name}</Link>
+                                    </h2>
+                                    <p className="project-tile__desc">{description}</p>
+                                </div>
+
+                                {project.technologies.length > 0 && (
+                                    <div className="project-tile__chips">
+                                        {project.technologies.map(techno => (
+                                            <TagContext key={techno} tag={techno}/>
+                                        ))}
+                                    </div>
+                                )}
+
+                                {project.tags.length > 0 && (
+                                    <div className="project-tile__chips project-tile__chips--tags">
+                                        {project.tags.map(tag => (
+                                            <TagContext key={tag} tag={tag}/>
+                                        ))}
+                                    </div>
+                                )}
+
+                                <div className="project-tile__foot">
+                                    <Link className="project-tile__details" to={href}>
+                                        {t('projects.details', { ns: 'common' })}
+                                        <span aria-hidden="true">→</span>
+                                    </Link>
+                                    <div className="project-tile__links">
+                                        {project.repo && (
+                                            <a href={project.repo} target="_blank" rel="noopener noreferrer">
+                                                {repoLabel} <span aria-hidden="true">↗</span>
+                                            </a>
+                                        )}
+                                        {project.demo && (
+                                            <a href={project.demo} target="_blank" rel="noopener noreferrer">
+                                                {t('project.demo')} <span aria-hidden="true">↗</span>
+                                            </a>
+                                        )}
+                                    </div>
+                                </div>
+                            </article>
+                        );
+                    })}
+                </div>
             )}
         </section>
     );

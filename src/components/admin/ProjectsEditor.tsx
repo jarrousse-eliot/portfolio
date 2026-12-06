@@ -228,7 +228,7 @@ const ProjectsEditor: FunctionComponent<ProjectsEditorProps> = ({
                         value={project.image ?? ''}
                         onChange={(value) => setImage(index, value)}
                         onUpload={onUploadImage}
-                        hint="Shown on the card on the home page. An upload is committed to public/images/projects/ straight away."
+                        hint="Shown on the project cards on the home and projects pages. An upload is committed to public/images/projects/ straight away."
                     />
 
                     <div className="admin-grid admin-grid--2">
