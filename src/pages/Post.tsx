@@ -6,7 +6,7 @@ import Markdown from '../components/Markdown';
 
 // KaTeX and its fonts are large: they are only downloaded for a LaTeX article.
 const Latex = lazy(() => import('../components/Latex'));
-import { formatPostDate, posts } from '../data/posts';
+import { formatPostDate, languageName, postLanguage, posts } from '../data/posts';
 
 const Post: FunctionComponent = () => {
     const { slug } = useParams();
@@ -33,6 +33,11 @@ const Post: FunctionComponent = () => {
             <h1 className="page__title">{post.title}</h1>
             {post.pinned && <p className="pinned-badge">{t('blog.pinned')}</p>}
             <p className="post__date">{formatPostDate(post.date, i18n.language)}</p>
+            {post.lang !== postLanguage(i18n.language) && (
+                <p className="post__language">
+                    {t('blog.in_language', { language: languageName(post.lang, i18n.language) })}
+                </p>
+            )}
             <div className={`post__body post__body--${post.format}`}>
                 {post.format === 'latex' ? (
                     <Suspense fallback={null}>

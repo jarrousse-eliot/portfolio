@@ -4,13 +4,13 @@ import { useTranslation } from 'react-i18next';
 import { projects } from '../data/projects';
 import { resolveAsset } from '../data/assets';
 import { parseRepoUrl } from '../data/repository';
-import { formatPostDate, postsForList } from '../data/posts';
+import { formatPostDate, postLanguage, postsIn } from '../data/posts';
 import { mailHref, profile } from '../data/profile';
 import TagContext from '../components/tagContext';
 
 const Home: FunctionComponent = () => {
     const { t, i18n } = useTranslation();
-    const latest = postsForList.slice(0, 3);
+    const latest = postsIn(postLanguage(i18n.language)).slice(0, 3);
 
     return (
         <section className="page">

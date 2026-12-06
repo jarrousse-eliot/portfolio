@@ -85,7 +85,10 @@
     "pinned": "Épinglé",
     "read": "Lire l’article",
     "back": "Retour au blog",
-    "not_found": "Aucun article à cette adresse."
+    "not_found": "Aucun article à cette adresse.",
+    "other_languages": "Dans une autre langue",
+    "none_in_language": "Aucun article dans cette langue pour le moment.",
+    "in_language": "Cet article est en {{language}}."
   },
   "work": {
     "intro": "Stages, projets d'équipe et le travail que je fais en dehors des cours.",

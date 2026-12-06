@@ -1,8 +1,37 @@
 export type PostFormat = 'markdown' | 'latex';
 
+/** One article, one language: it is listed in that language's blog only. */
+export type PostLanguage = 'en' | 'fr' | 'de';
+
+export const POST_LANGUAGES: readonly PostLanguage[] = ['en', 'fr', 'de'];
+
+export const isPostLanguage = (value: string): value is PostLanguage =>
+    (POST_LANGUAGES as readonly string[]).includes(value);
+
+/** The language an article is written in; an article without a marker counts as English. */
+const readLanguage = (value: string | null | undefined): PostLanguage => {
+    const code = (value ?? '').trim().toLowerCase();
+    return isPostLanguage(code) ? code : 'en';
+};
+
+/** `fr-FR` → `fr`, and any language the blog does not have → `en`. */
+export const postLanguage = (uiLanguage: string): PostLanguage => readLanguage(uiLanguage.slice(0, 2));
+
+/** The name of a language in the visitor's language: "French", "français", "Französisch". */
+export const languageName = (language: PostLanguage, uiLanguage: string): string => {
+    try {
+        const name = new Intl.DisplayNames([uiLanguage], { type: 'language' }).of(language);
+        return name ? name.charAt(0).toUpperCase() + name.slice(1) : language.toUpperCase();
+    } catch {
+        return language.toUpperCase();
+    }
+};
+
 export type Post = {
     /** File name without the extension: content/blog/<slug>.md or .tex */
     slug: string;
+    /** Language the article is written in; never translated. */
+    lang: PostLanguage;
     title: string;
     /** ISO date, YYYY-MM-DD. */
     date: string;
@@ -71,7 +100,7 @@ const parseMarkdown = (raw: string, slug: string): Post => {
     const text = raw.replace(/\r\n/g, '\n');
     const match = /^---\n([\s\S]*?)\n---\n?/.exec(text);
 
-    if (!match) return { slug, title: slug, date: '', summary: '', body: text.trim(), format: 'markdown' };
+    if (!match) return { slug, lang: 'en', title: slug, date: '', summary: '', body: text.trim(), format: 'markdown' };
 
     const fields: Record<string, string> = {};
 
@@ -93,6 +122,7 @@ const parseMarkdown = (raw: string, slug: string): Post => {
 
     return {
         slug,
+        lang: readLanguage(fields.lang),
         title: fields.title ?? slug,
         date: fields.date ?? '',
         summary: fields.summary ?? '',
@@ -117,6 +147,7 @@ const parseLatex = (raw: string, slug: string): Post => {
 
     return {
         slug,
+        lang: readLanguage(/^%\s*lang\s*:\s*(\S+)\s*$/im.exec(text)?.[1]),
         title,
         date: rawDate === '\\today' ? today() : rawDate,
         summary: (abstract?.[1] ?? '').trim(),
@@ -135,6 +166,7 @@ export const toMarkdown = (post: Post): string =>
         '---',
         `title: ${JSON.stringify(post.title)}`,
         `date: ${post.date.trim() || today()}`,
+        `lang: ${post.lang}`,
         `summary: ${JSON.stringify(post.summary)}`,
         ...(post.pinned ? ['pinned: true'] : []),
         '---',
@@ -147,6 +179,7 @@ export const toLatex = (post: Post): string =>
     [
         `\\title{${post.title}}`,
         `\\date{${post.date.trim() || today()}}`,
+        `% lang: ${post.lang}`,
         ...(post.pinned ? ['% pinned: true'] : []),
         '\\begin{document}',
         '\\maketitle',
@@ -169,6 +202,10 @@ export const posts: Post[] = [
 export const postsForList: Post[] = [...posts].sort(
     (a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)) || (b.date ?? '').localeCompare(a.date ?? '')
 );
+
+/** The articles written in one language, in list order. */
+export const postsIn = (language: PostLanguage): Post[] =>
+    postsForList.filter((post) => post.lang === language);
 
 /** `2026-11-02` → `2 November 2026` in the visitor's language; the raw value if the date is unreadable. */
 export const formatPostDate = (date: string, language: string): string => {

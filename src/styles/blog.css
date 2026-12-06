@@ -96,6 +96,22 @@
   color: var(--text-secondary);
 }
 
+/* An article written in another language than the one the site is browsed in. */
+.post__language {
+  display: inline-block;
+  margin: -14px 0 22px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--surface-strong);
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+/* Articles in other languages, under the ones in the visitor's language. */
+.blog__others {
+  margin-top: 34px;
+}
+
 .post__body {
   font-size: 15px;
   line-height: 1.7;

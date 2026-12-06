@@ -85,7 +85,10 @@
     "pinned": "Pinned",
     "read": "Read the article",
     "back": "Back to the blog",
-    "not_found": "No article lives at this address."
+    "not_found": "No article lives at this address.",
+    "other_languages": "In another language",
+    "none_in_language": "No articles in this language yet.",
+    "in_language": "This article is in {{language}}."
   },
   "work": {
     "intro": "Internships, team projects and the work I do outside the classroom.",

@@ -1,11 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FunctionComponent } from 'react';
-import type { Post, PostFormat } from '../../data/posts';
+import type { Post, PostFormat, PostLanguage } from '../../data/posts';
 import { moveItem, uniqueKey } from './helpers';
 import { CheckField, ItemActions, SelectField, TextField } from './fields';
 import Collapsible from './Collapsible';
 import ImagePicker from './ImagePicker';
 import SourceEditor from './SourceEditor';
+
+const LANGUAGES: { value: PostLanguage; label: string }[] = [
+    { value: 'en', label: 'English' },
+    { value: 'fr', label: 'French' },
+    { value: 'de', label: 'German' },
+];
 
 const FORMATS: { value: PostFormat; label: string }[] = [
     { value: 'markdown', label: 'Markdown (.md)' },
@@ -99,7 +105,15 @@ const BlogEditor: FunctionComponent<BlogEditorProps> = ({ posts, onChange, onUpl
     const add = () => {
         const slug = uniqueKey('new-article', posts.map((post) => post.slug));
         onChange([
-            { slug, title: '', date: new Date().toISOString().slice(0, 10), summary: '', body: '', format: 'markdown' as PostFormat },
+            {
+                slug,
+                lang: 'en' as PostLanguage,
+                title: '',
+                date: new Date().toISOString().slice(0, 10),
+                summary: '',
+                body: '',
+                format: 'markdown' as PostFormat,
+            },
             ...posts,
         ]);
         setFresh(0);
@@ -135,7 +149,7 @@ const BlogEditor: FunctionComponent<BlogEditorProps> = ({ posts, onChange, onUpl
                 <Collapsible
                     key={index}
                     title={post.title || post.slug || '(untitled article)'}
-                    badge={post.pinned ? 'Pinned' : undefined}
+                    badge={`${post.lang.toUpperCase()}${post.pinned ? ' · Pinned' : ''}`}
                     defaultOpen={fresh === index}
                     actions={
                         <ItemActions
@@ -166,6 +180,13 @@ const BlogEditor: FunctionComponent<BlogEditorProps> = ({ posts, onChange, onUpl
                             value={post.date}
                             onChange={(value) => update(index, { date: value })}
                             type="date"
+                        />
+                        <SelectField
+                            label="Language"
+                            value={post.lang}
+                            options={LANGUAGES}
+                            onChange={(value) => update(index, { lang: value as PostLanguage })}
+                            hint="An article is written in one language: it is listed in that language's blog, under “in another language” everywhere else."
                         />
                     </div>
 

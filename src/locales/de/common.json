@@ -85,7 +85,10 @@
     "pinned": "Angeheftet",
     "read": "Artikel lesen",
     "back": "Zurück zum Blog",
-    "not_found": "Unter dieser Adresse gibt es keinen Artikel."
+    "not_found": "Unter dieser Adresse gibt es keinen Artikel.",
+    "other_languages": "In einer anderen Sprache",
+    "none_in_language": "Noch keine Artikel in dieser Sprache.",
+    "in_language": "Dieser Artikel ist auf {{language}}."
   },
   "work": {
     "intro": "Praktika, Teamprojekte und meine Arbeit außerhalb des Unterrichts.",
