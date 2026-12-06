@@ -4,7 +4,8 @@ import type { DirEntry } from './client';
 import { describeUnknown, logError, logInfo, logSuccess, logWarn } from './log';
 import { experience as bundledExperience } from '../data/experience';
 import type { Experience } from '../data/experience';
-import type { Formation } from '../data/formations';
+import { degrees as bundledDegrees } from '../data/formations';
+import type { Degree, Formation } from '../data/formations';
 import type { Project, TagFile } from '../data/projects';
 import { extensionOf, formatFromPath, parsePost, slugFromPath, toSource } from '../data/posts';
 import type { Post } from '../data/posts';
@@ -21,6 +22,8 @@ export type ProjectLocale = Record<string, ProjectText>;
 export type CopyTree = { [key: string]: string | CopyTree };
 
 export type Draft = {
+    /** `src/data/degrees.json`: the degree list formations choose from, wording included. */
+    degrees: Degree[];
     formations: Formation[];
     experience: Experience[];
     projects: Project[];
@@ -44,6 +47,7 @@ export type LoadedContent = {
 };
 
 export const PATHS = {
+    degrees: 'src/data/degrees.json',
     formations: 'src/data/formations.json',
     experience: 'src/data/experience.json',
     projects: 'src/data/projects.json',
@@ -174,7 +178,23 @@ export const loadContent = async (token: string): Promise<LoadedContent> => {
         created.push(PATHS.experience);
     }
 
+    let degreeList: { sha?: string; value: Degree[]; indent?: number };
+
+    try {
+        degreeList = await readSection<Degree[]>(token, PATHS.degrees);
+    } catch (error) {
+        if (!isGitHubFailure(error) || error.status !== 404) throw error;
+
+        logWarn(
+            `${PATHS.degrees} does not exist on ${GITHUB.branch}`,
+            'Using the degree list bundled with the site; the first save creates the file.'
+        );
+        degreeList = { value: structuredClone(bundledDegrees), indent: 4 };
+        created.push(PATHS.degrees);
+    }
+
     const draft: Draft = {
+        degrees: degreeList.value,
         formations: formations.value,
         experience: work.value,
         projects: projects.value,
@@ -203,6 +223,7 @@ export const loadContent = async (token: string): Promise<LoadedContent> => {
     };
 
     const indents: Record<string, number> = {
+        [PATHS.degrees]: degreeList.indent ?? 4,
         [PATHS.formations]: formations.indent,
         [PATHS.projects]: projects.indent,
         [PATHS.tags]: tags.indent,
@@ -219,6 +240,7 @@ export const loadContent = async (token: string): Promise<LoadedContent> => {
 
     if (profile.sha) shas[PATHS.profile] = profile.sha;
     if (work.sha) shas[PATHS.experience] = work.sha;
+    if (degreeList.sha) shas[PATHS.degrees] = degreeList.sha;
 
     logSuccess('Site content loaded', created.length > 0 ? `Missing: ${created.join(', ')}` : undefined);
 
@@ -243,6 +265,7 @@ export const diffContent = (draft: Draft, base: Draft): ContentChange[] => {
         if (JSON.stringify(value) !== JSON.stringify(original)) changes.push({ kind: 'json', path, value });
     };
 
+    compare(PATHS.degrees, draft.degrees, base.degrees);
     compare(PATHS.formations, draft.formations, base.formations);
     compare(PATHS.experience, draft.experience, base.experience);
     compare(PATHS.projects, draft.projects, base.projects);

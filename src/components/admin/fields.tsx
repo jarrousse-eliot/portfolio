@@ -128,9 +128,17 @@ interface ItemActionsProps {
     onMoveDown?: () => void;
     onRemove: () => void;
     removeLabel?: string;
+    /** The entry is still referenced elsewhere: the button stays visible but inert. */
+    removeDisabled?: boolean;
 }
 
-export const ItemActions: FunctionComponent<ItemActionsProps> = ({ onMoveUp, onMoveDown, onRemove, removeLabel = 'Remove' }) => (
+export const ItemActions: FunctionComponent<ItemActionsProps> = ({
+    onMoveUp,
+    onMoveDown,
+    onRemove,
+    removeLabel = 'Remove',
+    removeDisabled = false,
+}) => (
     <div className="admin-item__actions">
         <button type="button" className="admin-btn-sm" onClick={onMoveUp} disabled={!onMoveUp} aria-label="Move up">
             <i className="fa-solid fa-arrow-up" aria-hidden="true" />
@@ -142,6 +150,7 @@ export const ItemActions: FunctionComponent<ItemActionsProps> = ({ onMoveUp, onM
             type="button"
             className="admin-btn-sm admin-btn-sm--danger"
             onClick={onRemove}
+            disabled={removeDisabled}
             aria-label={removeLabel}
         >
             <i className="fa-solid fa-trash-can" aria-hidden="true" />

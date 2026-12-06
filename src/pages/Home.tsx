@@ -42,9 +42,14 @@ const Home: FunctionComponent = () => {
 
                         return (
                             <article className="work-card" key={project.title}>
-                                <Link className="work-card__cover" to={href} aria-hidden="true" tabIndex={-1}>
+                                <Link
+                                    className="work-card__cover"
+                                    to={href}
+                                    aria-hidden={project.image ? undefined : true}
+                                    tabIndex={project.image ? undefined : -1}
+                                >
                                     {project.image ? (
-                                        <img src={resolveAsset(project.image)} alt="" loading="lazy"/>
+                                        <img src={resolveAsset(project.image)} alt={project.imageAlt || name} loading="lazy"/>
                                     ) : (
                                         <i className="fa-regular fa-image" aria-hidden="true"/>
                                     )}

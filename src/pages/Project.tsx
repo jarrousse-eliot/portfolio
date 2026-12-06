@@ -164,9 +164,14 @@ const Projects: FunctionComponent = () => {
 
                         return (
                             <article className="project-tile" key={project.title}>
-                                <Link className="project-tile__cover" to={href} aria-hidden="true" tabIndex={-1}>
+                                <Link
+                                    className="project-tile__cover"
+                                    to={href}
+                                    aria-hidden={project.image ? undefined : true}
+                                    tabIndex={project.image ? undefined : -1}
+                                >
                                     {project.image ? (
-                                        <img src={resolveAsset(project.image)} alt="" loading="lazy"/>
+                                        <img src={resolveAsset(project.image)} alt={project.imageAlt || name} loading="lazy"/>
                                     ) : (
                                         <span className="project-tile__monogram">{name.charAt(0).toUpperCase()}</span>
                                     )}

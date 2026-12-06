@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { FunctionComponent } from 'react';
 import BlogEditor from '../components/admin/BlogEditor';
 import ConnectCard from '../components/admin/ConnectCard';
@@ -6,6 +6,7 @@ import CopyEditor from '../components/admin/CopyEditor';
 import ExperienceEditor from '../components/admin/ExperienceEditor';
 import FormationsEditor from '../components/admin/FormationsEditor';
 import LogPanel from '../components/admin/LogPanel';
+import MediaReport from '../components/admin/MediaReport';
 import ProfileEditor from '../components/admin/ProfileEditor';
 import ProjectsEditor from '../components/admin/ProjectsEditor';
 import SkillsEditor from '../components/admin/SkillsEditor';
@@ -15,12 +16,13 @@ import { GITHUB } from '../github/config';
 import { diffContent, loadContent, serialise } from '../github/content';
 import type { Draft } from '../github/content';
 import { runDiagnostics } from '../github/diagnostics';
+import { listMedia } from '../github/media';
 import type { CheckResult } from '../github/diagnostics';
 import { describeUnknown, logError, logInfo, logSuccess, logWarn } from '../github/log';
 import { cleanToken, clearToken, loadToken, saveToken } from '../github/session';
 import '../styles/admin.css';
 
-type Tab = 'projects' | 'blog' | 'formations' | 'experience' | 'skills' | 'copy' | 'profile';
+type Tab = 'projects' | 'blog' | 'formations' | 'experience' | 'skills' | 'media' | 'copy' | 'profile';
 
 const TABS: { id: Tab; label: string }[] = [
     { id: 'projects', label: 'Projects' },
@@ -28,6 +30,7 @@ const TABS: { id: Tab; label: string }[] = [
     { id: 'formations', label: 'Formations' },
     { id: 'experience', label: 'Experience' },
     { id: 'skills', label: 'Skills & technologies' },
+    { id: 'media', label: 'Media' },
     { id: 'copy', label: 'Text & labels' },
     { id: 'profile', label: 'Profile' },
 ];
@@ -265,6 +268,9 @@ const Admin: FunctionComponent = () => {
         return path.replace(/^public\//, '');
     };
 
+    /* The media picker and the unused-pictures report both read public/ from the repository. */
+    const listMediaFromGitHub = useCallback(() => (token ? listMedia(token) : Promise.resolve([])), [token]);
+
     /* Skills, tags and technologies share one picker: an internship lists Python as often as Agile. */
     const skillOptions = draft
         ? [...new Set([...Object.keys(draft.tags.tags), ...Object.keys(draft.tags.technologies)])]
@@ -352,6 +358,7 @@ const Admin: FunctionComponent = () => {
                             onChange={(projects) => setDraft((current) => (current ? { ...current, projects } : current))}
                             onLocalesChange={(locales) => setDraft((current) => (current ? { ...current, locales } : current))}
                             onUploadImage={(file) => uploadImage(file, 'public/images/projects')}
+                            onBrowseMedia={listMediaFromGitHub}
                         />
                     )}
 
@@ -366,9 +373,12 @@ const Admin: FunctionComponent = () => {
                     {tab === 'formations' && (
                         <FormationsEditor
                             formations={draft.formations}
+                            degrees={draft.degrees}
                             skills={skillOptions}
                             onChange={(formations) => setDraft({ ...draft, formations })}
+                            onDegreesChange={(degrees) => setDraft((current) => (current ? { ...current, degrees } : current))}
                             onUploadImage={(file) => uploadImage(file, 'public/images/logos')}
+                            onBrowseMedia={listMediaFromGitHub}
                         />
                     )}
 
@@ -378,6 +388,7 @@ const Admin: FunctionComponent = () => {
                             skills={skillOptions}
                             onChange={(experience) => setDraft({ ...draft, experience })}
                             onUploadImage={(file) => uploadImage(file, 'public/images/logos')}
+                            onBrowseMedia={listMediaFromGitHub}
                         />
                     )}
 
@@ -389,6 +400,8 @@ const Admin: FunctionComponent = () => {
                             onTagLabelsChange={(tagLabels) => setDraft({ ...draft, tagLabels })}
                         />
                     )}
+
+                    {tab === 'media' && <MediaReport draft={draft} onListMedia={listMediaFromGitHub}/>}
 
                     {tab === 'copy' && (
                         <CopyEditor

@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import TagContext from '../components/tagContext';
 import { experience, localiseExperience } from '../data/experience';
-import { formations, localiseFormation } from '../data/formations';
+import { formations, degreeLabel } from '../data/formations';
 import { resolveAsset } from '../data/assets';
 
 /** `April – August 2026` -> `{ years: '2026', detail: 'April – August' }`, `2022-2026 (Now)` -> `{ years: '2022 – 2026', detail: 'now' }`. */
@@ -21,14 +21,14 @@ const splitPeriod = (value: string) => {
 };
 
 /** School logo, or the first letter of the school / company when there is no usable picture. */
-const Mark: FunctionComponent<{ logo?: string; label: string }> = ({ logo, label }) => {
+const Mark: FunctionComponent<{ logo?: string; label: string; alt?: string }> = ({ logo, label, alt }) => {
     const [failed, setFailed] = useState(false);
 
     return (
-        <span className="edu__logo" aria-hidden="true">
+        <span className="edu__logo">
             {logo && !failed
-                ? <img className="edu__logo-image" src={resolveAsset(logo)} alt="" onError={() => setFailed(true)}/>
-                : label.slice(0, 1)}
+                ? <img className="edu__logo-image" src={resolveAsset(logo)} alt={alt || label} onError={() => setFailed(true)}/>
+                : <span aria-hidden="true">{label.slice(0, 1)}</span>}
         </span>
     );
 };
@@ -42,6 +42,7 @@ interface Entry {
     summary?: string;
     skills: string[];
     logo?: string;
+    logoAlt?: string;
     mark: string;
     /** Sort key: the last month of the entry, `9999` while it is ongoing. */
     sort: string;
@@ -62,6 +63,7 @@ const Formation: FunctionComponent = () => {
                 summary: text.summary,
                 skills: item.skills,
                 logo: item.logo,
+                logoAlt: item.logoAlt,
                 mark: item.company,
                 sort: item.end,
             };
@@ -72,11 +74,12 @@ const Formation: FunctionComponent = () => {
             return {
                 key: `${item.school}-${item.degree}-${index}`,
                 period: item.year,
-                title: localiseFormation(item, i18n.language).degree,
+                title: degreeLabel(item.degree, i18n.language),
                 place: item.school,
                 link: item.link,
                 skills: item.skills,
                 logo: item.logo,
+                logoAlt: item.logoAlt,
                 mark: item.school,
                 sort: /now/i.test(item.year) ? '9999' : `${years[years.length - 1] ?? ''}-12`,
             };
@@ -119,7 +122,7 @@ const Formation: FunctionComponent = () => {
                             </div>
 
                             <div className="edu__body">
-                                <Mark logo={entry.logo} label={entry.mark}/>
+                                <Mark logo={entry.logo} label={entry.mark} alt={entry.logoAlt}/>
                                 <div className="edu__text">
                                     <h2 className="edu__degree">{entry.title}</h2>
                                     <p className="edu__place">

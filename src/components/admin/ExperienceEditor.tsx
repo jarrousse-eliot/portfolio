@@ -14,9 +14,17 @@ interface ExperienceEditorProps {
     skills: string[];
     onChange: (experience: Experience[]) => void;
     onUploadImage?: (file: File) => Promise<string>;
+    /** Lists the pictures already in the repository, to pick one instead of uploading again. */
+    onBrowseMedia?: () => Promise<string[]>;
 }
 
-const ExperienceEditor: FunctionComponent<ExperienceEditorProps> = ({ experience, skills, onChange, onUploadImage }) => {
+const ExperienceEditor: FunctionComponent<ExperienceEditorProps> = ({
+    experience,
+    skills,
+    onChange,
+    onUploadImage,
+    onBrowseMedia,
+}) => {
     const [fresh, setFresh] = useState<number | null>(null);
     /* Which language tab each entry shows; English until another one is picked. */
     const [language, setLanguage] = useState<Record<number, Language>>({});
@@ -141,8 +149,17 @@ const ExperienceEditor: FunctionComponent<ExperienceEditorProps> = ({ experience
                             value={item.logo}
                             onChange={(value) => update(index, { logo: value })}
                             onUpload={onUploadImage}
+                            onBrowse={onBrowseMedia}
                             placeholder="images/logos/edf.png"
                             hint="images/logos/edf.png, or upload a file to public/images/logos/."
+                        />
+
+                        <TextField
+                            label="Logo alt text (optional)"
+                            value={item.logoAlt ?? ''}
+                            onChange={(value) => update(index, { logoAlt: value })}
+                            placeholder="EDF logo"
+                            hint="Describes the logo for screen readers; empty uses the company name."
                         />
 
                         <ChipPicker

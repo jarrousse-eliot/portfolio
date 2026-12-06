@@ -15,6 +15,8 @@ export type Project = {
     demo?: string
     /** Cover picture: a path in public/ ("images/projects/x.jpg") or a full URL. */
     image?: string
+    /** Describes the cover picture; the project name is used when it is empty. */
+    imageAlt?: string
 }
 
 import tagJson from "./tags.json";

@@ -268,10 +268,10 @@ export const readFile = async (token: string, filePath: string): Promise<{ sha: 
     }
 };
 
-export type DirEntry = { name: string; path: string; sha: string };
+export type DirEntry = { name: string; path: string; sha: string; type: 'file' | 'dir' };
 
-/** Lists the files of a folder; folders and submodules are left out. */
-export const listDir = async (token: string, dirPath: string): Promise<DirEntry[]> => {
+/** Lists the files and sub-folders of a folder; submodules are left out. */
+export const listDirEntries = async (token: string, dirPath: string): Promise<DirEntry[]> => {
     const path = `/repos/${GITHUB.owner}/${GITHUB.repo}/contents/${dirPath}?ref=${GITHUB.branch}`;
     const body = await request(path, token);
 
@@ -292,9 +292,18 @@ export const listDir = async (token: string, dirPath: string): Promise<DirEntry[
             const item = entry as { name?: unknown; path?: unknown; sha?: unknown };
             return typeof item.name === 'string' && typeof item.path === 'string' && typeof item.sha === 'string';
         })
-        .filter((entry) => (entry.type ?? 'file') === 'file')
-        .map((entry) => ({ name: entry.name, path: entry.path, sha: entry.sha }));
+        .filter((entry) => (entry.type ?? 'file') === 'file' || entry.type === 'dir')
+        .map((entry) => ({
+            name: entry.name,
+            path: entry.path,
+            sha: entry.sha,
+            type: entry.type === 'dir' ? ('dir' as const) : ('file' as const),
+        }));
 };
+
+/** Lists the files of a folder; folders and submodules are left out. */
+export const listDir = async (token: string, dirPath: string): Promise<DirEntry[]> =>
+    (await listDirEntries(token, dirPath)).filter((entry) => entry.type === 'file');
 
 export const deleteFile = async (
     token: string,

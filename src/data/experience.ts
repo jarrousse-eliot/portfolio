@@ -20,6 +20,8 @@ export type Experience = {
     end: string;
     /** Path under the site root, e.g. `images/logos/edf.png`; empty falls back to the initial. */
     logo: string;
+    /** Describes the logo; the company name is used when it is empty. */
+    logoAlt?: string;
     summary: string;
     skills: string[];
     /** Wording of the entry in another language; a field left out falls back to the English one. */

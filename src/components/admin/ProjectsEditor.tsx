@@ -21,6 +21,8 @@ interface ProjectsEditorProps {
     onLocalesChange: (locales: Record<Language, ProjectLocale>) => void;
     /** Commits a picture and answers its path relative to the site root. */
     onUploadImage?: (file: File) => Promise<string>;
+    /** Lists the pictures already in the repository, to pick one instead of uploading again. */
+    onBrowseMedia?: () => Promise<string[]>;
 }
 
 /** "Next.js" and "next-js" are the same technology: topics write them both ways. Separators go, but "C"/"C#"/"C++" stay apart. */
@@ -45,6 +47,7 @@ const ProjectsEditor: FunctionComponent<ProjectsEditorProps> = ({
     onChange,
     onLocalesChange,
     onUploadImage,
+    onBrowseMedia,
 }) => {
     const [repoUrl, setRepoUrl] = useState('');
     const [reading, setReading] = useState(false);
@@ -228,7 +231,16 @@ const ProjectsEditor: FunctionComponent<ProjectsEditorProps> = ({
                         value={project.image ?? ''}
                         onChange={(value) => setImage(index, value)}
                         onUpload={onUploadImage}
+                        onBrowse={onBrowseMedia}
                         hint="Shown on the project cards on the home and projects pages. An upload is committed to public/images/projects/ straight away."
+                    />
+
+                    <TextField
+                        label="Alt text (optional)"
+                        value={project.imageAlt ?? ''}
+                        onChange={(value) => update(index, { imageAlt: value })}
+                        placeholder="Thermonova heat-pump calculator"
+                        hint="Describes the cover for screen readers and search engines; empty uses the project name."
                     />
 
                     <div className="admin-grid admin-grid--2">

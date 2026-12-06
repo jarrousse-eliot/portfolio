@@ -1,44 +1,28 @@
-[
-    {
-        "degree": "Engineering Cycle - Cybersecurity",
-        "school": "ESIEA",
-        "year": "2022-2026 (Now)",
-        "logo": "images/logos/mxaznttg-logo-esiea-blanc-fond-bleu.png",
-        "link": "https://www.esiea.fr",
-        "skills": [
-            "Cybersecurity",
-            "AdvancedProgramming",
-            "Agile",
-            "MachineLearning"
-        ],
-        "translations": {
-            "fr": {
-                "degree": "Cycle Ingénieur - Cybersécurité"
-            },
-            "de": {
-                "degree": "Ingenieurstudium - Cybersicherheit"
-            }
-        }
-    },
-    {
-        "degree": "Preparatory Cycle",
-        "school": "ESIEA",
-        "year": "2020-2022",
-        "logo": "images/logos/mxazo4it-logo-esiea-blanc-fond-bleu.png",
-        "link": "https://www.esiea.fr",
-        "skills": [
-            "SoftwareEngineering",
-            "WebDevelopment",
-            "DatabaseManagement",
-            "TeamCollaboration"
-        ],
-        "translations": {
-            "fr": {
-                "degree": "Cycle Préparatoire"
-            },
-            "de": {
-                "degree": "Vorbereitungsstudium"
-            }
-        }
-    }
-]
+[
+    {
+        "degree": "engineering-cycle-cybersecurity",
+        "school": "ESIEA",
+        "year": "2022-2026 (Now)",
+        "logo": "images/logos/mxaznttg-logo-esiea-blanc-fond-bleu.png",
+        "link": "https://www.esiea.fr",
+        "skills": [
+            "Cybersecurity",
+            "AdvancedProgramming",
+            "Agile",
+            "MachineLearning"
+        ]
+    },
+    {
+        "degree": "preparatory-cycle",
+        "school": "ESIEA",
+        "year": "2020-2022",
+        "logo": "images/logos/mxazo4it-logo-esiea-blanc-fond-bleu.png",
+        "link": "https://www.esiea.fr",
+        "skills": [
+            "SoftwareEngineering",
+            "WebDevelopment",
+            "DatabaseManagement",
+            "TeamCollaboration"
+        ]
+    }
+]
