@@ -8,9 +8,6 @@ import LogPanel from '../components/admin/LogPanel';
 import ProfileEditor from '../components/admin/ProfileEditor';
 import ProjectsEditor from '../components/admin/ProjectsEditor';
 import SkillsEditor from '../components/admin/SkillsEditor';
-import TranslationsEditor from '../components/admin/TranslationsEditor';
-import { countMissingTranslations } from '../components/admin/translationStatus';
-import { WarningMark } from '../components/admin/translations';
 import { deleteFile, getUser, isGitHubFailure, writeBytes, writeFile } from '../github/client';
 import type { GhUser, GitHubFailure } from '../github/client';
 import { GITHUB } from '../github/config';
@@ -22,14 +19,13 @@ import { describeUnknown, logError, logInfo, logSuccess, logWarn } from '../gith
 import { cleanToken, clearToken, loadToken, saveToken } from '../github/session';
 import '../styles/admin.css';
 
-type Tab = 'projects' | 'blog' | 'formations' | 'experience' | 'translations' | 'skills' | 'profile';
+type Tab = 'projects' | 'blog' | 'formations' | 'experience' | 'skills' | 'profile';
 
 const TABS: { id: Tab; label: string }[] = [
     { id: 'projects', label: 'Projects' },
     { id: 'blog', label: 'Blog' },
     { id: 'formations', label: 'Formations' },
     { id: 'experience', label: 'Experience' },
-    { id: 'translations', label: 'Translations' },
     { id: 'skills', label: 'Skills & technologies' },
     { id: 'profile', label: 'Profile' },
 ];
@@ -270,12 +266,6 @@ const Admin: FunctionComponent = () => {
         ? [...new Set([...Object.keys(draft.tags.tags), ...Object.keys(draft.tags.technologies)])]
         : [];
 
-    /* A language missing a project or experience field: the Translations tab says how many. */
-    const missingTranslations = useMemo(
-        () => (draft ? countMissingTranslations(draft.projects, draft.locales, draft.experience) : 0),
-        [draft]
-    );
-
     const loading = Boolean(token && !draft && !error);
     const connected = Boolean(user && draft && base);
 
@@ -343,15 +333,6 @@ const Admin: FunctionComponent = () => {
                                 onClick={() => setTab(item.id)}
                             >
                                 {item.label}
-                                {item.id === 'translations' && missingTranslations > 0 && (
-                                    <span className="admin-tab__warning">
-                                        <WarningMark
-                                            label={`${missingTranslations} translation${
-                                                missingTranslations === 1 ? '' : 's'
-                                            } incomplete`}
-                                        />
-                                    </span>
-                                )}
                             </button>
                         ))}
                     </div>
@@ -393,18 +374,6 @@ const Admin: FunctionComponent = () => {
                             skills={skillOptions}
                             onChange={(experience) => setDraft({ ...draft, experience })}
                             onUploadImage={(file) => uploadImage(file, 'public/images/logos')}
-                        />
-                    )}
-
-                    {tab === 'translations' && (
-                        <TranslationsEditor
-                            projects={draft.projects}
-                            locales={draft.locales}
-                            experience={draft.experience}
-                            onLocalesChange={(locales) => setDraft((current) => (current ? { ...current, locales } : current))}
-                            onExperienceChange={(experience) =>
-                                setDraft((current) => (current ? { ...current, experience } : current))
-                            }
                         />
                     )}
 

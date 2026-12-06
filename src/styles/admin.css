@@ -429,9 +429,6 @@
 }
 
 .admin-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
   font: inherit;
   font-size: 13px;
   padding: 7px 14px;
@@ -446,12 +443,6 @@
   background: var(--primary-accent);
   border-color: var(--primary-accent);
   color: var(--on-accent);
-}
-
-/* The Translations tab carries the triangle while work is left. */
-.admin-tab__warning {
-  display: inline-flex;
-  align-items: center;
 }
 
 /* Yellow triangle drawn from borders, so its colour comes from the theme token. */

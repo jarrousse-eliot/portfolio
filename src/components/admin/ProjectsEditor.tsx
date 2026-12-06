@@ -9,6 +9,8 @@ import { moveItem, uniqueKey } from './helpers';
 import { ChipPicker, ItemActions, TextField } from './fields';
 import Collapsible from './Collapsible';
 import ImagePicker from './ImagePicker';
+import { missingProjectLanguages } from './translationStatus';
+import { LanguageTabs, MissingLanguages } from './translations';
 
 interface ProjectsEditorProps {
     projects: Project[];
@@ -48,6 +50,8 @@ const ProjectsEditor: FunctionComponent<ProjectsEditorProps> = ({
     const [reading, setReading] = useState(false);
     const [fresh, setFresh] = useState<number | null>(null);
     const [note, setNote] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null);
+    /* Which language tab each entry shows; English until another one is picked. */
+    const [language, setLanguage] = useState<Record<number, Language>>({});
 
     // An upload answers seconds later: the path lands in the project as it is *then*.
     const latest = useRef(projects);
@@ -61,6 +65,12 @@ const ProjectsEditor: FunctionComponent<ProjectsEditorProps> = ({
 
     const update = (index: number, patch: Partial<Project>) => {
         onChange(projects.map((project, position) => (position === index ? { ...project, ...patch } : project)));
+    };
+
+    const setText = (target: Language, title: string, field: 'name' | 'description', value: string) => {
+        const entries = locales[target];
+        const current = entries[title] ?? { name: '', description: '' };
+        onLocalesChange({ ...locales, [target]: { ...entries, [title]: { ...current, [field]: value } } });
     };
 
     const rename = (index: number, nextTitle: string) => {
@@ -164,14 +174,21 @@ const ProjectsEditor: FunctionComponent<ProjectsEditorProps> = ({
     return (
         <div>
             <p className="admin-hint">
-                The title is the key used to link translations — renaming it moves the text in all three languages with it. The name
-                and the description of each language are edited in the <strong>Translations</strong> tab.
+                The title is the key used to link translations — renaming it moves the text in all three languages with it. One tab
+                per language holds the name and the description; a yellow triangle marks a translation still missing a field.
             </p>
 
-            {projects.map((project, index) => (
+            {projects.map((project, index) => {
+                const missing = missingProjectLanguages(locales, project.title);
+                const active = language[index] ?? 'en';
+                const text = locales[active][project.title];
+
+                return (
                 <Collapsible
                     key={index}
                     title={project.title || '(untitled project)'}
+                    badge={missing.length > 0 ? <MissingLanguages missing={missing}/> : undefined}
+                    badgeTone="warning"
                     defaultOpen={fresh === index}
                     actions={
                         <ItemActions
@@ -229,8 +246,30 @@ const ProjectsEditor: FunctionComponent<ProjectsEditorProps> = ({
                         />
                     </div>
 
+                    <LanguageTabs
+                        label={project.title}
+                        active={active}
+                        missing={missing}
+                        onChange={(next) => setLanguage({ ...language, [index]: next })}
+                    />
+
+                    <div className="admin-grid admin-grid--2">
+                        <TextField
+                            label="Name"
+                            value={text?.name ?? ''}
+                            onChange={(value) => setText(active, project.title, 'name', value)}
+                        />
+                        <TextField
+                            label="Description"
+                            value={text?.description ?? ''}
+                            onChange={(value) => setText(active, project.title, 'description', value)}
+                            multiline
+                            rows={4}
+                        />
+                    </div>
                 </Collapsible>
-            ))}
+                );
+            })}
 
             <form
                 className="admin-suggest"

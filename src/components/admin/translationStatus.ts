@@ -1,7 +1,6 @@
 import { LANGUAGES } from '../../github/content';
 import type { Language, ProjectLocale } from '../../github/content';
 import type { Experience, ExperienceText } from '../../data/experience';
-import type { Project } from '../../data/projects';
 
 export const LANG_LABELS: Record<Language, string> = { en: 'English', fr: 'Français', de: 'Deutsch' };
 
@@ -23,11 +22,3 @@ export const missingExperienceLanguages = (item: Experience): Language[] =>
         const text = item.translations?.[language];
         return EXPERIENCE_FIELDS.some((field) => !hasText(text?.[field]));
     });
-
-export const countMissingTranslations = (
-    projects: Project[],
-    locales: Record<Language, ProjectLocale>,
-    experience: Experience[]
-): number =>
-    projects.reduce((total, project) => total + missingProjectLanguages(locales, project.title).length, 0) +
-    experience.reduce((total, item) => total + missingExperienceLanguages(item).length, 0);

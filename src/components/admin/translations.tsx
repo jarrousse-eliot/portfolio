@@ -34,3 +34,11 @@ export const LanguageTabs: FunctionComponent<LanguageTabsProps> = ({ active, mis
         ))}
     </div>
 );
+
+/** The languages still missing a field, shown on the folded summary of the entry. */
+export const MissingLanguages: FunctionComponent<{ missing: Language[] }> = ({ missing }) => (
+    <>
+        <WarningMark label="Translation incomplete"/>
+        <span>{missing.map((language) => LANG_LABELS[language]).join(' · ')}</span>
+    </>
+);
