@@ -46,11 +46,7 @@
   },
   "formations": {
     "title": "Formation & expérience",
-    "now": "Aujourd’hui",
-    "degrees": {
-      "engineering": "Cycle Ingénieur - Cybersécurité",
-      "preparatory": "Cycle Préparatoire"
-    }
+    "now": "Aujourd’hui"
   },
   "projects": {
     "search_placeholder": "Rechercher par nom, technologie, tag…",

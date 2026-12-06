@@ -46,11 +46,7 @@
   },
   "formations": {
     "title": "Education & experience",
-    "now": "Now",
-    "degrees": {
-      "engineering": "Engineering Cycle - Cybersecurity",
-      "preparatory": "Preparatory Cycle"
-    }
+    "now": "Now"
   },
   "projects": {
     "search_placeholder": "Search projects by name, technology, tag…",

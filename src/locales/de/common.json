@@ -46,11 +46,7 @@
   },
   "formations": {
     "title": "Ausbildung & Berufserfahrung",
-    "now": "Jetzt",
-    "degrees": {
-      "engineering": "Ingenieurstudium - Cybersicherheit",
-      "preparatory": "Vorbereitungsstudium"
-    }
+    "now": "Jetzt"
   },
   "projects": {
     "search_placeholder": "Projekte nach Name, Technologie, Tag suchen…",

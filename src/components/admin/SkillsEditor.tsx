@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { FunctionComponent } from 'react';
+import { LANGUAGES } from '../../github/content';
 import type { CopyTree, Language } from '../../github/content';
 import type { Tag, TagFile } from '../../data/projects';
 import { uniqueKey } from './helpers';
@@ -7,7 +8,7 @@ import { ItemActions, TextField } from './fields';
 import Collapsible from './Collapsible';
 import { deleteLeaf, missingLanguages, readLeaf, writeLeaf } from './copyTree';
 import { LANG_LABELS } from './translationStatus';
-import { LanguageTabs, WarningMark } from './translations';
+import { LanguageTabs, MissingLanguages } from './translations';
 
 type Group = 'technologies' | 'tags';
 
@@ -93,8 +94,9 @@ interface SkillsEditorProps {
 
 const SkillsEditor: FunctionComponent<SkillsEditorProps> = ({ tags, tagLabels, onChange, onTagLabelsChange }) => {
     const [fresh, setFresh] = useState<string | null>(null);
-    /* Which language the labels of this tab are written in; the keys and mastery stay as they are. */
-    const [language, setLanguage] = useState<Language>('en');
+    /* Which language tab each entry shows; English until another one is picked. */
+    const [language, setLanguage] = useState<Record<string, Language>>({});
+    const [vocabularyLanguage, setVocabularyLanguage] = useState<Language>('en');
 
     const categories = [
         ...new Set(
@@ -108,34 +110,31 @@ const SkillsEditor: FunctionComponent<SkillsEditorProps> = ({ tags, tagLabels, o
         ),
     ];
 
-    /* Every word the site can show: the skills, the types, the categories. */
-    const labelPaths = [
-        ...Object.keys(tags.tags),
-        ...Object.keys(tags.technologies),
+    /* The words shared by every skill: its type and its category. */
+    const vocabularyPaths = [
         ...TYPES.map((type) => `type.${type.value}`),
         ...categories.map((category) => `category.${category}`),
     ];
-
-    const missing = missingLanguages(tagLabels, labelPaths);
+    const vocabularyMissing = missingLanguages(tagLabels, vocabularyPaths);
 
     /** The English word behind an empty one; a skill that has none yet falls back to its key. */
     const englishOf = (path: string) => readLeaf(tagLabels.en, path) || path.split('.').pop() || path;
 
     /** Clearing a translation removes the key, so the site shows the English word instead of nothing. */
-    const setLabel = (path: string, value: string) => {
-        const tree = tagLabels[language];
-        const next = value.trim() === '' && language !== 'en' ? deleteLeaf(tree, path) : writeLeaf(tree, path, value);
-        onTagLabelsChange({ ...tagLabels, [language]: next });
+    const setLabel = (path: string, target: Language, value: string) => {
+        const tree = tagLabels[target];
+        const next = value.trim() === '' && target !== 'en' ? deleteLeaf(tree, path) : writeLeaf(tree, path, value);
+        onTagLabelsChange({ ...tagLabels, [target]: next });
     };
 
-    const labelField = (path: string, label: string) => (
+    const labelField = (path: string, target: Language) => (
         <TextField
-            key={path}
-            label={label}
-            value={readLeaf(tagLabels[language], path) ?? ''}
-            onChange={(value) => setLabel(path, value)}
+            key={`${path}-${target}`}
+            label={`Label (${LANG_LABELS[target]})`}
+            value={readLeaf(tagLabels[target], path) ?? ''}
+            onChange={(value) => setLabel(path, target, value)}
             placeholder={englishOf(path)}
-            hint={path}
+            hint={`Saved in src/locales/${target}/tags.json`}
         />
     );
 
@@ -173,12 +172,9 @@ const SkillsEditor: FunctionComponent<SkillsEditorProps> = ({ tags, tagLabels, o
     return (
         <div>
             <p className="admin-hint">
-                One tab per language below selects the labels written in this tab: the word shown for each skill, and the words
-                for the types and categories. A yellow triangle marks a language still missing one, which the site fills with the
-                English word.
+                Each skill carries its own language tabs: the word shown on the site sits on one tab per language, and a yellow
+                triangle marks a language still missing it. Key, type and mastery are the same in every language.
             </p>
-
-            <LanguageTabs label="Skill labels" active={language} missing={missing} onChange={setLanguage} />
 
             {GROUPS.map((group) => (
                 <section className="admin-card" key={group.id}>
@@ -187,20 +183,14 @@ const SkillsEditor: FunctionComponent<SkillsEditorProps> = ({ tags, tagLabels, o
 
                     {Object.entries(tags[group.id]).map(([key, tag], index) => {
                         const id = `${group.id}:${key}`;
-                        const hasLabel = Boolean((readLeaf(tagLabels[language], key) ?? '').trim());
+                        const active = language[id] ?? 'en';
+                        const missing = LANGUAGES.filter((code) => !(readLeaf(tagLabels[code], key) ?? '').trim());
 
                         return (
                             <Collapsible
                                 key={`${group.id}-${index}`}
                                 title={tag.name || key}
-                                badge={
-                                    hasLabel ? undefined : (
-                                        <>
-                                            <WarningMark label={`No ${LANG_LABELS[language]} label`} />
-                                            <span>no {LANG_LABELS[language]} label</span>
-                                        </>
-                                    )
-                                }
+                                badge={missing.length > 0 ? <MissingLanguages missing={missing} /> : undefined}
                                 badgeTone="warning"
                                 defaultOpen={fresh === id}
                                 actions={
@@ -248,7 +238,14 @@ const SkillsEditor: FunctionComponent<SkillsEditorProps> = ({ tags, tagLabels, o
                                     />
                                 </div>
 
-                                {labelField(key, `Label (${LANG_LABELS[language]})`)}
+                                <LanguageTabs
+                                    label={tag.name || key}
+                                    active={active}
+                                    missing={missing}
+                                    onChange={(next) => setLanguage({ ...language, [id]: next })}
+                                />
+
+                                {labelField(key, active)}
                             </Collapsible>
                         );
                     })}
@@ -261,14 +258,17 @@ const SkillsEditor: FunctionComponent<SkillsEditorProps> = ({ tags, tagLabels, o
 
             <section className="admin-card">
                 <h2 className="admin-card__title">Type and category labels</h2>
-                <p className="admin-hint">
-                    The words shown in the tag popover, in {LANG_LABELS[language]} — saved in{' '}
-                    <code>src/locales/{language}/tags.json</code>.
-                </p>
+                <p className="admin-hint">The words shown in the tag popover, shared by every skill.</p>
+
+                <LanguageTabs
+                    label="Type and category labels"
+                    active={vocabularyLanguage}
+                    missing={vocabularyMissing}
+                    onChange={setVocabularyLanguage}
+                />
 
                 <div className="admin-grid admin-grid--2">
-                    {TYPES.map((type) => labelField(`type.${type.value}`, type.label))}
-                    {categories.map((category) => labelField(`category.${category}`, category))}
+                    {vocabularyPaths.map((path) => labelField(path, vocabularyLanguage))}
                 </div>
             </section>
         </div>

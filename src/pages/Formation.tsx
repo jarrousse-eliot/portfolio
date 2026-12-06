@@ -3,10 +3,8 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import TagContext from '../components/tagContext';
 import { experience, localiseExperience } from '../data/experience';
-import { formations } from '../data/formations';
+import { formations, localiseFormation } from '../data/formations';
 import { resolveAsset } from '../data/assets';
-
-const degreeKey = (degree: string) => degree.replace(/\s+/g, '').replace(/-/g, '');
 
 /** `April – August 2026` -> `{ years: '2026', detail: 'April – August' }`, `2022-2026 (Now)` -> `{ years: '2022 – 2026', detail: 'now' }`. */
 const splitPeriod = (value: string) => {
@@ -74,7 +72,7 @@ const Formation: FunctionComponent = () => {
             return {
                 key: `${item.school}-${item.degree}-${index}`,
                 period: item.year,
-                title: t(`formations.degrees.${degreeKey(item.degree)}`, { defaultValue: item.degree }),
+                title: localiseFormation(item, i18n.language).degree,
                 place: item.school,
                 link: item.link,
                 skills: item.skills,
