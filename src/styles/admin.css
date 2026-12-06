@@ -862,3 +862,9 @@
 .admin-media__path {
   overflow-wrap: anywhere;
 }
+
+.admin-media__confirm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}

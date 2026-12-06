@@ -17,6 +17,7 @@ import { diffContent, loadContent, serialise } from '../github/content';
 import type { Draft } from '../github/content';
 import { runDiagnostics } from '../github/diagnostics';
 import { listMedia } from '../github/media';
+import type { MediaFile } from '../github/media';
 import type { CheckResult } from '../github/diagnostics';
 import { describeUnknown, logError, logInfo, logSuccess, logWarn } from '../github/log';
 import { cleanToken, clearToken, loadToken, saveToken } from '../github/session';
@@ -270,6 +271,17 @@ const Admin: FunctionComponent = () => {
 
     /* The media picker and the unused-pictures report both read public/ from the repository. */
     const listMediaFromGitHub = useCallback(() => (token ? listMedia(token) : Promise.resolve([])), [token]);
+    const browseMedia = useCallback(
+        () => (token ? listMedia(token).then((files) => files.map((file) => file.path)) : Promise.resolve([])),
+        [token]
+    );
+
+    const deleteMedia = async (file: MediaFile) => {
+        if (!token) throw new Error('Connect GitHub before deleting a picture.');
+
+        await deleteFile(token, `public/${file.path}`, file.sha, `content: delete ${file.path.split('/').pop() ?? file.path}`);
+        logSuccess(`Deleted public/${file.path}`);
+    };
 
     /* Skills, tags and technologies share one picker: an internship lists Python as often as Agile. */
     const skillOptions = draft
@@ -358,7 +370,7 @@ const Admin: FunctionComponent = () => {
                             onChange={(projects) => setDraft((current) => (current ? { ...current, projects } : current))}
                             onLocalesChange={(locales) => setDraft((current) => (current ? { ...current, locales } : current))}
                             onUploadImage={(file) => uploadImage(file, 'public/images/projects')}
-                            onBrowseMedia={listMediaFromGitHub}
+                            onBrowseMedia={browseMedia}
                         />
                     )}
 
@@ -378,7 +390,7 @@ const Admin: FunctionComponent = () => {
                             onChange={(formations) => setDraft({ ...draft, formations })}
                             onDegreesChange={(degrees) => setDraft((current) => (current ? { ...current, degrees } : current))}
                             onUploadImage={(file) => uploadImage(file, 'public/images/logos')}
-                            onBrowseMedia={listMediaFromGitHub}
+                            onBrowseMedia={browseMedia}
                         />
                     )}
 
@@ -388,7 +400,7 @@ const Admin: FunctionComponent = () => {
                             skills={skillOptions}
                             onChange={(experience) => setDraft({ ...draft, experience })}
                             onUploadImage={(file) => uploadImage(file, 'public/images/logos')}
-                            onBrowseMedia={listMediaFromGitHub}
+                            onBrowseMedia={browseMedia}
                         />
                     )}
 
@@ -401,7 +413,9 @@ const Admin: FunctionComponent = () => {
                         />
                     )}
 
-                    {tab === 'media' && <MediaReport draft={draft} onListMedia={listMediaFromGitHub}/>}
+                    {tab === 'media' && (
+                        <MediaReport draft={draft} onListMedia={listMediaFromGitHub} onDeleteMedia={deleteMedia}/>
+                    )}
 
                     {tab === 'copy' && (
                         <CopyEditor
