@@ -1,5 +1,6 @@
 import type { FunctionComponent } from "react";
 import { useTranslation } from "react-i18next";
+import Icon from "../components/Icon";
 import ProfileCard from "../components/ProfileCard";
 import { mailHref, phoneHref, profile } from "../data/profile";
 
@@ -13,21 +14,21 @@ const Contact: FunctionComponent = () => {
 
             <ul className="contact-list">
                 <li>
-                    <i className="fa-solid fa-envelope" aria-hidden="true"/>
+                    <Icon name="envelope"/>
                     <a href={mailHref}>{profile.email}</a>
                 </li>
                 <li>
-                    <i className="fa-solid fa-phone" aria-hidden="true"/>
+                    <Icon name="phone"/>
                     <a href={phoneHref}>{profile.phone}</a>
                 </li>
                 <li>
-                    <i className="fa-brands fa-github" aria-hidden="true"/>
+                    <Icon name="github"/>
                     <a href="https://github.com/jarrousse-eliot" target="_blank" rel="noopener noreferrer">
                         jarrousse-eliot
                     </a>
                 </li>
                 <li>
-                    <i className="fa-brands fa-linkedin" aria-hidden="true"/>
+                    <Icon name="linkedin"/>
                     <a href="https://linkedin.com/in/eliot-jarrousse/" target="_blank" rel="noopener noreferrer">
                         eliot-jarrousse
                     </a>

@@ -2,6 +2,7 @@ import { Suspense, lazy } from 'react';
 import type { FunctionComponent } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import Icon from '../components/Icon';
 import Markdown from '../components/Markdown';
 
 // KaTeX and its fonts are large: they are only downloaded for a LaTeX article.
@@ -19,7 +20,7 @@ const Post: FunctionComponent = () => {
                 <h1 className="page__title">{t('nav.blog')}</h1>
                 <p className="page__lead">{t('blog.not_found')}</p>
                 <Link className="post__back" to="/blog">
-                    ← {t('blog.back')}
+                    <Icon name="arrow-left"/> {t('blog.back')}
                 </Link>
             </section>
         );
@@ -28,7 +29,7 @@ const Post: FunctionComponent = () => {
     return (
         <article className="page post">
             <Link className="post__back" to="/blog">
-                ← {t('blog.back')}
+                <Icon name="arrow-left"/> {t('blog.back')}
             </Link>
             <h1 className="page__title">{post.title}</h1>
             {post.pinned && <p className="pinned-badge">{t('blog.pinned')}</p>}

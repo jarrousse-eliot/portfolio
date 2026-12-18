@@ -1,6 +1,7 @@
 import type { FunctionComponent } from 'react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import Icon from '../components/Icon';
 import TagContext from '../components/tagContext';
 import { experience, localiseExperience } from '../data/experience';
 import { formations, degreeLabel } from '../data/formations';
@@ -93,14 +94,20 @@ const Formation: FunctionComponent = () => {
     const places = [...new Set(entries.map((entry) => entry.place.split(' · ')[0]))];
 
     /* `ESIEA · EDF R&D · BPCE Solutions Informatiques · 2020 → 2026`. */
-    const lead = years.length === 0
-        ? places.join(' · ')
-        : `${places.join(' · ')} · ${Math.min(...years)} → ${Math.max(...years)}`;
+    const placesText = places.join(' · ');
 
     return (
         <section className="page">
             <h1 className="page__title">{t('formations.title')}</h1>
-            <p className="page__lead">{lead}</p>
+            <p className="page__lead">
+                {placesText}
+                {years.length > 0 && (
+                    <>
+                        {placesText && ' · '}
+                        {Math.min(...years)} <Icon name="arrow-right"/> {Math.max(...years)}
+                    </>
+                )}
+            </p>
 
             <ol className="edu">
                 {entries.map((entry) => {
@@ -129,7 +136,7 @@ const Formation: FunctionComponent = () => {
                                         {entry.link
                                             ? (
                                                 <a className="edu__school" href={entry.link} target="_blank" rel="noopener noreferrer">
-                                                    {entry.place} <span aria-hidden="true">↗</span>
+                                                    {entry.place} <Icon name="arrow-up-right-from-square"/>
                                                 </a>
                                             )
                                             : entry.place}

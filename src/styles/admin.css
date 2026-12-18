@@ -678,12 +678,15 @@
   display: none;
 }
 
-/* A chevron that points at the entry until it is opened. */
+/* A triangle that points at the entry until it is opened; drawn with borders so no font can replace it. */
 .admin-fold__summary::before {
-  content: '▸';
+  content: '';
   flex-shrink: 0;
-  color: var(--text-secondary);
-  font-size: 11px;
+  width: 0;
+  height: 0;
+  border-left: 5px solid var(--text-secondary);
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
   transition: transform 0.15s ease;
 }
 

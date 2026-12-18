@@ -3,6 +3,7 @@ import type { FunctionComponent } from 'react';
 import { NavLink } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Brand from './Brand';
+import Icon from './Icon';
 import ProfileCard from './ProfileCard';
 import AccountMenu from './AccountMenu';
 import { useDismiss } from './useDismiss';
@@ -82,7 +83,7 @@ const Navbar: FunctionComponent = () => {
                     aria-controls="site-menu"
                     aria-expanded={menuOpen}
                 >
-                    <i className="fa-solid fa-bars" aria-hidden="true" />
+                    <Icon name="bars"/>
                 </button>
 
                 <span className="site-header__brand"><Brand /></span>
@@ -110,7 +111,7 @@ const Navbar: FunctionComponent = () => {
                             aria-expanded={headerLanguagesOpen}
                             aria-haspopup="true"
                         >
-                            <i className="fa-solid fa-globe" aria-hidden="true" />
+                            <Icon name="globe"/>
                         </button>
                         {headerLanguagesOpen && (
                             <div
@@ -139,7 +140,7 @@ const Navbar: FunctionComponent = () => {
                         onClick={toggleTheme}
                         aria-label={t(theme === 'light' ? 'theme.dark' : 'theme.light')}
                     >
-                        <i className={theme === 'light' ? 'fa-solid fa-moon' : 'fa-solid fa-sun'} aria-hidden="true" />
+                        <Icon name={theme === 'light' ? 'moon' : 'sun'}/>
                     </button>
 
                     <AccountMenu />
@@ -157,7 +158,7 @@ const Navbar: FunctionComponent = () => {
                                 aria-label={t('menu.close')}
                                 autoFocus
                             >
-                                <i className="fa-solid fa-xmark" aria-hidden="true" />
+                                <Icon name="xmark"/>
                             </button>
                             <Brand onNavigate={() => setMenuOpen(false)} />
                         </div>
@@ -184,10 +185,7 @@ const Navbar: FunctionComponent = () => {
                                 aria-expanded={languagesOpen}
                             >
                                 <span>{t('menu.languages')}</span>
-                                <i
-                                    className={languagesOpen ? 'fa-solid fa-chevron-down' : 'fa-solid fa-chevron-right'}
-                                    aria-hidden="true"
-                                />
+                                <Icon name={languagesOpen ? 'chevron-down' : 'chevron-right'}/>
                             </button>
                             <div className="menu-langs__list">
                                 {LANGUAGES.map((language) => (

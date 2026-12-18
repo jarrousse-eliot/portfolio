@@ -10,8 +10,8 @@
     "see_projects": "View my projects",
     "email": "Email me",
     "selected_work": "Selected work",
-    "all_projects": "All projects →",
-    "all_posts": "All articles →"
+    "all_projects": "All projects",
+    "all_posts": "All articles"
   },
   "skills": "Skills",
   "technologies": "Technologies",
@@ -109,7 +109,7 @@
     "host_title": "Host",
     "host_body": "GitHub Pages — GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States. Like any web server, GitHub processes the IP address of each visitor in order to deliver the pages.",
     "data_title": "Personal data",
-    "data_body": "No cookies and no audience measurement: your browser only stores your theme and your language, to remember them on your next visit. The email address and phone number shown on the contact page are mine and are used only to answer you. Icons are requested from Font Awesome’s servers, which receive your IP address for that reason. To access, correct or delete what concerns you, write to me at the address above.",
+    "data_body": "No cookies and no audience measurement: your browser only stores your theme and your language, to remember them on your next visit. The email address and phone number shown on the contact page are mine and are used only to answer you. The icons are part of the site’s own files. To access, correct or delete what concerns you, write to me at the address above.",
     "ip_title": "Intellectual property",
     "ip_body": "The texts, images and code of this site are © Eliot Jarrousse, unless stated otherwise. The icons come from Font Awesome (free licence) and the typeface Inter is used under the SIL Open Font License. The names and logos of the schools mentioned belong to them and only identify my training."
   }

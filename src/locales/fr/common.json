@@ -10,8 +10,8 @@
     "see_projects": "Voir mes projets",
     "email": "M’écrire",
     "selected_work": "Travail sélectionné",
-    "all_projects": "Tous les projets →",
-    "all_posts": "Toutes les articles →"
+    "all_projects": "Tous les projets",
+    "all_posts": "Toutes les articles"
   },
   "skills": "Compétences",
   "technologies": "Technologies",
@@ -109,7 +109,7 @@
     "host_title": "Hébergeur",
     "host_body": "GitHub Pages — GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Comme tout serveur web, GitHub traite l’adresse IP de chaque visiteur pour servir les pages.",
     "data_title": "Données personnelles",
-    "data_body": "Aucun cookie et aucune mesure d’audience : votre navigateur n’enregistre que votre thème et votre langue, pour vous les rappeler à votre prochaine visite. L’adresse e-mail et le numéro de téléphone affichés sur la page contact sont les miens et servent uniquement à vous répondre. Les icônes sont chargées depuis les serveurs de Font Awesome, qui reçoivent votre adresse IP à ce titre. Pour accéder à vos données, les corriger ou les supprimer, écrivez-moi à l’adresse ci-dessus.",
+    "data_body": "Aucun cookie et aucune mesure d’audience : votre navigateur n’enregistre que votre thème et votre langue, pour vous les rappeler à votre prochaine visite. L’adresse e-mail et le numéro de téléphone affichés sur la page contact sont les miens et servent uniquement à vous répondre. Les icônes font partie des fichiers du site. Pour accéder à vos données, les corriger ou les supprimer, écrivez-moi à l’adresse ci-dessus.",
     "ip_title": "Propriété intellectuelle",
     "ip_body": "Les textes, images et le code de ce site sont © Eliot Jarrousse, sauf mention contraire. Les icônes proviennent de Font Awesome (licence libre) et la police Inter est utilisée sous SIL Open Font License. Les noms et logos des écoles citées leur appartiennent et ne servent qu’à identifier ma formation."
   }

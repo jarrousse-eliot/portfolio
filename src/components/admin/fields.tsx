@@ -1,4 +1,5 @@
 import type { FunctionComponent } from 'react';
+import Icon from '../Icon';
 
 interface TextFieldProps {
     label: string;
@@ -141,10 +142,10 @@ export const ItemActions: FunctionComponent<ItemActionsProps> = ({
 }) => (
     <div className="admin-item__actions">
         <button type="button" className="admin-btn-sm" onClick={onMoveUp} disabled={!onMoveUp} aria-label="Move up">
-            <i className="fa-solid fa-arrow-up" aria-hidden="true" />
+            <Icon name="arrow-up"/>
         </button>
         <button type="button" className="admin-btn-sm" onClick={onMoveDown} disabled={!onMoveDown} aria-label="Move down">
-            <i className="fa-solid fa-arrow-down" aria-hidden="true" />
+            <Icon name="arrow-down"/>
         </button>
         <button
             type="button"
@@ -153,7 +154,7 @@ export const ItemActions: FunctionComponent<ItemActionsProps> = ({
             disabled={removeDisabled}
             aria-label={removeLabel}
         >
-            <i className="fa-solid fa-trash-can" aria-hidden="true" />
+            <Icon name="trash-can"/>
         </button>
     </div>
 );

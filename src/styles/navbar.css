@@ -239,9 +239,9 @@
   background: var(--surface);
 }
 
-.header-menu__link i {
+.header-menu__link .icon {
   width: 18px;
-  text-align: center;
+  height: 18px;
   color: var(--primary-accent);
 }
 

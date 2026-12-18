@@ -6,6 +6,7 @@ import { resolveAsset } from '../data/assets';
 import { parseRepoUrl } from '../data/repository';
 import { formatPostDate, postLanguage, postsIn } from '../data/posts';
 import { mailHref, profile } from '../data/profile';
+import Icon from '../components/Icon';
 import TagContext from '../components/tagContext';
 
 const Home: FunctionComponent = () => {
@@ -31,7 +32,7 @@ const Home: FunctionComponent = () => {
             <section className="home__section" aria-labelledby="home-work">
                 <div className="home__section-head">
                     <h2 className="page__section-title" id="home-work">{t('home.selected_work')}</h2>
-                    <Link className="home__section-link" to="/projects">{t('home.all_projects')}</Link>
+                    <Link className="home__section-link" to="/projects">{t('home.all_projects')} <Icon name="arrow-right"/></Link>
                 </div>
 
                 <div className="work-grid">
@@ -51,7 +52,7 @@ const Home: FunctionComponent = () => {
                                     {project.image ? (
                                         <img src={resolveAsset(project.image)} alt={project.imageAlt || name} loading="lazy"/>
                                     ) : (
-                                        <i className="fa-regular fa-image" aria-hidden="true"/>
+                                        <Icon name="image"/>
                                     )}
                                 </Link>
                                 <h2 className="work-card__title">
@@ -73,12 +74,12 @@ const Home: FunctionComponent = () => {
                                             {project.repo && (
                                                 <a href={project.repo} target="_blank" rel="noopener noreferrer">
                                                     {parseRepoUrl(project.repo)?.host === 'gitlab' ? 'GitLab' : 'GitHub'}{' '}
-                                                    <span aria-hidden="true">↗</span>
+                                                    <Icon name="arrow-up-right-from-square"/>
                                                 </a>
                                             )}
                                             {project.demo && (
                                                 <a href={project.demo} target="_blank" rel="noopener noreferrer">
-                                                    {t('project.demo')} <span aria-hidden="true">↗</span>
+                                                    {t('project.demo')} <Icon name="arrow-up-right-from-square"/>
                                                 </a>
                                             )}
                                         </div>
@@ -94,7 +95,7 @@ const Home: FunctionComponent = () => {
                 <section className="home__section" aria-labelledby="home-notes">
                     <div className="home__section-head">
                         <h2 className="page__section-title" id="home-notes">{t('blog.latest')}</h2>
-                        <Link className="home__section-link" to="/blog">{t('home.all_posts')}</Link>
+                        <Link className="home__section-link" to="/blog">{t('home.all_posts')} <Icon name="arrow-right"/></Link>
                     </div>
 
                     <ul className="post-list post-list--compact">

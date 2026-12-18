@@ -87,6 +87,6 @@
   filter: brightness(1.04);
 }
 
-.profile-card__banner i {
+.profile-card__banner .icon {
   font-size: 11px;
 }

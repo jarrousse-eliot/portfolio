@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import type { FunctionComponent } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import Icon from './Icon';
 import ProfileCard from './ProfileCard';
 import { useDismiss } from './useDismiss';
 
@@ -22,18 +23,18 @@ const AccountMenu: FunctionComponent = () => {
                 aria-expanded={open}
                 aria-haspopup="true"
             >
-                <i className="fa-solid fa-circle-user" aria-hidden="true" />
+                <Icon name="circle-user"/>
             </button>
             {open && (
                 <div className="header-menu__panel" role="dialog" aria-label={t('account.label')}>
                     <ProfileCard />
                     <div className="header-menu__links">
                         <Link className="header-menu__link" to="/contact" onClick={() => setOpen(false)}>
-                            <i className="fa-solid fa-envelope" aria-hidden="true" />
+                            <Icon name="envelope"/>
                             {t('nav.contact')}
                         </Link>
                         <Link className="header-menu__link" to="/admin" onClick={() => setOpen(false)}>
-                            <i className="fa-solid fa-pen-to-square" aria-hidden="true" />
+                            <Icon name="pen-to-square"/>
                             {t('account.edit')}
                         </Link>
                         <a
@@ -42,7 +43,7 @@ const AccountMenu: FunctionComponent = () => {
                             target="_blank"
                             rel="noopener noreferrer"
                         >
-                            <i className="fa-brands fa-github" aria-hidden="true" />
+                            <Icon name="github"/>
                             GitHub
                         </a>
                         <a
@@ -51,7 +52,7 @@ const AccountMenu: FunctionComponent = () => {
                             target="_blank"
                             rel="noopener noreferrer"
                         >
-                            <i className="fa-brands fa-linkedin" aria-hidden="true" />
+                            <Icon name="linkedin"/>
                             LinkedIn
                         </a>
                     </div>

@@ -2,6 +2,7 @@ import type { FunctionComponent } from 'react';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import Icon from '../components/Icon';
 import Markdown from '../components/Markdown';
 import TagContext from '../components/tagContext';
 import { projects } from '../data/projects';
@@ -54,7 +55,7 @@ const ProjectDetail: FunctionComponent = () => {
                 <h1 className="page__title">{t('nav.projects', { ns: 'common' })}</h1>
                 <p className="page__lead">{t('project.not_found')}</p>
                 <Link className="post__back" to="/projects">
-                    ← {t('project.back')}
+                    <Icon name="arrow-left"/> {t('project.back')}
                 </Link>
             </section>
         );
@@ -82,7 +83,7 @@ const ProjectDetail: FunctionComponent = () => {
     return (
         <section className="page project">
             <Link className="post__back" to="/projects">
-                ← {t('project.back')}
+                <Icon name="arrow-left"/> {t('project.back')}
             </Link>
 
             <h1 className="page__title">{name}</h1>

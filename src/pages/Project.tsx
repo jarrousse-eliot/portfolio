@@ -5,6 +5,7 @@ import { projects } from '../data/projects';
 import { resolveAsset } from '../data/assets';
 import { parseRepoUrl } from '../data/repository';
 import { useTranslation } from "react-i18next";
+import Icon from "../components/Icon";
 import TagContext from "../components/tagContext";
 import '../styles/projects.css';
 import type { TFunction } from "i18next";
@@ -102,7 +103,7 @@ const Projects: FunctionComponent = () => {
 
             <div className="projects-toolbar">
                 <div className="projects-search-bar">
-                    <i className="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"/>
+                    <Icon name="magnifying-glass" className="search-icon"/>
                     <input
                         type="text"
                         className="projects-search-input"
@@ -142,7 +143,7 @@ const Projects: FunctionComponent = () => {
 
             {filteredAndSorted.length === 0 ? (
                 <div className="no-results">
-                    <i className="fa-regular fa-face-frown no-results-icon" aria-hidden="true"/>
+                    <Icon name="face-frown" className="no-results-icon"/>
                     <p className="no-results-title">{t('projects.no_results', { ns: 'common' })}</p>
                     <p className="no-results-sub">{t('projects.no_results_hint', { ns: 'common' })}</p>
                     {hasActiveFilters && (
@@ -203,17 +204,17 @@ const Projects: FunctionComponent = () => {
                                 <div className="project-tile__foot">
                                     <Link className="project-tile__details" to={href}>
                                         {t('projects.details', { ns: 'common' })}
-                                        <span aria-hidden="true">→</span>
+                                        <Icon name="arrow-right"/>
                                     </Link>
                                     <div className="project-tile__links">
                                         {project.repo && (
                                             <a href={project.repo} target="_blank" rel="noopener noreferrer">
-                                                {repoLabel} <span aria-hidden="true">↗</span>
+                                                {repoLabel} <Icon name="arrow-up-right-from-square"/>
                                             </a>
                                         )}
                                         {project.demo && (
                                             <a href={project.demo} target="_blank" rel="noopener noreferrer">
-                                                {t('project.demo')} <span aria-hidden="true">↗</span>
+                                                {t('project.demo')} <Icon name="arrow-up-right-from-square"/>
                                             </a>
                                         )}
                                     </div>

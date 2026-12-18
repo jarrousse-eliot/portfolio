@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { Post } from '../data/posts';
 import { formatPostDate, languageName, postLanguage, postsForList, postsIn } from '../data/posts';
+import Icon from '../components/Icon';
 
 const Blog: FunctionComponent = () => {
     const { t, i18n } = useTranslation();
@@ -23,7 +24,7 @@ const Blog: FunctionComponent = () => {
                 </h2>
                 {post.summary && <p className="post-card__summary">{post.summary}</p>}
                 <Link className="post-card__more" to={`/blog/${post.slug}`}>
-                    {t('blog.read')} <span aria-hidden="true">→</span>
+                    {t('blog.read')} <Icon name="arrow-right"/>
                 </Link>
             </article>
         </li>

@@ -2,6 +2,7 @@ import type { FunctionComponent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { mailHref, phoneHref, profile } from '../data/profile';
 import { resolveAsset } from '../data/assets';
+import Icon from './Icon';
 
 const LOGO = `${import.meta.env.BASE_URL}logo.svg`;
 
@@ -26,7 +27,7 @@ const ProfileCard: FunctionComponent = () => {
             </div>
             <a className="profile-card__banner" href={mailHref}>
                 <span>{t('profile.open_to_work')}</span>
-                <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" />
+                <Icon name="arrow-up-right-from-square"/>
             </a>
         </article>
     );

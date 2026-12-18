@@ -10,8 +10,8 @@
     "see_projects": "Meine Projekte ansehen",
     "email": "E-Mail schreiben",
     "selected_work": "Ausgewählte Arbeiten",
-    "all_projects": "Alle Projekte →",
-    "all_posts": "Alle Artikel →"
+    "all_projects": "Alle Projekte",
+    "all_posts": "Alle Artikel"
   },
   "skills": "Fähigkeiten",
   "technologies": "Technologien",
@@ -109,7 +109,7 @@
     "host_title": "Hoster",
     "host_body": "GitHub Pages — GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Wie jeder Webserver verarbeitet GitHub die IP-Adresse jedes Besuchers, um die Seiten auszuliefern.",
     "data_title": "Daten",
-    "data_body": "Keine Cookies und keine Reichweitenmessung: Ihr Browser speichert nur Design und Sprache, um sie beim nächsten Besuch beizubehalten. Die auf der Kontaktseite angezeigte E-Mail-Adresse und Telefonnummer gehören mir und dienen nur der Beantwortung Ihrer Nachricht. Die Icons werden von den Servern von Font Awesome geladen, die dadurch Ihre IP-Adresse erhalten. Um Auskunft, Berichtigung oder Löschung zu verlangen, schreiben Sie mir an die oben genannte Adresse.",
+    "data_body": "Keine Cookies und keine Reichweitenmessung: Ihr Browser speichert nur Design und Sprache, um sie beim nächsten Besuch beizubehalten. Die auf der Kontaktseite angezeigte E-Mail-Adresse und Telefonnummer gehören mir und dienen nur der Beantwortung Ihrer Nachricht. Die Icons sind Teil der Dateien der Website. Um Auskunft, Berichtigung oder Löschung zu verlangen, schreiben Sie mir an die oben genannte Adresse.",
     "ip_title": "Urheberrecht",
     "ip_body": "Texte, Bilder und Code dieser Website sind © Eliot Jarrousse, sofern nicht anders angegeben. Die Icons stammen von Font Awesome (freie Lizenz), die Schrift Inter wird unter der SIL Open Font License verwendet. Namen und Logos der genannten Schulen gehören diesen und dienen nur der Bezeichnung meiner Ausbildung."
   }
