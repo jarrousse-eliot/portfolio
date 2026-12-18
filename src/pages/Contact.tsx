@@ -1,11 +1,13 @@
 import type { FunctionComponent } from "react";
 import { useTranslation } from "react-i18next";
 import Icon from "../components/Icon";
+import { usePageMeta } from "../components/usePageMeta";
 import ProfileCard from "../components/ProfileCard";
 import { mailHref, phoneHref, profile } from "../data/profile";
 
 const Contact: FunctionComponent = () => {
     const { t } = useTranslation();
+    usePageMeta(t("nav.contact"), t("meta.contact"));
 
     return (
         <section className="page">

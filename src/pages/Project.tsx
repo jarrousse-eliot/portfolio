@@ -7,6 +7,7 @@ import { parseRepoUrl } from '../data/repository';
 import { useTranslation } from "react-i18next";
 import Icon from "../components/Icon";
 import TagContext from "../components/tagContext";
+import { usePageMeta } from "../components/usePageMeta";
 import '../styles/projects.css';
 import type { TFunction } from "i18next";
 
@@ -45,6 +46,7 @@ function scoreProject(
 
 const Projects: FunctionComponent = () => {
     const { t } = useTranslation();
+    usePageMeta(t('nav.projects', { ns: 'common' }), t('meta.projects'));
     const [query, setQuery] = useState("");
     const [activeTags, setActiveTags] = useState<Set<string>>(new Set());
 

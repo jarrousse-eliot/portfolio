@@ -173,7 +173,7 @@ const BlogEditor: FunctionComponent<BlogEditorProps> = ({ posts, onChange, onUpl
                             label="Slug (key)"
                             value={post.slug}
                             onChange={(value) => update(index, { slug: value })}
-                            hint="Used in the address: /#/blog/<slug>. Keep it short and lowercase."
+                            hint="Used in the address: /blog/<slug>. Keep it short and lowercase."
                         />
                         <TextField
                             label="Publication date"

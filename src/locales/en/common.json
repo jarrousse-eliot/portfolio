@@ -13,6 +13,15 @@
     "all_projects": "All projects",
     "all_posts": "All articles"
   },
+  "meta": {
+    "home": "Portfolio of Eliot Jarrousse, engineering student in cybersecurity at ESIEA: projects, education, experience and articles.",
+    "formations": "Education and professional experience of Eliot Jarrousse, engineering student at ESIEA.",
+    "projects": "Software, web and cybersecurity projects by Eliot Jarrousse, with their source code.",
+    "blog": "Articles by Eliot Jarrousse on what he builds, learns and breaks along the way.",
+    "work": "Internships, team projects and the work Eliot Jarrousse does outside the classroom.",
+    "contact": "Contact Eliot Jarrousse by email, phone, GitHub or LinkedIn.",
+    "legal": "Legal notice of the portfolio of Eliot Jarrousse: publisher, host and personal data."
+  },
   "skills": "Skills",
   "technologies": "Technologies",
   "soft_skills": "Soft skills",

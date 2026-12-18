@@ -8,11 +8,13 @@ import Markdown from '../components/Markdown';
 // KaTeX and its fonts are large: they are only downloaded for a LaTeX article.
 const Latex = lazy(() => import('../components/Latex'));
 import { formatPostDate, languageName, postLanguage, posts } from '../data/posts';
+import { usePageMeta } from '../components/usePageMeta';
 
 const Post: FunctionComponent = () => {
     const { slug } = useParams();
     const { t, i18n } = useTranslation();
     const post = posts.find((item) => item.slug === slug);
+    usePageMeta(post ? post.title : t('nav.blog'), post ? post.summary || t('blog.intro') : t('blog.not_found'));
 
     if (!post) {
         return (

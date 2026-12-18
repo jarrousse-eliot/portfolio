@@ -8,6 +8,7 @@ import FormationsEditor from '../components/admin/FormationsEditor';
 import LogPanel from '../components/admin/LogPanel';
 import MediaReport from '../components/admin/MediaReport';
 import ProfileEditor from '../components/admin/ProfileEditor';
+import { usePageMeta } from '../components/usePageMeta';
 import ProjectsEditor from '../components/admin/ProjectsEditor';
 import SkillsEditor from '../components/admin/SkillsEditor';
 import { deleteFile, getUser, isGitHubFailure, writeBytes, writeFile } from '../github/client';
@@ -38,6 +39,7 @@ const TABS: { id: Tab; label: string }[] = [
 
 const Admin: FunctionComponent = () => {
     const [token, setToken] = useState<string | null>(() => loadToken());
+    usePageMeta('Site content', 'Edit the content of the portfolio.');
     const [user, setUser] = useState<GhUser | null>(null);
     const [draft, setDraft] = useState<Draft | null>(null);
     const [base, setBase] = useState<Draft | null>(null);

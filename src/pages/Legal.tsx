@@ -1,10 +1,12 @@
 import type { FunctionComponent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { mailHref, profile } from '../data/profile';
+import { usePageMeta } from '../components/usePageMeta';
 
 /** Legal notice (LCEN art. 6 III) and data protection information (GDPR art. 13). */
 const Legal: FunctionComponent = () => {
     const { t } = useTranslation();
+    usePageMeta(t('legal.title'), t('meta.legal'));
 
     return (
         <section className="page legal">

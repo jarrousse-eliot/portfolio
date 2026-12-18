@@ -6,6 +6,7 @@ import TagContext from '../components/tagContext';
 import { experience, localiseExperience } from '../data/experience';
 import { formations, degreeLabel } from '../data/formations';
 import { resolveAsset } from '../data/assets';
+import { usePageMeta } from '../components/usePageMeta';
 
 /** `April – August 2026` -> `{ years: '2026', detail: 'April – August' }`, `2022-2026 (Now)` -> `{ years: '2022 – 2026', detail: 'now' }`. */
 const splitPeriod = (value: string) => {
@@ -51,6 +52,7 @@ interface Entry {
 
 const Formation: FunctionComponent = () => {
     const { t, i18n } = useTranslation();
+    usePageMeta(t('formations.title'), t('meta.formations'));
 
     const entries: Entry[] = [
         ...experience.map((item) => {

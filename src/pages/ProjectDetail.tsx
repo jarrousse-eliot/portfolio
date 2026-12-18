@@ -10,6 +10,7 @@ import { formatPostDate } from '../data/posts';
 import { fetchReadme, fetchRepoDetails, parseRepoUrl, prepareReadme } from '../data/repository';
 import type { RepoDetails } from '../data/repository';
 import '../styles/projects.css';
+import { usePageMeta } from '../components/usePageMeta';
 
 type Loaded = {
     /** Repository URL the answer belongs to, so a previous project is never shown. */
@@ -25,6 +26,12 @@ const ProjectDetail: FunctionComponent = () => {
     const repo = useMemo(() => (project ? parseRepoUrl(project.repo) : null), [project]);
 
     const [result, setResult] = useState<Loaded | null>(null);
+
+    const pageName = project ? t(`${project.title}.name`, { ns: 'projects', defaultValue: project.title }) : null;
+    const pageDescription = project
+        ? t(`${project.title}.description`, { ns: 'projects', defaultValue: project.description })
+        : t('project.not_found');
+    usePageMeta(pageName ?? t('nav.projects', { ns: 'common' }), pageDescription);
 
     // Nothing is set before the answer arrives: until then the page shows its loading line, and a
     // result kept from a previously opened project is ignored.

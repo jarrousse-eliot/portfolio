@@ -76,7 +76,7 @@ export default defineConfig([
 
 ## Editing the site content from the browser
 
-Open `/#/admin` (or Account button → "Edit site content") to edit the portfolio data without touching code.
+Open `/portfolio/admin` (or Account button → "Edit site content") to edit the portfolio data without touching code.
 
 1. Create a **fine-grained personal access token**: https://github.com/settings/personal-access-tokens/new
    - Repository access: only `jarrousse-eliot/portfolio`

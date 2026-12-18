@@ -13,6 +13,15 @@
     "all_projects": "Tous les projets",
     "all_posts": "Toutes les articles"
   },
+  "meta": {
+    "home": "Portfolio d'Eliot Jarrousse, étudiant ingénieur en cybersécurité à l'ESIEA : projets, formation, expérience et articles.",
+    "formations": "Formation et expérience professionnelle d'Eliot Jarrousse, étudiant ingénieur à l'ESIEA.",
+    "projects": "Projets logiciels, web et cybersécurité d'Eliot Jarrousse, avec leur code source.",
+    "blog": "Articles d'Eliot Jarrousse sur ce qu'il construit, apprend et casse en chemin.",
+    "work": "Stages, projets d'équipe et le travail qu'Eliot Jarrousse fait en dehors des cours.",
+    "contact": "Contacter Eliot Jarrousse par e-mail, téléphone, GitHub ou LinkedIn.",
+    "legal": "Mentions légales du portfolio d'Eliot Jarrousse : éditeur, hébergeur et données personnelles."
+  },
   "skills": "Compétences",
   "technologies": "Technologies",
   "soft_skills": "Compétences humaines",

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /portfolio/admin
+
+Sitemap: https://jarrousse-eliot.github.io/portfolio/sitemap.xml

@@ -1,8 +1,10 @@
 import type { FunctionComponent } from "react";
 import { useTranslation } from "react-i18next";
+import { usePageMeta } from "../components/usePageMeta";
 
 const Work: FunctionComponent = () => {
     const { t } = useTranslation();
+    usePageMeta(t("nav.work"), t("meta.work"));
 
     return (
         <section className="page">

@@ -4,9 +4,11 @@ import { useTranslation } from 'react-i18next';
 import type { Post } from '../data/posts';
 import { formatPostDate, languageName, postLanguage, postsForList, postsIn } from '../data/posts';
 import Icon from '../components/Icon';
+import { usePageMeta } from '../components/usePageMeta';
 
 const Blog: FunctionComponent = () => {
     const { t, i18n } = useTranslation();
+    usePageMeta(t('nav.blog'), t('meta.blog'));
     const language = postLanguage(i18n.language);
     const mine = postsIn(language);
     const others = postsForList.filter((post) => post.lang !== language);

@@ -8,9 +8,11 @@ import { formatPostDate, postLanguage, postsIn } from '../data/posts';
 import { mailHref, profile } from '../data/profile';
 import Icon from '../components/Icon';
 import TagContext from '../components/tagContext';
+import { usePageMeta } from '../components/usePageMeta';
 
 const Home: FunctionComponent = () => {
     const { t, i18n } = useTranslation();
+    usePageMeta(null, t('meta.home'));
     const latest = postsIn(postLanguage(i18n.language)).slice(0, 3);
 
     return (
